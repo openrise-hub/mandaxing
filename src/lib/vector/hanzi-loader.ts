@@ -1,5 +1,8 @@
 const CDN_BASE_URL = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1";
 const CACHE_NAME = "mandaxing-hanzi-cache-v1";
+export const FETCH_TIMEOUT_MS = 10_000;
+
+const SINGLE_HAN_CHARACTER = /^\p{Script=Han}$/u;
 
 export interface HanziStrokeData {
 	strokes: string[];
@@ -17,7 +20,11 @@ export class HanziDataUnavailableError extends Error {
 }
 
 export function getHanziDataUrl(character: string): string {
-	return `${CDN_BASE_URL}/${encodeURIComponent(character)}.json`;
+	const trimmed = character.trim();
+	if (!SINGLE_HAN_CHARACTER.test(trimmed)) {
+		throw new HanziDataUnavailableError(character);
+	}
+	return `${CDN_BASE_URL}/${encodeURIComponent(trimmed)}.json`;
 }
 
 async function openCache(): Promise<Cache | undefined> {
@@ -27,6 +34,37 @@ async function openCache(): Promise<Cache | undefined> {
 	} catch {
 		return undefined;
 	}
+}
+
+async function safeCacheMatch(
+	cache: Cache | undefined,
+	url: string,
+): Promise<Response | undefined> {
+	if (!cache) return undefined;
+	try {
+		return await cache.match(url);
+	} catch {
+		return undefined;
+	}
+}
+
+async function safeCachePut(
+	cache: Cache | undefined,
+	url: string,
+	response: Response,
+): Promise<void> {
+	if (!cache) return;
+	try {
+		await cache.put(url, response);
+	} catch {
+		return;
+	}
+}
+
+function buildSignal(callerSignal?: AbortSignal): AbortSignal {
+	const timeoutSignal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
+	if (!callerSignal) return timeoutSignal;
+	return AbortSignal.any([callerSignal, timeoutSignal]);
 }
 
 function parseMedian(character: string, value: unknown): number[][] {
@@ -71,24 +109,41 @@ function parseStrokeData(character: string, payload: unknown): HanziStrokeData {
 
 export async function fetchHanziData(
 	character: string,
+	signal?: AbortSignal,
 ): Promise<HanziStrokeData> {
 	const url = getHanziDataUrl(character);
 	const cache = await openCache();
-	const cached = await cache?.match(url);
+	const cached = await safeCacheMatch(cache, url);
 
-	const response = cached ?? (await fetch(url, { mode: "cors" }));
+	const response =
+		cached ??
+		(await fetch(url, {
+			mode: "cors",
+			signal: buildSignal(signal),
+		}));
 	if (!response.ok) {
 		throw new HanziDataUnavailableError(character);
 	}
-	if (!cached && cache) {
-		await cache.put(url, response.clone());
-	}
 
+	const rawText = await response.text();
 	let payload: unknown;
 	try {
-		payload = await response.json();
+		payload = JSON.parse(rawText);
 	} catch {
 		throw new HanziDataUnavailableError(character);
 	}
-	return parseStrokeData(character, payload);
+	const parsed = parseStrokeData(character, payload);
+
+	if (!cached && cache) {
+		await safeCachePut(
+			cache,
+			url,
+			new Response(rawText, {
+				status: 200,
+				headers: { "Content-Type": "application/json" },
+			}),
+		);
+	}
+
+	return parsed;
 }

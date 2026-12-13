@@ -31,6 +31,19 @@ describe("getAudioUrl", () => {
 	it("normalizes case and whitespace", () => {
 		expect(getAudioUrl("  MA ", 4)).toBe(`${SAMPLE_URL}/ma4.mp3`);
 	});
+
+	it("maps lv to luu and resolves neutral-tone fallbacks", () => {
+		expect(getAudioUrl("lv", 3)).toBe(`${SAMPLE_URL}/luu3.mp3`);
+		expect(getAudioUrl("men", 0)).toBe(`${SAMPLE_URL}/men2.mp3`);
+		expect(getAudioUrl("de", 0)).toBe(`${SAMPLE_URL}/de5.mp3`);
+	});
+
+	it("rejects invalid syllable or tone inputs", () => {
+		expect(() => getAudioUrl("../secret", 1)).toThrow(AudioUnavailableError);
+		expect(() => getAudioUrl("", 1)).toThrow(AudioUnavailableError);
+		expect(() => getAudioUrl("ma", 6)).toThrow(AudioUnavailableError);
+		expect(() => getAudioUrl("ma", -1)).toThrow(AudioUnavailableError);
+	});
 });
 
 describe("fetchAudioBuffer", () => {
@@ -93,5 +106,48 @@ describe("fetchAudioBuffer", () => {
 
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		expect(buffer.duration).toBe(0.25);
+	});
+
+	it("does not write corrupt audio into Cache Storage when decodeAudioData fails", async () => {
+		const cache = {
+			match: vi.fn(async () => undefined),
+			put: vi.fn(async () => undefined),
+		};
+		vi.stubGlobal("caches", { open: vi.fn(async () => cache) });
+		vi.stubGlobal(
+			"fetch",
+			vi.fn(
+				async () =>
+					new Response(new Uint8Array([9, 9]).buffer, { status: 200 }),
+			),
+		);
+		const failingContext = {
+			decodeAudioData: vi.fn(async () => {
+				throw new Error("corrupt audio");
+			}),
+		} as unknown as BaseAudioContext;
+
+		await expect(fetchAudioBuffer(failingContext, "ma", 1)).rejects.toThrow();
+		expect(cache.put).not.toHaveBeenCalled();
+	});
+
+	it("survives Cache API quota errors and passes an AbortSignal timeout", async () => {
+		const cache = {
+			match: vi.fn(async () => {
+				throw new DOMException("blocked", "SecurityError");
+			}),
+			put: vi.fn(async () => {
+				throw new DOMException("full", "QuotaExceededError");
+			}),
+		};
+		const fetchMock = vi.fn(
+			async () => new Response(new Uint8Array([7, 8]).buffer, { status: 200 }),
+		);
+		vi.stubGlobal("caches", { open: vi.fn(async () => cache) });
+		vi.stubGlobal("fetch", fetchMock);
+
+		const buffer = await fetchAudioBuffer(createAudioContextStub(), "ma", 1);
+		expect(buffer.duration).toBe(0.25);
+		expect(fetchMock.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal);
 	});
 });

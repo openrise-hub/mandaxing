@@ -17,7 +17,6 @@ import minimalPairs from "./minimal-pairs.json";
 import tonePairs from "./tone-pairs.json";
 
 const SYLLABLE_PATTERN = /^[a-z]+$/;
-const KNOWN_UNRESOLVABLE_SYLLABLES = ["lv"];
 
 const isolated = isolatedTones as IsolatedToneItem[];
 const pairs = tonePairs as TonePairItem[];
@@ -130,6 +129,28 @@ describe("isolated tones catalog", () => {
 			}
 		}
 	});
+
+	it("renders ü tone marks cleanly for uu syllables", () => {
+		const luu = isolated.find((item) => item.syllable === "luu");
+		const nuu = isolated.find((item) => item.syllable === "nuu");
+		expect(luu?.tones.map((variant) => variant.pinyin)).toEqual([
+			"lǖ",
+			"lǘ",
+			"lǚ",
+			"lǜ",
+		]);
+		expect(nuu?.tones.map((variant) => variant.pinyin)).toEqual([
+			"nǖ",
+			"nǘ",
+			"nǚ",
+			"nǜ",
+		]);
+		for (const item of isolated) {
+			for (const variant of item.tones) {
+				expect(variant.pinyin).not.toMatch(/u[ūúǔù]/);
+			}
+		}
+	});
 });
 
 describe("tone pairs catalog", () => {
@@ -206,18 +227,13 @@ describe("word bank 1", () => {
 		expectAudioReadyEntries(bank);
 	});
 
-	it("keeps the known unresolvable syllables explicit", () => {
+	it("has no legacy lv syllables in audio catalogs", () => {
 		const used = new Set(
 			[...pairs, ...bank, ...questions, ...verbs].flatMap(
 				(item) => item.syllables,
 			),
 		);
-		for (const syllable of KNOWN_UNRESOLVABLE_SYLLABLES) {
-			expect(
-				used.has(syllable),
-				`${syllable} is expected in the travel 3+2 entry`,
-			).toBe(true);
-		}
+		expect(used.has("lv")).toBe(false);
 	});
 });
 

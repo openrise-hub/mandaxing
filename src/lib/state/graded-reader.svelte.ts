@@ -1,6 +1,4 @@
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
+import { AudioPlayer } from "#lib/audio/reference-audio";
 import passagesData from "#lib/data/graded-passages.json";
 
 export interface GradedSentence {
@@ -39,6 +37,7 @@ class GradedReaderState {
 	playbackSpeed = $state<0.75 | 1.0>(1.0);
 	isPlaying = $state(false);
 	showPinyin = $state(false);
+	private player = new AudioPlayer();
 
 	get currentPassage(): GradedPassage {
 		return (
@@ -75,23 +74,24 @@ class GradedReaderState {
 	}
 
 	async playSentence(sentence: GradedSentence): Promise<void> {
-		if (this.isPlaying || sentence.syllables.length === 0) return;
+		if (sentence.syllables.length === 0) return;
 		this.isPlaying = true;
 		this.activeSentenceId = sentence.id;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffers = await Promise.all(
-				sentence.syllables.map((syllable, index) =>
-					fetchAudioBuffer(context, syllable, sentence.tones[index] ?? 0),
-				),
+			await this.player.play(
+				sentence.syllables.map((syllable, index) => ({
+					syllable,
+					tone: sentence.tones[index] ?? 0,
+				})),
+				{ playbackRate: this.playbackSpeed },
 			);
-			await playSequence(context, buffers);
 		} catch {
-			// graceful audio fallback
+			return;
 		} finally {
-			this.isPlaying = false;
-			this.activeSentenceId = null;
+			if (this.activeSentenceId === sentence.id) {
+				this.isPlaying = false;
+				this.activeSentenceId = null;
+			}
 		}
 	}
 
