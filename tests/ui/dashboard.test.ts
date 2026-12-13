@@ -9,7 +9,7 @@ describe("Home Dashboard and View Navigation", () => {
 		appView.set("dashboard");
 	});
 
-	it("renders all six study modules with subtitles and accessible relationships", () => {
+	it("renders all six study modules cleanly without card subtitles or index badges", () => {
 		const { body } = render(HomeDashboard);
 		for (const title of [
 			"Daily Review",
@@ -21,18 +21,10 @@ describe("Home Dashboard and View Navigation", () => {
 		]) {
 			expect(body).toContain(title);
 		}
-		for (const subtitle of [
-			"Spaced Repetition",
-			"Pitch and Pronunciation",
-			"Character Stroke Writing",
-			"Syntax Assembly",
-			"Core Word Banks",
-			"Synchronized Audio Texts",
-		]) {
-			expect(body).toContain(subtitle);
-		}
+		expect(body).not.toContain("Spaced Repetition");
+		expect(body).not.toContain("Pitch and Pronunciation");
+		expect(body).not.toContain("border-l-6");
 		expect(body).toContain("aria-labelledby=");
-		expect(body).toContain("aria-describedby=");
 		expect(body).not.toContain('aria-label="Daily Review"');
 		expect(body).toContain("Guided Path");
 		expect(body).toContain("All 8 Units");

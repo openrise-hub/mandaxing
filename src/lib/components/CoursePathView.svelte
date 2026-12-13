@@ -24,13 +24,6 @@
 	import { launchCourseStep } from "#lib/state/course-navigation";
 	import { gradedReader } from "#lib/state/graded-reader.svelte";
 
-	const toneAccents = [
-		"var(--color-tone-1)",
-		"var(--color-tone-2-strong)",
-		"var(--color-tone-3)",
-		"var(--color-tone-4)",
-	] as const;
-
 	let selectedUnitId = $state<string>(
 		course.activeStep?.unitId ?? course.nextRecommendedStep.unit.id,
 	);
@@ -161,10 +154,7 @@
 		</fieldset>
 	</section>
 
-	<article
-		class="mech-card p-5 md:p-6 bg-card flex flex-col gap-5 border-l-6"
-		style="border-left-color: {toneAccents[(activeUnit.order - 1) % 4]};"
-	>
+	<article class="mech-card p-5 md:p-6 bg-card flex flex-col gap-5">
 		<div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-4">
 			<div class="flex flex-col gap-1.5">
 				<div class="flex flex-wrap items-center gap-2">
@@ -282,10 +272,9 @@
 				onclick={() => {
 					selectedUnitId = unit.id;
 				}}
-				class="mech-btn p-3.5 text-left flex flex-col gap-1.5 cursor-pointer border-l-4 {isSelected
+				class="mech-btn p-3.5 text-left flex flex-col gap-1.5 cursor-pointer {isSelected
 					? 'bg-paper ring-2 ring-action'
 					: 'bg-card'}"
-				style="border-left-color: {toneAccents[(unit.order - 1) % 4]};"
 			>
 				<div class="flex items-center justify-between gap-2">
 					<span class="font-mono text-[11px] font-bold uppercase text-ink-muted">

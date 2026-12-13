@@ -173,18 +173,12 @@ export const es: TranslationSchema = {
 	},
 	dashboard: {
 		tonesTitle: "Tonos",
-		tonesSubtitle: "Tono y Pronunciación",
 		hanziTitle: "Caracteres",
-		hanziSubtitle: "Trazado y Memoria Motriz",
 		sentencesTitle: "Oraciones",
-		sentencesSubtitle: "Ensamblado Sintáctico",
 		vocabularyTitle: "Vocabulario",
-		vocabularySubtitle: "Bancos de Palabras Esenciales",
 		reviewTitle: "Repaso Diario",
-		reviewSubtitle: "Repetición Espaciada",
 		dueBadge: "Pendientes",
 		readerTitle: "Lecturas Graduadas",
-		readerSubtitle: "Textos con Audio Sincronizado",
 	},
 	matrix: {
 		title: "Matriz de Vocabulario",
