@@ -168,6 +168,12 @@ export const es: TranslationSchema = {
 		masteryProgress: "Dominados",
 		allCharacters: "Todos los caracteres",
 		unitCharacters: "Enfoque de unidad",
+		byRadical: "Por radical",
+		watchDemo: "Ver trazos",
+		stopDemo: "Detener",
+		blindRecall: "Sin guía",
+		showHint: "Ver pista",
+		practiceBlind: "Practicar sin guía",
 	},
 	srs: {
 		title: "Repaso diario",

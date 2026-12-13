@@ -37,10 +37,13 @@ describe("Guided Course and contextual study guides", () => {
 		course.clearActiveStep();
 	});
 
-	it("renders HanziStudioView with mastery progress bar and character index picker", () => {
+	it("renders HanziStudioView with stroke demo, blind recall, radical filter, and character index picker", () => {
 		const { body } = render(HanziStudioView);
 
 		expect(body).toContain("Character index");
+		expect(body).toContain("Watch demo");
+		expect(body).toContain("Blind recall");
+		expect(body).toContain("By radical");
 		expect(body).toContain('role="progressbar"');
 		expect(body).toContain("How to use this workspace");
 	});
