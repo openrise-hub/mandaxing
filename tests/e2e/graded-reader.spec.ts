@@ -57,7 +57,9 @@ test.describe("Graded reader workspace", () => {
 	test("opens character popover dictionary on character click", async ({
 		page,
 	}) => {
-		const charBtn = page.getByRole("button", { name: /叫/ }).first();
+		const charBtn = page
+			.getByRole("button", { name: /character details: 叫/i })
+			.first();
 		await charBtn.click();
 
 		await expect(page.getByText("To be called")).toBeVisible();

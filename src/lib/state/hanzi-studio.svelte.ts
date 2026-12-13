@@ -44,6 +44,7 @@ class HanziStudio {
 	rejectionReason = $state<"start" | "end" | "deviation" | null>(null);
 	hadMistake = $state(false);
 	mastered = $state(false);
+	masteredCharacters = $state<Set<string>>(new Set());
 	playing = $state(false);
 	audioUnavailable = $state(false);
 	private player = new AudioPlayer();
@@ -85,18 +86,16 @@ class HanziStudio {
 
 	async refreshMastery(): Promise<void> {
 		const current = this.current;
-		if (!current) {
-			this.mastered = false;
-			return;
-		}
 		try {
-			const mastery = await db.characterMastery
-				.where("character")
-				.equals(current.character)
-				.first();
-			this.mastered = mastery?.completedCleanly ?? false;
+			const all = await db.characterMastery.toArray();
+			const cleanSet = new Set(
+				all.filter((row) => row.completedCleanly).map((row) => row.character),
+			);
+			this.masteredCharacters = cleanSet;
+			this.mastered = current ? cleanSet.has(current.character) : false;
 		} catch {
 			this.mastered = false;
+			this.masteredCharacters = new Set();
 		}
 	}
 
@@ -256,6 +255,11 @@ class HanziStudio {
 				}
 			});
 			await ensureCard("character", targetCharacter);
+			if (persistedClean) {
+				const next = new Set(this.masteredCharacters);
+				next.add(targetCharacter);
+				this.masteredCharacters = next;
+			}
 			if (
 				token === this.loadToken &&
 				this.current?.character === targetCharacter

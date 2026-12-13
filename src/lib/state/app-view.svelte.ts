@@ -2,6 +2,7 @@ import { browser } from "$app/env";
 
 export type AppView =
 	| "dashboard"
+	| "course"
 	| "lab"
 	| "studio"
 	| "sentences"
@@ -12,6 +13,7 @@ export type AppView =
 
 const VALID_VIEWS = new Set<AppView>([
 	"dashboard",
+	"course",
 	"lab",
 	"studio",
 	"sentences",

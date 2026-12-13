@@ -37,6 +37,7 @@ describe("translation catalogs", () => {
 		const sections = [
 			"backup",
 			"common",
+			"course",
 			"dashboard",
 			"hanziStudio",
 			"matrix",

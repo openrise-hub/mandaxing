@@ -7,6 +7,7 @@
 	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import CharacterPopover from "#lib/components/CharacterPopover.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
+	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import { alignSentenceTokens } from "#lib/data/pinyin";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { gradedReader } from "#lib/state/graded-reader.svelte";
@@ -15,6 +16,7 @@
 
 	let passage = $derived(gradedReader.currentPassage);
 	let popover = $derived(gradedReader.selectedCharacter);
+	let selectedAnswers = $state<Record<string, number>>({});
 
 	function handleSpeedChange(values: string[]): void {
 		const next = values[0];
@@ -25,6 +27,11 @@
 		}
 	}
 
+	function handleSelectPassage(id: string): void {
+		popoverController.close();
+		gradedReader.selectPassageById(id);
+	}
+
 	function handlePreviousPassage(): void {
 		popoverController.close();
 		gradedReader.previousPassage();
@@ -33,6 +40,10 @@
 	function handleNextPassage(): void {
 		popoverController.close();
 		gradedReader.nextPassage();
+	}
+
+	function answerQuestion(questionId: string, optionIndex: number): void {
+		selectedAnswers = { ...selectedAnswers, [questionId]: optionIndex };
 	}
 </script>
 
@@ -48,6 +59,24 @@
 			{gradedReader.currentPassageIndex + 1} / {gradedReader.passages.length}
 		</span>
 	</SectionHeader>
+
+	<StudyGuideBanner module="reader" stepKind="reader" />
+
+	<fieldset class="flex flex-wrap items-center gap-1.5 border-0 p-0 m-0" aria-label={t().reader.storyPicker}>
+		{#each gradedReader.passages as story, idx (story.id)}
+			{@const isActive = story.id === passage.id}
+			<button
+				type="button"
+				onclick={() => handleSelectPassage(story.id)}
+				aria-pressed={isActive}
+				class="data-pill px-2.5 py-1 text-xs font-mono font-bold cursor-pointer transition-colors {isActive
+					? 'bg-card text-ink shadow-[2px_2px_0_0_var(--color-ink)]'
+					: 'bg-panel text-ink-muted hover:text-ink'}"
+			>
+				{String(idx + 1).padStart(2, "0")} · {story.titleHanzi}
+			</button>
+		{/each}
+	</fieldset>
 
 	<div class="mech-card p-3 flex flex-wrap items-center justify-between gap-3 bg-panel">
 		<div class="flex items-center gap-2">
@@ -180,6 +209,58 @@
 			{/each}
 		</article>
 	</Popover>
+
+	{#if passage.questions && passage.questions.length > 0}
+		<section class="mech-card p-5 bg-card flex flex-col gap-4">
+			<div class="flex flex-col gap-0.5 border-b border-ink/15 pb-2.5">
+				<h2 class="font-display text-sm font-black uppercase tracking-wide text-ink">
+					{t().reader.comprehensionTitle}
+				</h2>
+				<p class="font-sans text-xs text-ink-muted">
+					{t().reader.comprehensionSubtitle}
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				{#each passage.questions as question (question.id)}
+					{@const options = i18n.current === "es" ? question.optionsEs : question.optionsEn}
+					{@const chosen = selectedAnswers[question.id]}
+					{@const isCorrect = chosen === question.correctIndex}
+					<div class="bg-paper/70 border border-ink/25 p-3.5 flex flex-col gap-2.5">
+						<p class="font-display text-sm font-bold text-ink">
+							{i18n.current === "es" ? question.promptEs : question.promptEn}
+						</p>
+						<div class="flex flex-col gap-1.5">
+							{#each options as option, optIdx (option)}
+								{@const picked = chosen === optIdx}
+								<button
+									type="button"
+									onclick={() => answerQuestion(question.id, optIdx)}
+									aria-pressed={picked}
+									class="mech-btn px-3 py-1.5 text-left font-sans text-xs font-medium cursor-pointer {picked
+										? optIdx === question.correctIndex
+											? 'bg-success text-card font-bold'
+											: 'bg-alert text-card font-bold'
+										: 'bg-card text-ink hover:bg-panel'}"
+								>
+									{option}
+								</button>
+							{/each}
+						</div>
+						<div role="status" aria-live="polite" class="min-h-[18px]">
+							{#if chosen !== undefined}
+								<span class="font-mono text-xs font-bold {isCorrect ? 'text-success' : 'text-alert'}">
+									{isCorrect
+										? t().reader.comprehensionCorrect
+										: t().reader.comprehensionIncorrect}
+								</span>
+							{/if}
+						</div>
+					</div>
+				{/each}
+			</div>
+		</section>
+	{/if}
 
 	<div class="flex items-center justify-between pt-2">
 		<button

@@ -1,4 +1,10 @@
 <script lang="ts">
+	import {
+		Progress,
+		ProgressIndicator,
+		ProgressLabel,
+		ProgressTrack,
+	} from "@ui-sdk/svelte/progress";
 	import { onMount } from "svelte";
 	import StudyEmblem from "#lib/components/emblems/StudyEmblem.svelte";
 	import MizigeVisual from "#lib/components/shapes/MizigeVisual.svelte";
@@ -8,8 +14,10 @@
 	import SentenceVisual from "#lib/components/shapes/SentenceVisual.svelte";
 	import TonesVisual from "#lib/components/shapes/TonesVisual.svelte";
 	import VocabularyVisual from "#lib/components/shapes/VocabularyVisual.svelte";
-	import { t } from "#lib/i18n/index.svelte";
+	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
+	import { course } from "#lib/state/course.svelte";
+	import { launchCourseStep } from "#lib/state/course-navigation";
 	import { review } from "#lib/state/daily-review.svelte";
 
 	const uid = $props.id();
@@ -22,10 +30,14 @@
 	onMount(() => {
 		review.setCategoryFilter(null);
 		void review.init();
+		void course.init();
 	});
+
+	let recommended = $derived(course.nextRecommendedStep);
 
 	let reviewModule = $derived({
 		key: "review",
+		stepBadge: undefined,
 		title: t().dashboard.reviewTitle,
 		subtitle: t().dashboard.reviewSubtitle,
 		visual: ReviewVisual,
@@ -39,6 +51,7 @@
 	let studyModules = $derived([
 		{
 			key: "tones",
+			stepBadge: "01",
 			title: t().dashboard.tonesTitle,
 			subtitle: t().dashboard.tonesSubtitle,
 			visual: TonesVisual,
@@ -47,6 +60,7 @@
 		},
 		{
 			key: "hanzi",
+			stepBadge: "02",
 			title: t().dashboard.hanziTitle,
 			subtitle: t().dashboard.hanziSubtitle,
 			visual: MizigeVisual,
@@ -55,6 +69,7 @@
 		},
 		{
 			key: "sentences",
+			stepBadge: "03",
 			title: t().dashboard.sentencesTitle,
 			subtitle: t().dashboard.sentencesSubtitle,
 			visual: SentenceVisual,
@@ -63,6 +78,7 @@
 		},
 		{
 			key: "vocabulary",
+			stepBadge: "04",
 			title: t().dashboard.vocabularyTitle,
 			subtitle: t().dashboard.vocabularySubtitle,
 			visual: VocabularyVisual,
@@ -71,6 +87,7 @@
 		},
 		{
 			key: "reader",
+			stepBadge: "05",
 			title: t().dashboard.readerTitle,
 			subtitle: t().dashboard.readerSubtitle,
 			visual: ReaderVisual,
@@ -83,6 +100,48 @@
 </script>
 
 <div class="w-full flex flex-col gap-3 md:hidden py-2">
+	<section class="mech-card p-3.5 bg-card border-l-6 border-l-tone-2-strong flex flex-col gap-2.5">
+		<div class="flex items-center justify-between gap-2">
+			<span class="data-pill px-2 py-0.5 text-[11px] font-mono font-bold bg-ink text-card">
+				{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/8
+			</span>
+			<span class="font-mono text-xs text-ink-muted tabular-nums">
+				{course.completedCount}/{course.totalSteps}
+			</span>
+		</div>
+		<p class="font-display text-sm font-black text-ink leading-snug">
+			{i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}
+		</p>
+		<Progress
+			value={course.completedCount}
+			max={course.totalSteps}
+			class="w-full"
+		>
+			<ProgressLabel class="sr-only">{t().course.overallProgress}</ProgressLabel>
+			<ProgressTrack class="h-2 w-full bg-panel border border-ink overflow-hidden">
+				<ProgressIndicator class="h-full bg-tone-2-strong" />
+			</ProgressTrack>
+		</Progress>
+		<div class="flex items-center gap-2 pt-0.5">
+			<button
+				type="button"
+				onclick={() => launchCourseStep(recommended.unit, recommended.step)}
+				class="mech-btn flex-1 bg-action text-card px-3 py-1.5 font-display text-xs font-bold cursor-pointer text-center"
+			>
+				{course.completedCount === 0
+					? t().course.startCourse
+					: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`} →
+			</button>
+			<button
+				type="button"
+				onclick={() => appView.set("course")}
+				class="mech-btn bg-panel text-ink px-3 py-1.5 font-display text-xs font-bold cursor-pointer"
+			>
+				{t().course.viewCourse}
+			</button>
+		</div>
+	</section>
+
 	{#each allModules as card (card.key)}
 		{@const titleId = `${uid}-mob-${card.key}-title`}
 		{@const subtitleId = `${uid}-mob-${card.key}-sub`}
@@ -98,9 +157,16 @@
 				<card.visual class="w-full h-full" />
 			</div>
 			<div class="flex-1 min-w-0 px-3.5 py-2">
-				<h2 id={titleId} class="font-display font-bold text-sm text-ink tracking-tight truncate">
-					{card.title}
-				</h2>
+				<div class="flex items-center gap-1.5">
+					{#if card.stepBadge}
+						<span aria-hidden="true" class="font-mono text-[10px] font-bold text-ink-muted tabular-nums">
+							{card.stepBadge}
+						</span>
+					{/if}
+					<h2 id={titleId} class="font-display font-bold text-sm text-ink tracking-tight truncate">
+						{card.title}
+					</h2>
+				</div>
 				<p id={subtitleId} class="font-sans text-xs text-ink-muted truncate">
 					{card.subtitle}
 				</p>
@@ -123,8 +189,8 @@
 	<PerspectiveStripes class="w-full h-full min-w-full min-h-full opacity-70" />
 </div>
 
-<div class="hidden md:flex w-full max-w-6xl mx-auto px-4 min-h-[calc(100dvh-140px)] flex-col justify-between items-center py-2 md:py-6">
-	<div class="w-full flex justify-center pt-1 sm:pt-3">
+<div class="hidden md:flex w-full max-w-6xl mx-auto px-4 min-h-[calc(100dvh-140px)] flex-col justify-between items-center gap-4 py-2 md:py-5">
+	<div class="w-full flex justify-center pt-1">
 		<div class="w-full max-w-[178px] sm:max-w-[192px]">
 			<StudyEmblem
 				title={reviewModule.title}
@@ -136,12 +202,63 @@
 		</div>
 	</div>
 
-	<div class="w-full max-w-5xl grid grid-cols-5 gap-3.5 sm:gap-4 md:gap-5 justify-items-center items-stretch pb-2 md:pb-6">
+	<section class="mech-card w-full max-w-3xl px-4 py-3 bg-card/95 border-l-6 border-l-tone-2-strong flex items-center justify-between gap-4">
+		<div class="flex flex-col gap-1.5 min-w-0 flex-1">
+			<div class="flex items-center gap-2">
+				<span class="data-pill px-2 py-0.5 text-[11px] font-mono font-bold bg-ink text-card shrink-0">
+					{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/8
+				</span>
+				<span class="font-display text-sm font-black text-ink truncate">
+					{i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}
+				</span>
+			</div>
+			<div class="flex items-center gap-3">
+				<Progress
+					value={course.completedCount}
+					max={course.totalSteps}
+					class="flex-1"
+				>
+					<ProgressLabel class="sr-only">{t().course.overallProgress}</ProgressLabel>
+					<ProgressTrack class="h-2 w-full bg-panel border border-ink overflow-hidden">
+						<ProgressIndicator class="h-full bg-tone-2-strong" />
+					</ProgressTrack>
+				</Progress>
+				<span class="font-mono text-xs text-ink-muted tabular-nums shrink-0">
+					{course.completedCount}/{course.totalSteps} {t().course.stepsCompleted}
+				</span>
+			</div>
+		</div>
+
+		<div class="flex items-center gap-2 shrink-0">
+			<button
+				type="button"
+				onclick={() => launchCourseStep(recommended.unit, recommended.step)}
+				class="mech-btn bg-action text-card px-3.5 py-1.5 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1"
+			>
+				<span>
+					{course.completedCount === 0
+						? t().course.startCourse
+						: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`}
+				</span>
+				<span aria-hidden="true">→</span>
+			</button>
+			<button
+				type="button"
+				onclick={() => appView.set("course")}
+				class="mech-btn bg-panel text-ink px-3 py-1.5 font-display text-xs font-bold cursor-pointer"
+			>
+				{t().course.viewCourse}
+			</button>
+		</div>
+	</section>
+
+	<div class="w-full max-w-5xl grid grid-cols-5 gap-3.5 sm:gap-4 md:gap-5 justify-items-center items-stretch pb-2 md:pb-5">
 		{#each studyModules as mod (mod.key)}
 			<div class="w-full max-w-[178px]">
 				<StudyEmblem
 					title={mod.title}
 					subtitle={mod.subtitle}
+					stepBadge={mod.stepBadge}
 					visual={mod.visual}
 					onclick={mod.action}
 				/>

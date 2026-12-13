@@ -7,12 +7,14 @@
 	import ToneStripeBanner from "#lib/components/ToneStripeBanner.svelte";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
+	import { course } from "#lib/state/course.svelte";
 	import type { LayoutProps } from "./$types";
 
 	let { children }: LayoutProps = $props();
 
 	onMount(() => {
 		void i18n.init();
+		void course.init();
 	});
 </script>
 
@@ -45,6 +47,19 @@
 				{t().common.appName}
 			</button>
 			<div class="flex items-center gap-2">
+				<button
+					type="button"
+					onclick={() => appView.set("course")}
+					aria-current={appView.current === "course" ? "page" : undefined}
+					class="mech-btn px-2.5 py-1 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 {appView.current === 'course'
+						? 'bg-panel text-ink'
+						: 'bg-card text-ink'}"
+				>
+					<span>{t().course.navLabel}</span>
+					<span class="font-mono text-[10px] text-ink-muted tabular-nums">
+						{course.completedCount}/{course.totalSteps}
+					</span>
+				</button>
 				<LanguageSwitcher />
 				<button
 					type="button"
