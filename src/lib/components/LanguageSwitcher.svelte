@@ -9,9 +9,8 @@
 	}
 </script>
 
-<div
-	class="border-[1.5px] border-ink bg-panel p-[2px] inline-flex items-center select-none shadow-[2px_2px_0_0_var(--color-ink)]"
-	role="group"
+<fieldset
+	class="border-[1.5px] border-ink bg-panel p-[2px] m-0 inline-flex items-center select-none shadow-[2px_2px_0_0_var(--color-ink)]"
 	aria-label={t().common.language}
 >
 	{#each options as option (option)}
@@ -26,4 +25,4 @@
 			{option}
 		</button>
 	{/each}
-</div>
+</fieldset>

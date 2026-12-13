@@ -56,7 +56,6 @@ export interface TranslationSchema {
 		syllableColumn: string;
 		syllablesCount: string;
 		baseSyllablesCount: string;
-		allTones: string;
 		allInitials: string;
 		initialsLabel: string;
 		toneGuideTitle: string;
@@ -103,11 +102,6 @@ export interface TranslationSchema {
 		};
 		noResults: string;
 		minimalListenPrompt: string;
-	};
-	wordBank: {
-		title: string;
-		pronouns: string;
-		greetings: string;
 	};
 	hanziStudio: {
 		title: string;
@@ -165,10 +159,8 @@ export interface TranslationSchema {
 		reviewTitle: string;
 		reviewSubtitle: string;
 		dueBadge: string;
-		currentBadge: string;
 		readerTitle: string;
 		readerSubtitle: string;
-		storiesBadge: string;
 	};
 	matrix: {
 		title: string;
@@ -185,7 +177,6 @@ export interface TranslationSchema {
 		flashcards: string;
 		learn: string;
 		match: string;
-		test: string;
 		wordList: string;
 		flipHint: string;
 		score: string;

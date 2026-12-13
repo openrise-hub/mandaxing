@@ -1,11 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import HanziEmblem from "#lib/components/emblems/HanziEmblem.svelte";
-	import ReaderEmblem from "#lib/components/emblems/ReaderEmblem.svelte";
-	import ReviewEmblem from "#lib/components/emblems/ReviewEmblem.svelte";
-	import SentencesEmblem from "#lib/components/emblems/SentencesEmblem.svelte";
-	import TonesEmblem from "#lib/components/emblems/TonesEmblem.svelte";
-	import VocabularyEmblem from "#lib/components/emblems/VocabularyEmblem.svelte";
+	import StudyEmblem from "#lib/components/emblems/StudyEmblem.svelte";
 	import MizigeVisual from "#lib/components/shapes/MizigeVisual.svelte";
 	import PerspectiveStripes from "#lib/components/shapes/PerspectiveStripes.svelte";
 	import ReaderVisual from "#lib/components/shapes/ReaderVisual.svelte";
@@ -34,7 +29,10 @@
 			subtitle: t().dashboard.reviewSubtitle,
 			visual: ReviewVisual,
 			action: openDailyReview,
-			badge: review.dueCount > 0 ? `${review.dueCount} ${t().dashboard.dueBadge}` : null,
+			badge:
+				review.dueCount > 0
+					? `${review.dueCount} ${t().dashboard.dueBadge}`
+					: null,
 		},
 		{
 			key: "tones",
@@ -75,6 +73,39 @@
 			visual: ReaderVisual,
 			action: () => appView.set("reader"),
 			badge: null,
+		},
+	]);
+
+	let desktopModules = $derived([
+		{
+			key: "tones",
+			title: t().dashboard.tonesTitle,
+			visual: TonesVisual,
+			action: () => appView.set("lab"),
+		},
+		{
+			key: "hanzi",
+			title: t().dashboard.hanziTitle,
+			visual: MizigeVisual,
+			action: () => appView.set("studio"),
+		},
+		{
+			key: "sentences",
+			title: t().dashboard.sentencesTitle,
+			visual: SentenceVisual,
+			action: () => appView.set("sentences"),
+		},
+		{
+			key: "vocabulary",
+			title: t().dashboard.vocabularyTitle,
+			visual: VocabularyVisual,
+			action: () => appView.set("matrix"),
+		},
+		{
+			key: "reader",
+			title: t().dashboard.readerTitle,
+			visual: ReaderVisual,
+			action: () => appView.set("reader"),
 		},
 	]);
 </script>
@@ -119,47 +150,23 @@
 <div class="hidden md:flex w-full max-w-6xl mx-auto px-4 min-h-[calc(100dvh-140px)] flex-col justify-between items-center py-2 md:py-6">
 	<div class="w-full flex justify-center pt-1 sm:pt-3">
 		<div class="w-full max-w-[170px] sm:max-w-[185px]">
-			<ReviewEmblem
+			<StudyEmblem
 				title={t().dashboard.reviewTitle}
+				visual={ReviewVisual}
 				onclick={openDailyReview}
 			/>
 		</div>
 	</div>
 
 	<div class="w-full max-w-5xl grid grid-cols-5 gap-3.5 sm:gap-4 md:gap-5 justify-items-center items-stretch pb-2 md:pb-6">
-		<div class="w-full max-w-[170px]">
-			<TonesEmblem
-				title={t().dashboard.tonesTitle}
-				onclick={() => appView.set("lab")}
-			/>
-		</div>
-
-		<div class="w-full max-w-[170px]">
-			<HanziEmblem
-				title={t().dashboard.hanziTitle}
-				onclick={() => appView.set("studio")}
-			/>
-		</div>
-
-		<div class="w-full max-w-[170px]">
-			<SentencesEmblem
-				title={t().dashboard.sentencesTitle}
-				onclick={() => appView.set("sentences")}
-			/>
-		</div>
-
-		<div class="w-full max-w-[170px]">
-			<VocabularyEmblem
-				title={t().dashboard.vocabularyTitle}
-				onclick={() => appView.set("matrix")}
-			/>
-		</div>
-
-		<div class="w-full max-w-[170px]">
-			<ReaderEmblem
-				title={t().dashboard.readerTitle}
-				onclick={() => appView.set("reader")}
-			/>
-		</div>
+		{#each desktopModules as mod (mod.key)}
+			<div class="w-full max-w-[170px]">
+				<StudyEmblem
+					title={mod.title}
+					visual={mod.visual}
+					onclick={mod.action}
+				/>
+			</div>
+		{/each}
 	</div>
 </div>

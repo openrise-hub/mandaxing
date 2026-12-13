@@ -54,6 +54,7 @@
 		class="w-full h-full"
 		preserveAspectRatio="none"
 		shape-rendering="geometricPrecision"
+		aria-hidden="true"
 	>
 		<defs>
 			<filter id="perspective-ink-shadow" x="-10%" y="-10%" width="120%" height="120%">

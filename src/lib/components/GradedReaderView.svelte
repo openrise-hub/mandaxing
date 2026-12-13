@@ -31,7 +31,7 @@
 	</SectionHeader>
 
 	<div class="mech-card p-3 flex flex-wrap items-center justify-between gap-3 bg-panel">
-		<div class="flex items-center gap-2" role="group" aria-label={t().reader.speed}>
+		<fieldset class="flex items-center gap-2 border-0 p-0 m-0" aria-label={t().reader.speed}>
 			<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted mr-1">
 				{t().reader.speed}:
 			</span>
@@ -53,7 +53,7 @@
 			>
 				1.0x
 			</button>
-		</div>
+		</fieldset>
 
 		<div class="flex items-center gap-2">
 			<div role="status" aria-live="polite">
