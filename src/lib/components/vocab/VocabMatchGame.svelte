@@ -2,6 +2,7 @@
 	import { onDestroy } from "svelte";
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { course } from "#lib/state/course.svelte";
 	import { shuffle } from "#lib/utils/shuffle";
 
 	interface Props {
@@ -116,6 +117,7 @@
 				clearTimers();
 				matchTimerActive = false;
 				matchGameCompleted = true;
+				void course.markVocabularyCompleteForCategory(categoryKey);
 			}
 		} else {
 			mismatchFlash = true;

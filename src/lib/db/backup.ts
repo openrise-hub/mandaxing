@@ -1,5 +1,6 @@
 import {
 	type CharacterMasteryRecord,
+	type CheckpointResultRecord,
 	type DiscriminationTestRecord,
 	db,
 	type LessonProgressRecord,
@@ -27,6 +28,7 @@ export interface BackupPayload {
 	reviews: SRSReviewHistoryRecord[];
 	characterMastery: CharacterMasteryRecord[];
 	lessonProgress?: LessonProgressRecord[];
+	checkpointResults?: CheckpointResultRecord[];
 }
 
 export interface BackupImportSummary {
@@ -37,6 +39,7 @@ export interface BackupImportSummary {
 	reviews: number;
 	characterMastery: number;
 	lessonProgress: number;
+	checkpointResults: number;
 }
 
 export class BackupValidationError extends Error {
@@ -412,6 +415,36 @@ function toLessonProgress(value: unknown, path: string): LessonProgressRecord {
 	return record;
 }
 
+function toCheckpointResult(
+	value: unknown,
+	path: string,
+): CheckpointResultRecord {
+	const raw = asObject(value, path);
+	const unitId = asString(raw.unitId, `${path}.unitId`);
+	if (!/^unit_\d{2}$/.test(unitId)) {
+		throw new BackupValidationError(`${path}.unitId is invalid`);
+	}
+	const totalQuestions = asInteger(
+		raw.totalQuestions,
+		`${path}.totalQuestions`,
+	);
+	asBoundedNumber(totalQuestions, `${path}.totalQuestions`, 1, 50);
+	const bestScore = asInteger(raw.bestScore, `${path}.bestScore`);
+	asBoundedNumber(bestScore, `${path}.bestScore`, 0, totalQuestions);
+	const record: CheckpointResultRecord = {
+		unitId,
+		bestScore,
+		totalQuestions,
+		passed: asBoolean(raw.passed, `${path}.passed`),
+		completedAt: asDate(raw.completedAt, `${path}.completedAt`),
+	};
+	const id = raw.id;
+	if (id !== undefined) {
+		record.id = asNonNegativeInteger(id, `${path}.id`);
+	}
+	return record;
+}
+
 export async function exportDatabaseToJson(): Promise<string> {
 	const [
 		calibrations,
@@ -421,6 +454,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 		reviews,
 		characterMastery,
 		lessonProgress,
+		checkpointResults,
 	] = await db.transaction(
 		"r",
 		[
@@ -431,6 +465,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 			db.reviews,
 			db.characterMastery,
 			db.lessonProgress,
+			db.checkpointResults,
 		],
 		() =>
 			Promise.all([
@@ -441,6 +476,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 				db.reviews.toArray(),
 				db.characterMastery.toArray(),
 				db.lessonProgress.toArray(),
+				db.checkpointResults.toArray(),
 			]),
 	);
 	const payload: BackupPayload = {
@@ -453,6 +489,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 		reviews,
 		characterMastery,
 		lessonProgress,
+		checkpointResults,
 	};
 	return JSON.stringify(payload, null, "\t");
 }
@@ -514,6 +551,13 @@ export async function importDatabaseFromJson(
 					(entry, index) =>
 						toLessonProgress(entry, `backup.lessonProgress[${index}]`),
 				);
+	const checkpointResults =
+		payload.checkpointResults === undefined
+			? []
+			: asArray(payload.checkpointResults, "backup.checkpointResults").map(
+					(entry, index) =>
+						toCheckpointResult(entry, `backup.checkpointResults[${index}]`),
+				);
 
 	const totalRecords =
 		calibrations.length +
@@ -522,7 +566,8 @@ export async function importDatabaseFromJson(
 		cards.length +
 		reviews.length +
 		characterMastery.length +
-		lessonProgress.length;
+		lessonProgress.length +
+		checkpointResults.length;
 	if (totalRecords > MAX_TOTAL_RECORDS) {
 		throw new BackupValidationError(
 			`backup exceeds maximum total record count (${MAX_TOTAL_RECORDS})`,
@@ -535,6 +580,7 @@ export async function importDatabaseFromJson(
 	assertUniqueIds(reviews, "backup.reviews");
 	assertUniqueIds(characterMastery, "backup.characterMastery");
 	assertUniqueIds(lessonProgress, "backup.lessonProgress");
+	assertUniqueIds(checkpointResults, "backup.checkpointResults");
 	assertUniqueStrings(
 		preferences.map((entry) => entry.key),
 		"preference key",
@@ -554,6 +600,11 @@ export async function importDatabaseFromJson(
 		lessonProgress.map((entry) => entry.stepKey),
 		"lesson step",
 		"backup.lessonProgress",
+	);
+	assertUniqueStrings(
+		checkpointResults.map((entry) => entry.unitId),
+		"checkpoint unit",
+		"backup.checkpointResults",
 	);
 
 	const validCardIds = new Set(
@@ -577,6 +628,7 @@ export async function importDatabaseFromJson(
 			db.reviews,
 			db.characterMastery,
 			db.lessonProgress,
+			db.checkpointResults,
 		],
 		async () => {
 			await Promise.all([
@@ -587,6 +639,7 @@ export async function importDatabaseFromJson(
 				db.reviews.clear(),
 				db.characterMastery.clear(),
 				db.lessonProgress.clear(),
+				db.checkpointResults.clear(),
 			]);
 			await db.calibrations.bulkAdd(calibrations);
 			await db.discriminationTests.bulkAdd(discriminationTests);
@@ -595,6 +648,7 @@ export async function importDatabaseFromJson(
 			await db.reviews.bulkAdd(reviews);
 			await db.characterMastery.bulkAdd(characterMastery);
 			await db.lessonProgress.bulkAdd(lessonProgress);
+			await db.checkpointResults.bulkAdd(checkpointResults);
 		},
 	);
 	return {
@@ -605,5 +659,6 @@ export async function importDatabaseFromJson(
 		reviews: reviews.length,
 		characterMastery: characterMastery.length,
 		lessonProgress: lessonProgress.length,
+		checkpointResults: checkpointResults.length,
 	};
 }

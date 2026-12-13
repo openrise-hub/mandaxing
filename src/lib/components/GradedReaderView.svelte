@@ -10,6 +10,7 @@
 	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import { alignSentenceTokens } from "#lib/data/pinyin";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { course } from "#lib/state/course.svelte";
 	import { gradedReader } from "#lib/state/graded-reader.svelte";
 
 	const popoverController = createPopoverController<string>();
@@ -43,7 +44,15 @@
 	}
 
 	function answerQuestion(questionId: string, optionIndex: number): void {
-		selectedAnswers = { ...selectedAnswers, [questionId]: optionIndex };
+		const updated = { ...selectedAnswers, [questionId]: optionIndex };
+		selectedAnswers = updated;
+		const questions = passage.questions ?? [];
+		if (
+			questions.length > 0 &&
+			questions.every((q) => updated[q.id] === q.correctIndex)
+		) {
+			void course.markReaderCompleteForPassage(passage.id);
+		}
 	}
 </script>
 

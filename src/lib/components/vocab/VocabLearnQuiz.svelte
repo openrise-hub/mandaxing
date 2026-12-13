@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { course } from "#lib/state/course.svelte";
 	import { wordMatrix } from "#lib/state/word-matrix.svelte";
 	import { shuffle } from "#lib/utils/shuffle";
 
@@ -64,6 +65,12 @@
 	function advanceQuiz() {
 		if (quizIndex + 1 >= items.length) {
 			quizCompleted = true;
+			if (
+				quizScore.total > 0 &&
+				quizScore.correct / quizScore.total >= 0.7
+			) {
+				void course.markVocabularyCompleteForCategory(categoryKey);
+			}
 		} else {
 			quizIndex += 1;
 			selectedOptionId = null;

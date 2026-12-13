@@ -388,6 +388,46 @@ export const es: TranslationSchema = {
 				],
 			},
 		},
+		tabs: {
+			curriculum: "Unidades y Exámenes",
+			insights: "Progreso y Análisis",
+		},
+		checkpoint: {
+			launchButton: "Examen de Unidad",
+			retakeButton: "Repetir Examen",
+			passedBadge: "Examen",
+			title: "Examen de Unidad",
+			subtitle:
+				"Evaluación de 8 preguntas: escucha, vocabulario, Hanzi y comprensión.",
+			questionLabel: "Pregunta",
+			passThreshold: "Necesitas 6/8 o más para aprobar",
+			finishButton: "Finalizar Examen",
+			passedTitle: "Examen de Unidad Aprobado",
+			retryTitle: "Sigue Practicando",
+			closeButton: "Volver a la Unidad",
+			listenButton: "Escuchar",
+		},
+		insights: {
+			streakCurrent: "Racha actual",
+			streakLongest: "Mejor racha",
+			daysUnit: "días",
+			stepsLabel: "Pasos completados",
+			checkpointsLabel: "Exámenes aprobados",
+			hanziLabel: "Hanzi dominados",
+			reviewsLabel: "Repasos totales",
+			activityTitle: "Actividad de los Últimos 14 Días",
+			activitySubtitle:
+				"Sesiones combinadas entre tonos, Hanzi, repasos y unidades",
+			toneAccuracyTitle: "Precisión Tonal por Tono",
+			earAccuracyLabel: "Precisión auditiva",
+			attemptsLabel: "intentos",
+			noToneData:
+				"Graba tu voz en Tonos y Pinyin para medir tu precisión por tono.",
+			weakSpotsTitle: "Enfoque Recomendado",
+			weakSpotsEmpty:
+				"Sin puntos débiles urgentes ahora mismo. Sigue avanzando en tu unidad.",
+			practiceNow: "Practicar",
+		},
 	},
 	settings: {
 		title: "Ajustes y Datos",

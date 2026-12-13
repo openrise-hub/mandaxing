@@ -317,6 +317,42 @@ export interface TranslationSchema {
 			reader: { summary: string; steps: [string, string, string] };
 			review: { summary: string; steps: [string, string, string] };
 		};
+		tabs: {
+			curriculum: string;
+			insights: string;
+		};
+		checkpoint: {
+			launchButton: string;
+			retakeButton: string;
+			passedBadge: string;
+			title: string;
+			subtitle: string;
+			questionLabel: string;
+			passThreshold: string;
+			finishButton: string;
+			passedTitle: string;
+			retryTitle: string;
+			closeButton: string;
+			listenButton: string;
+		};
+		insights: {
+			streakCurrent: string;
+			streakLongest: string;
+			daysUnit: string;
+			stepsLabel: string;
+			checkpointsLabel: string;
+			hanziLabel: string;
+			reviewsLabel: string;
+			activityTitle: string;
+			activitySubtitle: string;
+			toneAccuracyTitle: string;
+			earAccuracyLabel: string;
+			attemptsLabel: string;
+			noToneData: string;
+			weakSpotsTitle: string;
+			weakSpotsEmpty: string;
+			practiceNow: string;
+		};
 	};
 	settings: {
 		title: string;
