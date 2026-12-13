@@ -21,6 +21,8 @@ async function clearAll(): Promise<void> {
 			db.cards,
 			db.reviews,
 			db.characterMastery,
+			db.lessonProgress,
+			db.checkpointResults,
 		],
 		async () => {
 			await Promise.all([
@@ -30,6 +32,8 @@ async function clearAll(): Promise<void> {
 				db.cards.clear(),
 				db.reviews.clear(),
 				db.characterMastery.clear(),
+				db.lessonProgress.clear(),
+				db.checkpointResults.clear(),
 			]);
 		},
 	);
@@ -120,6 +124,7 @@ describe("backup round trip", () => {
 			reviews: 1,
 			characterMastery: 1,
 			lessonProgress: 0,
+			checkpointResults: 0,
 		});
 		const cards = await db.cards.toArray();
 		expect(cards.length).toBe(1);
@@ -362,6 +367,42 @@ describe("backup import validation", () => {
 		);
 		await expect(
 			importDatabaseFromJson(JSON.stringify(dupPref)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("validates checkpointResults entries and stays backwards compatible when omitted", async () => {
+		await seedAll();
+		const valid = await exportAsRecord();
+		delete valid.checkpointResults;
+		const summaryWithout = await importDatabaseFromJson(JSON.stringify(valid));
+		expect(summaryWithout.checkpointResults).toBe(0);
+
+		const badUnit = await exportAsRecord();
+		badUnit.checkpointResults = [
+			{
+				unitId: "bad-unit",
+				bestScore: 7,
+				totalQuestions: 8,
+				passed: true,
+				completedAt: DUE,
+			},
+		];
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badUnit)),
+		).rejects.toThrow(BackupValidationError);
+
+		const badScore = await exportAsRecord();
+		badScore.checkpointResults = [
+			{
+				unitId: "unit_01",
+				bestScore: 10,
+				totalQuestions: 8,
+				passed: true,
+				completedAt: DUE,
+			},
+		];
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badScore)),
 		).rejects.toThrow(BackupValidationError);
 	});
 });

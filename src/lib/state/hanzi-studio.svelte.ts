@@ -8,6 +8,7 @@ import {
 } from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
 import { ensureCard } from "#lib/srs/queue";
+import { course } from "#lib/state/course.svelte";
 import {
 	fetchHanziData,
 	HanziDataUnavailableError,
@@ -259,6 +260,7 @@ class HanziStudio {
 				const next = new Set(this.masteredCharacters);
 				next.add(targetCharacter);
 				this.masteredCharacters = next;
+				await course.checkHanziUnitsComplete(next);
 			}
 			if (
 				token === this.loadToken &&

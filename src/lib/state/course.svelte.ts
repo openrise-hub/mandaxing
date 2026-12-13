@@ -7,15 +7,18 @@ import {
 	makeStepKey,
 	TOTAL_COURSE_STEPS,
 } from "#lib/data/course-units";
-import { db } from "#lib/db/database";
+import { type CheckpointResultRecord, db } from "#lib/db/database";
 
 export interface GuidedStepRef {
 	unitId: string;
 	step: CourseStepKind;
 }
 
+export const CHECKPOINT_PASS_RATIO = 0.75;
+
 class CourseState {
 	completedSteps = $state<Set<string>>(new Set());
+	checkpointResults = $state<Map<string, CheckpointResultRecord>>(new Map());
 	activeStep = $state<GuidedStepRef | null>(null);
 	loaded = $state(false);
 
@@ -26,10 +29,17 @@ class CourseState {
 
 	async rehydrate(): Promise<void> {
 		try {
-			const rows = await db.lessonProgress.toArray();
+			const [rows, checkpoints] = await Promise.all([
+				db.lessonProgress.toArray(),
+				db.checkpointResults.toArray(),
+			]);
 			this.completedSteps = new Set(rows.map((row) => row.stepKey));
+			this.checkpointResults = new Map(
+				checkpoints.map((row) => [row.unitId, row]),
+			);
 		} catch {
 			this.completedSteps = new Set();
+			this.checkpointResults = new Map();
 		} finally {
 			this.loaded = true;
 		}
@@ -37,6 +47,62 @@ class CourseState {
 
 	isStepComplete(unitId: string, step: CourseStepKind): boolean {
 		return this.completedSteps.has(makeStepKey(unitId, step));
+	}
+
+	getCheckpointResult(unitId: string): CheckpointResultRecord | null {
+		return this.checkpointResults.get(unitId) ?? null;
+	}
+
+	get passedCheckpointsCount(): number {
+		let count = 0;
+		for (const result of this.checkpointResults.values()) {
+			if (result.passed) count += 1;
+		}
+		return count;
+	}
+
+	async recordCheckpointResult(
+		unitId: string,
+		score: number,
+		totalQuestions: number,
+	): Promise<CheckpointResultRecord> {
+		const passedAttempt =
+			totalQuestions > 0 && score / totalQuestions >= CHECKPOINT_PASS_RATIO;
+		const existing = this.checkpointResults.get(unitId);
+		const bestScore = Math.max(existing?.bestScore ?? 0, score);
+		const passed = Boolean(existing?.passed || passedAttempt);
+		const record: CheckpointResultRecord = {
+			unitId,
+			bestScore,
+			totalQuestions,
+			passed,
+			completedAt: new Date(),
+		};
+		const nextMap = new Map(this.checkpointResults);
+		nextMap.set(unitId, record);
+		this.checkpointResults = nextMap;
+		try {
+			await db.transaction("rw", [db.checkpointResults], async () => {
+				const stored = await db.checkpointResults
+					.where("unitId")
+					.equals(unitId)
+					.first();
+				if (stored?.id !== undefined) {
+					await db.checkpointResults.put({
+						...stored,
+						bestScore: Math.max(stored.bestScore, score),
+						totalQuestions,
+						passed: stored.passed || passedAttempt,
+						completedAt: record.completedAt,
+					});
+				} else {
+					await db.checkpointResults.add(record);
+				}
+			});
+		} catch {
+			return record;
+		}
+		return record;
 	}
 
 	async markStepComplete(unitId: string, step: CourseStepKind): Promise<void> {
@@ -72,6 +138,47 @@ class CourseState {
 			}
 		} else {
 			await this.markStepComplete(unitId, step);
+		}
+	}
+
+	async checkHanziUnitsComplete(mastered: Set<string>): Promise<void> {
+		for (const unit of COURSE_UNITS) {
+			if (
+				unit.targetCharacters.length > 0 &&
+				unit.targetCharacters.every((char) => mastered.has(char))
+			) {
+				await this.markStepComplete(unit.id, "hanzi");
+			}
+		}
+	}
+
+	async checkSentenceUnitsComplete(solvedIds: Set<string>): Promise<void> {
+		for (const unit of COURSE_UNITS) {
+			if (
+				unit.sentenceIds.length > 0 &&
+				unit.sentenceIds.every((id) => solvedIds.has(id))
+			) {
+				await this.markStepComplete(unit.id, "sentences");
+			}
+		}
+	}
+
+	async markVocabularyCompleteForCategory(categoryKey: string): Promise<void> {
+		for (const unit of COURSE_UNITS) {
+			if (
+				unit.wordBank === categoryKey ||
+				unit.secondaryWordBanks?.includes(categoryKey as CourseUnit["wordBank"])
+			) {
+				await this.markStepComplete(unit.id, "vocabulary");
+			}
+		}
+	}
+
+	async markReaderCompleteForPassage(passageId: string): Promise<void> {
+		for (const unit of COURSE_UNITS) {
+			if (unit.passageId === passageId) {
+				await this.markStepComplete(unit.id, "reader");
+			}
 		}
 	}
 

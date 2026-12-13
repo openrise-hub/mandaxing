@@ -7,10 +7,13 @@ import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 import { course } from "#lib/state/course.svelte";
 
 describe("Guided Course and contextual study guides", () => {
-	it("renders CoursePathView with progress bar, all 8 units, grammar lesson, and 6-step checklist", () => {
+	it("renders CoursePathView with tabs, progress bar, checkpoint launcher, and 6-step checklist", () => {
 		const { body } = render(CoursePathView);
 
 		expect(body).toContain("Guided Mandarin Path");
+		expect(body).toContain("Units &amp; Checkpoints");
+		expect(body).toContain("Progress &amp; Insights");
+		expect(body).toContain("Take Unit Checkpoint");
 		expect(body).toContain('role="progressbar"');
 		expect(body).toContain("Unit 01");
 		expect(body).toContain("Sounds, Tones, and First Greetings");

@@ -25,6 +25,7 @@ test("accepts a trace along the guide and marks the character mastered", async (
 }) => {
 	const canvas = page.getByRole("img", { name: "什" });
 	await expect(canvas).toBeVisible();
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
 	const box = await canvas.boundingBox();
 	expect(box).not.toBeNull();
 	if (!box) return;
@@ -47,6 +48,7 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 }) => {
 	const canvas = page.getByRole("img", { name: "什" });
 	await expect(canvas).toBeVisible();
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
 	const box = await canvas.boundingBox();
 	expect(box).not.toBeNull();
 	if (!box) return;
