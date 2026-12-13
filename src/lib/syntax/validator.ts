@@ -1,3 +1,6 @@
+import { en } from "#lib/i18n/locales/en";
+import { es } from "#lib/i18n/locales/es";
+
 export type SyntaxRole =
 	| "subject"
 	| "time"
@@ -25,30 +28,66 @@ export interface SyntaxSentence {
 	wordPool: SyntaxWord[];
 }
 
+export type ValidationMessageKey =
+	| "empty"
+	| "correct"
+	| "correctAlternative"
+	| "partialValid"
+	| "mismatch";
+
+export type RoleOrderReasonKey =
+	| "validOrder"
+	| "validCanonical"
+	| "validTimeFronted"
+	| "timeBeforeVerb"
+	| "locationBeforeVerb"
+	| "defaultOrder";
+
 export interface ValidationResult {
 	valid: boolean;
 	completed: boolean;
+	messageKey: ValidationMessageKey;
 	messageEn: string;
 	messageEs: string;
 	mismatchIndex?: number;
 }
 
-/**
- * Validates whether an ordered sequence of syntax roles follows Mandarin grammatical rules:
- * Canonical: Subject -> Time -> Location -> Negation -> Verb -> Object
- * Allowed variation: Time -> Subject -> Location -> Negation -> Verb -> Object (Time fronting)
- */
+function buildRoleResult(valid: boolean, reasonKey: RoleOrderReasonKey) {
+	return {
+		valid,
+		reasonKey,
+		reasonEn: en.sentenceBuilder.validation[reasonKey],
+		reasonEs: es.sentenceBuilder.validation[reasonKey],
+	};
+}
+
+function buildValidationResult(
+	valid: boolean,
+	completed: boolean,
+	messageKey: ValidationMessageKey,
+	mismatchIndex?: number,
+): ValidationResult {
+	const result: ValidationResult = {
+		valid,
+		completed,
+		messageKey,
+		messageEn: en.sentenceBuilder.validation[messageKey],
+		messageEs: es.sentenceBuilder.validation[messageKey],
+	};
+	if (mismatchIndex !== undefined) {
+		result.mismatchIndex = mismatchIndex;
+	}
+	return result;
+}
+
 export function validateRoleOrdering(roles: SyntaxRole[]): {
 	valid: boolean;
+	reasonKey: RoleOrderReasonKey;
 	reasonEn: string;
 	reasonEs: string;
 } {
 	if (roles.length <= 1) {
-		return {
-			valid: true,
-			reasonEn: "Valid ordering",
-			reasonEs: "Orden válido",
-		};
+		return buildRoleResult(true, "validOrder");
 	}
 
 	const roleOrderCanonical: Record<SyntaxRole, number> = {
@@ -74,69 +113,50 @@ export function validateRoleOrdering(roles: SyntaxRole[]): {
 
 	const canonicalRanks = roles.map((r) => roleOrderCanonical[r]);
 	if (isMonotonic(canonicalRanks)) {
-		return {
-			valid: true,
-			reasonEn: "Valid canonical order",
-			reasonEs: "Orden canónico válido",
-		};
+		return buildRoleResult(true, "validCanonical");
 	}
 
 	const timeFrontedRanks = roles.map((r) => roleOrderTimeFronted[r]);
 	if (isMonotonic(timeFrontedRanks)) {
-		return {
-			valid: true,
-			reasonEn: "Valid time-fronted order",
-			reasonEs: "Orden con tiempo inicial válido",
-		};
+		return buildRoleResult(true, "validTimeFronted");
 	}
 
-	// Specific diagnostic hints
 	const verbIdx = roles.indexOf("verb");
 	const timeIdx = roles.indexOf("time");
 	const locIdx = roles.indexOf("location");
 
 	if (verbIdx !== -1 && timeIdx !== -1 && timeIdx > verbIdx) {
-		return {
-			valid: false,
-			reasonEn: "In Mandarin, time words must precede the main verb",
-			reasonEs:
-				"En mandarín, las palabras de tiempo deben colocarse antes del verbo principal",
-		};
+		return buildRoleResult(false, "timeBeforeVerb");
 	}
 
 	if (verbIdx !== -1 && locIdx !== -1 && locIdx > verbIdx) {
-		return {
-			valid: false,
-			reasonEn:
-				"In Mandarin, location (zai + place) precedes the main action verb",
-			reasonEs:
-				"En mandarín, el lugar (zai + lugar) precede al verbo de acción",
-		};
+		return buildRoleResult(false, "locationBeforeVerb");
 	}
 
-	return {
-		valid: false,
-		reasonEn:
-			"Mandarin syntactic word order is: Subject + Time + Location + Verb + Object",
-		reasonEs:
-			"El orden de la oración en mandarín es: Sujeto + Tiempo + Lugar + Verbo + Objeto",
-	};
+	return buildRoleResult(false, "defaultOrder");
 }
 
-/**
- * Validates user-placed words against the target sentence requirements.
- */
+function matchedPrefixLength(
+	placedIds: readonly string[],
+	candidate: readonly string[],
+): number {
+	let matched = 0;
+	while (
+		matched < placedIds.length &&
+		matched < candidate.length &&
+		placedIds[matched] === candidate[matched]
+	) {
+		matched += 1;
+	}
+	return matched;
+}
+
 export function validateSentenceAssembly(
 	placedIds: string[],
 	sentence: SyntaxSentence,
 ): ValidationResult {
 	if (placedIds.length === 0) {
-		return {
-			valid: false,
-			completed: false,
-			messageEn: "Assemble words onto the slot track",
-			messageEs: "Arrastre o toque palabras para ubicarlas en la ranura",
-		};
+		return buildValidationResult(false, false, "empty");
 	}
 
 	const isTargetMatch = (target: string[]) =>
@@ -144,70 +164,49 @@ export function validateSentenceAssembly(
 		placedIds.every((id, idx) => id === target[idx]);
 
 	if (isTargetMatch(sentence.targetOrder)) {
-		return {
-			valid: true,
-			completed: true,
-			messageEn: "Correct sentence structure!",
-			messageEs: "¡Estructura de oración correcta!",
-		};
+		return buildValidationResult(true, true, "correct");
 	}
 
 	if (sentence.allowedAlternatives) {
 		for (const alt of sentence.allowedAlternatives) {
 			if (isTargetMatch(alt)) {
-				return {
-					valid: true,
-					completed: true,
-					messageEn: "Correct alternative structure!",
-					messageEs: "¡Estructura alternativa correcta!",
-				};
+				return buildValidationResult(true, true, "correctAlternative");
 			}
 		}
 	}
 
-	// Check partial prefix correctness
 	const isPrefix = (target: string[]) =>
 		placedIds.length < target.length &&
 		placedIds.every((id, idx) => id === target[idx]);
 
 	if (isPrefix(sentence.targetOrder)) {
-		return {
-			valid: true,
-			completed: false,
-			messageEn: "Word order is correct so far, keep going",
-			messageEs: "El orden es correcto hasta ahora, continúe",
-		};
+		return buildValidationResult(true, false, "partialValid");
 	}
 
 	if (sentence.allowedAlternatives) {
 		for (const alt of sentence.allowedAlternatives) {
 			if (isPrefix(alt)) {
-				return {
-					valid: true,
-					completed: false,
-					messageEn: "Word order is correct so far, keep going",
-					messageEs: "El orden es correcto hasta ahora, continúe",
-				};
+				return buildValidationResult(true, false, "partialValid");
 			}
 		}
 	}
 
-	// Find the first mismatch index
-	let mismatchIdx = 0;
-	while (
-		mismatchIdx < placedIds.length &&
-		placedIds[mismatchIdx] === sentence.targetOrder[mismatchIdx]
-	) {
-		mismatchIdx++;
+	const candidates = [
+		sentence.targetOrder,
+		...(sentence.allowedAlternatives ?? []),
+	];
+	let bestPrefix = 0;
+	for (const candidate of candidates) {
+		const prefix = matchedPrefixLength(placedIds, candidate);
+		if (prefix > bestPrefix) {
+			bestPrefix = prefix;
+		}
 	}
 
-	return {
-		valid: false,
-		completed: placedIds.length === sentence.targetOrder.length,
-		messageEn:
-			"Word order mismatch. Check standard Mandarin sentence structure",
-		messageEs:
-			"Orden incorrecto. Revise la estructura sintáctica estándar en mandarín",
-		mismatchIndex: mismatchIdx,
-	};
+	return buildValidationResult(
+		false,
+		placedIds.length === sentence.targetOrder.length,
+		"mismatch",
+		bestPrefix,
+	);
 }

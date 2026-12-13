@@ -2,13 +2,15 @@
 	import { onDestroy, onMount } from "svelte";
 	import CategoryReviewButton from "#lib/components/CategoryReviewButton.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
+	import { toneCssVar } from "#lib/data/pinyin";
+	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import {
 		CATEGORIES,
 		type WordCategory,
 		wordMatrix,
 	} from "#lib/state/word-matrix.svelte";
-	import type { WordBankEntry, WordBankItem } from "#lib/types/catalogs";
+	import { shuffle } from "#lib/utils/shuffle";
 
 	type MatrixMode = "word-list" | "flashcards" | "learn" | "match";
 
@@ -25,17 +27,17 @@
 		initMatch();
 	}
 
-	function itemMeaning(item: WordBankItem | WordBankEntry): string {
+	function itemMeaning(item: AnyWordBankItem): string {
 		return i18n.current === "es" ? item.es : item.en;
 	}
 
-	// ---------------------------------------------------------------------------
-	// Flashcards Mode State and Logic
-	// ---------------------------------------------------------------------------
 	let cardIndex = $state(0);
 	let isFlipped = $state(false);
 
 	let currentWordList = $derived(wordMatrix.activeCategory.items);
+	let currentWordById = $derived(
+		new Map(currentWordList.map((item) => [item.id, item])),
+	);
 	let currentCard = $derived(
 		currentWordList[cardIndex % currentWordList.length] ?? currentWordList[0],
 	);
@@ -64,7 +66,21 @@
 
 	function handleKeydown(event: KeyboardEvent) {
 		if (currentMode !== "flashcards") return;
+		const target = event.target;
+		if (
+			target instanceof HTMLInputElement ||
+			target instanceof HTMLTextAreaElement ||
+			target instanceof HTMLSelectElement
+		) {
+			return;
+		}
 		if (event.code === "Space" || event.key === "Enter") {
+			if (
+				target instanceof HTMLButtonElement ||
+				target instanceof HTMLAnchorElement
+			) {
+				return;
+			}
 			event.preventDefault();
 			flipCard();
 		} else if (event.key === "ArrowRight") {
@@ -74,15 +90,12 @@
 		}
 	}
 
-	// ---------------------------------------------------------------------------
-	// Learn Mode (Quiz) State and Logic
-	// ---------------------------------------------------------------------------
 	let quizIndex = $state(0);
-	let selectedOption = $state<string | null>(null);
+	let selectedOptionId = $state<string | null>(null);
 	let quizAnswered = $state(false);
 	let quizScore = $state({ correct: 0, total: 0 });
 	let quizCompleted = $state(false);
-	let quizOptions = $state<string[]>([]);
+	let quizOptionIds = $state<string[]>([]);
 
 	let quizTarget = $derived(
 		currentWordList[quizIndex % currentWordList.length],
@@ -90,7 +103,7 @@
 
 	function resetLearn() {
 		quizIndex = 0;
-		selectedOption = null;
+		selectedOptionId = null;
 		quizAnswered = false;
 		quizScore = { correct: 0, total: 0 };
 		quizCompleted = false;
@@ -100,22 +113,18 @@
 	function generateQuizOptions() {
 		const target = currentWordList[quizIndex % currentWordList.length];
 		if (!target) return;
-		const targetAnswer = itemMeaning(target);
 		const others = currentWordList
 			.filter((w) => w.id !== target.id)
-			.map((w) => itemMeaning(w));
-
-		// Deterministic pseudo-random shuffle for options
-		const shuffledOthers = [...others].sort(() => Math.random() - 0.5);
-		const distractors = shuffledOthers.slice(0, 3);
-		quizOptions = [...distractors, targetAnswer].sort(() => Math.random() - 0.5);
+			.map((w) => w.id);
+		const distractors = shuffle(others).slice(0, 3);
+		quizOptionIds = shuffle([...distractors, target.id]);
 	}
 
-	function answerQuiz(option: string) {
+	function answerQuiz(optionId: string) {
 		if (quizAnswered || !quizTarget) return;
-		selectedOption = option;
+		selectedOptionId = optionId;
 		quizAnswered = true;
-		const isCorrect = option === itemMeaning(quizTarget);
+		const isCorrect = optionId === quizTarget.id;
 		quizScore = {
 			correct: quizScore.correct + (isCorrect ? 1 : 0),
 			total: quizScore.total + 1,
@@ -127,19 +136,15 @@
 			quizCompleted = true;
 		} else {
 			quizIndex++;
-			selectedOption = null;
+			selectedOptionId = null;
 			quizAnswered = false;
 			generateQuizOptions();
 		}
 	}
 
-	// ---------------------------------------------------------------------------
-	// Match Mode (Speed Tile Pairing) State and Logic
-	// ---------------------------------------------------------------------------
 	interface MatchTile {
 		id: string;
 		wordId: string;
-		text: string;
 		type: "hanzi" | "meaning";
 		matched: boolean;
 	}
@@ -150,11 +155,23 @@
 	let matchTimerSeconds = $state(0);
 	let matchTimerActive = $state(false);
 	let matchTimerInterval: ReturnType<typeof setInterval> | null = null;
+	let mismatchTimeout: ReturnType<typeof setTimeout> | null = null;
 	let matchGameCompleted = $state(false);
 	let mismatchFlash = $state(false);
 
+	function clearMatchTimers() {
+		if (matchTimerInterval) {
+			clearInterval(matchTimerInterval);
+			matchTimerInterval = null;
+		}
+		if (mismatchTimeout) {
+			clearTimeout(mismatchTimeout);
+			mismatchTimeout = null;
+		}
+	}
+
 	function initMatch() {
-		if (matchTimerInterval) clearInterval(matchTimerInterval);
+		clearMatchTimers();
 		matchTimerActive = false;
 		matchTimerSeconds = 0;
 		matchGameCompleted = false;
@@ -162,28 +179,25 @@
 		selectedTileB = null;
 		mismatchFlash = false;
 
-		// Select up to 6 words
-		const pool = [...currentWordList].sort(() => Math.random() - 0.5).slice(0, 6);
+		const pool = shuffle(currentWordList).slice(0, 6);
 		const tiles: MatchTile[] = [];
 
 		for (const word of pool) {
 			tiles.push({
 				id: `h_${word.id}`,
 				wordId: word.id,
-				text: word.characters,
 				type: "hanzi",
 				matched: false,
 			});
 			tiles.push({
 				id: `m_${word.id}`,
 				wordId: word.id,
-				text: itemMeaning(word),
 				type: "meaning",
 				matched: false,
 			});
 		}
 
-		matchTiles = tiles.sort(() => Math.random() - 0.5);
+		matchTiles = shuffle(tiles);
 	}
 
 	function startMatchTimer() {
@@ -217,21 +231,20 @@
 			tileA.wordId === tileB.wordId &&
 			tileA.type !== tileB.type
 		) {
-			// Matched!
 			tileA.matched = true;
 			tileB.matched = true;
 			selectedTileA = null;
 			selectedTileB = null;
 
-			if (matchTiles.every((t) => t.matched)) {
-				if (matchTimerInterval) clearInterval(matchTimerInterval);
+			if (matchTiles.every((entry) => entry.matched)) {
+				clearMatchTimers();
 				matchTimerActive = false;
 				matchGameCompleted = true;
 			}
 		} else {
-			// Mismatch
 			mismatchFlash = true;
-			setTimeout(() => {
+			mismatchTimeout = setTimeout(() => {
+				mismatchTimeout = null;
 				selectedTileA = null;
 				selectedTileB = null;
 				mismatchFlash = false;
@@ -239,8 +252,14 @@
 		}
 	}
 
+	function tileText(tile: MatchTile): string {
+		const word = currentWordById.get(tile.wordId);
+		if (!word) return "";
+		return tile.type === "hanzi" ? word.characters : itemMeaning(word);
+	}
+
 	$effect(() => {
-		if (currentMode === "learn" && quizOptions.length === 0) {
+		if (currentMode === "learn" && quizOptionIds.length === 0) {
 			generateQuizOptions();
 		}
 		if (currentMode === "match" && matchTiles.length === 0) {
@@ -249,7 +268,7 @@
 	});
 
 	onDestroy(() => {
-		if (matchTimerInterval) clearInterval(matchTimerInterval);
+		clearMatchTimers();
 	});
 </script>
 
@@ -265,9 +284,8 @@
 		</span>
 	</SectionHeader>
 
-	<!-- Mode Switcher Tabs -->
 	<div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-3">
-		<div class="flex items-center gap-2" role="tablist" aria-label="Study Modes">
+		<div class="flex items-center gap-2" role="tablist" aria-label={t().matrix.title}>
 			<button
 				type="button"
 				role="tab"
@@ -276,7 +294,10 @@
 				class:text-ink={currentMode === "word-list"}
 				class:shadow-[2px_2px_0px_#1E1B18]={currentMode === "word-list"}
 				aria-selected={currentMode === "word-list"}
-				onclick={() => { currentMode = "word-list"; }}
+				onclick={() => {
+					clearMatchTimers();
+					currentMode = "word-list";
+				}}
 			>
 				{t().matrix.wordList}
 			</button>
@@ -289,6 +310,7 @@
 				class:shadow-[2px_2px_0px_#1E1B18]={currentMode === "flashcards"}
 				aria-selected={currentMode === "flashcards"}
 				onclick={() => {
+					clearMatchTimers();
 					currentMode = "flashcards";
 					resetFlashcard();
 				}}
@@ -304,6 +326,7 @@
 				class:shadow-[2px_2px_0px_#1E1B18]={currentMode === "learn"}
 				aria-selected={currentMode === "learn"}
 				onclick={() => {
+					clearMatchTimers();
 					currentMode = "learn";
 					resetLearn();
 				}}
@@ -327,12 +350,20 @@
 			</button>
 		</div>
 
-		<span class="font-mono text-xs text-ink-muted tabular-nums">
-			{wordMatrix.activeCategory.items.length} {t().matrix.wordsCount}
-		</span>
+		<div class="flex items-center gap-2">
+			<div role="status" aria-live="polite">
+				{#if wordMatrix.audioUnavailableId}
+					<span class="data-pill bg-alert px-2 py-0.5 text-xs font-bold text-card">
+						{t().common.audioUnavailable}
+					</span>
+				{/if}
+			</div>
+			<span class="font-mono text-xs text-ink-muted tabular-nums">
+				{wordMatrix.activeCategory.items.length} {t().matrix.wordsCount}
+			</span>
+		</div>
 	</div>
 
-	<!-- 8 Category Tabs -->
 	<div class="flex flex-wrap items-center gap-2" aria-label={t().matrix.title}>
 		{#each CATEGORIES as cat (cat.key)}
 			<button
@@ -351,7 +382,6 @@
 	</div>
 
 	{#if currentMode === "word-list"}
-		<!-- Accessible Search Input Filter -->
 		<div class="mech-card p-3 flex items-center gap-3">
 			<label for="vocab-search" class="sr-only">{t().common.search}</label>
 			<svg class="w-4 h-4 text-ink-muted flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -379,7 +409,6 @@
 			{/if}
 		</div>
 
-		<!-- Vocabulary Data Table -->
 		<div class="mech-card overflow-hidden">
 			<div class="overflow-x-auto">
 				<table class="w-full text-left border-collapse" aria-label={t().matrix.title}>
@@ -444,12 +473,10 @@
 				</table>
 			</div>
 
-			<!-- Bottom Category Practice Bar -->
 			<CategoryReviewButton />
 		</div>
 
 	{:else if currentMode === "flashcards"}
-		<!-- Flashcards Study Mode -->
 		<div class="mx-auto flex w-full max-w-xl flex-col gap-6">
 			{#if currentCard}
 				<div class="flex items-center justify-between text-xs font-mono text-ink-muted">
@@ -459,29 +486,18 @@
 					<span>{t().matrix.flipHint}</span>
 				</div>
 
-				<!-- Flashcard Mechanical Surface -->
-				<div
-					role="button"
-					tabindex="0"
-					onclick={flipCard}
-					onkeydown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); } }}
-					class="mech-card min-h-[260px] p-8 flex flex-col items-center justify-center cursor-pointer select-none transition-transform hover:-translate-y-0.5 relative overflow-hidden text-center bg-card"
-				>
-					<!-- Tone Multi-Stripe Top Edge Accent -->
-					<div class="absolute top-0 left-0 right-0 flex flex-col" aria-hidden="true">
+				<div class="mech-card relative overflow-hidden bg-card transition-transform hover:-translate-y-0.5">
+					<div class="absolute top-0 left-0 right-0 flex flex-col pointer-events-none" aria-hidden="true">
 						<span class="h-1 bg-tone-1"></span>
 						<span class="h-1 bg-tone-2"></span>
 						<span class="h-1 bg-tone-3"></span>
 						<span class="h-1 bg-tone-4"></span>
 					</div>
 
-					<div class="absolute top-4 right-4">
+					<div class="absolute top-4 right-4 z-10">
 						<button
 							type="button"
-							onclick={(e) => {
-								e.stopPropagation();
-								void wordMatrix.playAudio(currentCard);
-							}}
+							onclick={() => void wordMatrix.playAudio(currentCard)}
 							class="mech-btn px-3 py-1.5 text-xs font-mono inline-flex items-center gap-1 cursor-pointer"
 							aria-label="{t().common.playAudio}: {currentCard.characters}"
 						>
@@ -489,43 +505,46 @@
 						</button>
 					</div>
 
-					{#if !isFlipped}
-						<!-- Front of Card: Hanzi -->
-						<div class="flex flex-col items-center gap-3">
-							<span class="font-hanzi text-6xl font-bold text-ink">
-								{currentCard.characters}
-							</span>
-							<span class="font-sans text-xs text-ink-muted mt-2">
-								{t().matrix.flipHint}
-							</span>
-						</div>
-					{:else}
-						<!-- Back of Card: Pinyin and Meaning -->
-						<div class="flex flex-col items-center gap-2">
-							<span class="font-hanzi text-2xl font-bold text-ink-muted/80">
-								{currentCard.characters}
-							</span>
-							<span class="font-mono text-3xl font-bold text-ink">
-								{currentCard.pinyin}
-							</span>
-							<span class="font-sans text-lg font-bold text-action mt-1">
-								{itemMeaning(currentCard)}
-							</span>
-							<div class="flex gap-1.5 mt-3">
-								{#each currentCard.tones as tone}
-									<span
-										class="data-pill px-2.5 py-0.5 text-xs text-card font-bold"
-										style="background-color: var(--color-tone-{tone});"
-									>
-										T{tone}
-									</span>
-								{/each}
+					<button
+						type="button"
+						onclick={flipCard}
+						class="w-full min-h-[260px] p-8 flex flex-col items-center justify-center cursor-pointer select-none text-center"
+					>
+						{#if !isFlipped}
+							<div class="flex flex-col items-center gap-3">
+								<span class="font-hanzi text-6xl font-bold text-ink">
+									{currentCard.characters}
+								</span>
+								<span class="font-sans text-xs text-ink-muted mt-2">
+									{t().matrix.flipHint}
+								</span>
 							</div>
-						</div>
-					{/if}
+						{:else}
+							<div class="flex flex-col items-center gap-2">
+								<span class="font-hanzi text-2xl font-bold text-ink-muted/80">
+									{currentCard.characters}
+								</span>
+								<span class="font-mono text-3xl font-bold text-ink">
+									{currentCard.pinyin}
+								</span>
+								<span class="font-sans text-lg font-bold text-action mt-1">
+									{itemMeaning(currentCard)}
+								</span>
+								<div class="flex gap-1.5 mt-3">
+									{#each currentCard.tones as tone}
+										<span
+											class="data-pill px-2.5 py-0.5 text-xs text-card font-bold"
+											style="background-color: {toneCssVar(tone)};"
+										>
+											T{tone}
+										</span>
+									{/each}
+								</div>
+							</div>
+						{/if}
+					</button>
 				</div>
 
-				<!-- Navigation Controls -->
 				<div class="flex items-center justify-between pt-2">
 					<button
 						type="button"
@@ -559,7 +578,6 @@
 		</div>
 
 	{:else if currentMode === "learn"}
-		<!-- Learn Mode (Multiple Choice Quiz) -->
 		<div class="mx-auto flex w-full max-w-xl flex-col gap-6">
 			{#if quizCompleted}
 				<div class="mech-card p-8 flex flex-col items-center gap-4 text-center">
@@ -607,27 +625,29 @@
 					</span>
 				</div>
 
-				<!-- 4 Option Buttons -->
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-					{#each quizOptions as opt}
-						{@const isCorrect = opt === itemMeaning(quizTarget)}
-						{@const isChosen = opt === selectedOption}
-						<button
-							type="button"
-							disabled={quizAnswered}
-							onclick={() => answerQuiz(opt)}
-							class="mech-card p-4 font-sans text-sm font-bold text-left cursor-pointer transition-all disabled:cursor-default"
-							class:bg-card={!quizAnswered}
-							class:hover:bg-panel={!quizAnswered}
-							class:bg-green-100={quizAnswered && isCorrect}
-							class:text-success={quizAnswered && isCorrect}
-							class:border-success={quizAnswered && isCorrect}
-							class:bg-red-100={quizAnswered && isChosen && !isCorrect}
-							class:text-alert={quizAnswered && isChosen && !isCorrect}
-							class:border-alert={quizAnswered && isChosen && !isCorrect}
-						>
-							{opt}
-						</button>
+					{#each quizOptionIds as optId (optId)}
+						{@const optWord = currentWordById.get(optId)}
+						{#if optWord}
+							{@const isCorrect = optId === quizTarget.id}
+							{@const isChosen = optId === selectedOptionId}
+							<button
+								type="button"
+								disabled={quizAnswered}
+								onclick={() => answerQuiz(optId)}
+								class="mech-card p-4 font-sans text-sm font-bold text-left cursor-pointer transition-all disabled:cursor-default"
+								class:bg-card={!quizAnswered}
+								class:hover:bg-panel={!quizAnswered}
+								class:bg-green-100={quizAnswered && isCorrect}
+								class:text-success={quizAnswered && isCorrect}
+								class:border-success={quizAnswered && isCorrect}
+								class:bg-red-100={quizAnswered && isChosen && !isCorrect}
+								class:text-alert={quizAnswered && isChosen && !isCorrect}
+								class:border-alert={quizAnswered && isChosen && !isCorrect}
+							>
+								{itemMeaning(optWord)}
+							</button>
+						{/if}
 					{/each}
 				</div>
 
@@ -647,7 +667,6 @@
 		</div>
 
 	{:else if currentMode === "match"}
-		<!-- Match Mode (Speed Pairing Tile Game) -->
 		<div class="mx-auto flex w-full max-w-2xl flex-col gap-6">
 			<div class="flex items-center justify-between text-xs font-mono text-ink-muted">
 				<span class="data-pill px-2.5 py-1 font-bold">
@@ -675,7 +694,6 @@
 					</button>
 				</div>
 			{:else}
-				<!-- Tiles Grid -->
 				<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
 					{#each matchTiles as tile, idx (tile.id)}
 						{@const isSelected = selectedTileA === idx || selectedTileB === idx}
@@ -683,21 +701,20 @@
 							type="button"
 							disabled={tile.matched}
 							onclick={() => handleTileClick(idx)}
-							class="mech-card min-h-[90px] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none disabled:opacity-20 disabled:cursor-default"
+							class="mech-card min-h-[90px] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none disabled:opacity-20 disabled:cursor-default {isSelected && !mismatchFlash ? 'bg-action/10' : ''}"
 							class:bg-card={!isSelected && !tile.matched}
 							class:ring-2={isSelected}
 							class:ring-action={isSelected && !mismatchFlash}
 							class:ring-alert={isSelected && mismatchFlash}
 							class:bg-red-50={isSelected && mismatchFlash}
-							class:bg-action-50={isSelected && !mismatchFlash}
 						>
 							{#if tile.type === "hanzi"}
 								<span class="font-hanzi text-2xl font-bold text-ink">
-									{tile.text}
+									{tileText(tile)}
 								</span>
 							{:else}
 								<span class="font-sans text-xs font-bold text-ink-muted">
-									{tile.text}
+									{tileText(tile)}
 								</span>
 							{/if}
 						</button>

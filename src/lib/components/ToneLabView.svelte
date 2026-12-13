@@ -6,6 +6,7 @@
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import StimulusCard from "#lib/components/StimulusCard.svelte";
 	import isolatedTones from "#lib/data/isolated-tones.json";
+	import { normalizePinyinSearch, toneCssVar } from "#lib/data/pinyin";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { lab } from "#lib/state/tone-lab.svelte";
 	import type { IsolatedToneItem } from "#lib/types/catalogs";
@@ -78,7 +79,7 @@
 		if (/^(b vs p|d vs t|g vs k|zh vs ch|z vs c|j vs q)/.test(contrast)) {
 			return "aspiration";
 		}
-		if (/^(zh vs z|ch vs c|sh vs s)/.test(contrast)) {
+		if (/^(z vs zh|c vs ch|s vs sh|zh vs z|ch vs c|sh vs s)/.test(contrast)) {
 			return "sibilants";
 		}
 		if (/^(x vs sh|f vs h|n vs l|l vs r|q vs x|j vs zh)/.test(contrast)) {
@@ -107,10 +108,16 @@
 		}
 		if (searchQuery.trim() !== "") {
 			const q = searchQuery.trim().toLowerCase();
+			const normalizedQ = normalizePinyinSearch(searchQuery);
 			list = list.filter(
 				(item) =>
 					item.syllable.toLowerCase().includes(q) ||
-					item.tones.some((t) => t.pinyin.toLowerCase().includes(q)),
+					normalizePinyinSearch(item.syllable).includes(normalizedQ) ||
+					item.tones.some(
+						(variant) =>
+							variant.pinyin.toLowerCase().includes(q) ||
+							normalizePinyinSearch(variant.pinyin).includes(normalizedQ),
+					),
 			);
 		}
 		return list;
@@ -141,19 +148,23 @@
 		}
 		if (searchQuery.trim() !== "") {
 			const q = searchQuery.trim().toLowerCase();
+			const normalizedQ = normalizePinyinSearch(searchQuery);
 			list = list.filter(
 				(item) =>
 					item.pinyin.toLowerCase().includes(q) ||
+					normalizePinyinSearch(item.pinyin).includes(normalizedQ) ||
 					item.syllables.some((s) => s.syllable.toLowerCase().includes(q)) ||
 					(item.hanzi && item.hanzi.includes(q)) ||
 					(item.label && item.label.toLowerCase().includes(q)) ||
 					(item.itemA &&
 						(item.itemA.pinyin.toLowerCase().includes(q) ||
+							normalizePinyinSearch(item.itemA.pinyin).includes(normalizedQ) ||
 							item.itemA.hanzi.includes(q) ||
 							item.itemA.en.toLowerCase().includes(q) ||
 							item.itemA.es.toLowerCase().includes(q))) ||
 					(item.itemB &&
 						(item.itemB.pinyin.toLowerCase().includes(q) ||
+							normalizePinyinSearch(item.itemB.pinyin).includes(normalizedQ) ||
 							item.itemB.hanzi.includes(q) ||
 							item.itemB.en.toLowerCase().includes(q) ||
 							item.itemB.es.toLowerCase().includes(q))),
@@ -198,7 +209,20 @@
 	function startListenPick(): void {
 		lab.teardown();
 		viewMode = "listen-pick";
-		void lab.playBlindPrompt();
+		if (lab.mode === "minimal") {
+			void lab.playMinimalPrompt();
+		} else {
+			void lab.playBlindPrompt();
+		}
+	}
+
+	function nextListenPrompt(): void {
+		if (lab.mode === "minimal") {
+			lab.setIndex(1);
+			void lab.playMinimalPrompt();
+		} else {
+			void lab.playBlindPrompt();
+		}
 	}
 
 	function startSpeakMatch(): void {
@@ -768,6 +792,12 @@
 										{/if}
 									</td>
 								</tr>
+							{:else}
+								<tr>
+									<td colspan="6" class="py-8 text-center text-sm text-ink-muted">
+										{t().toneLab.noResults}
+									</td>
+								</tr>
 							{/each}
 						{:else}
 							{#each filteredPairsList as item (item.id)}
@@ -857,14 +887,14 @@
 											<div class="flex items-center gap-1.5 flex-wrap">
 												<span
 													class="data-pill px-2 py-0.5 text-xs text-card font-bold"
-													style="background-color: var(--color-tone-{item.tones[0]});"
+													style="background-color: {toneCssVar(item.tones[0] ?? 0)};"
 												>
-													T{item.tones[0]}
+													T{item.tones[0] ?? 0}
 												</span>
 												<span class="text-ink-muted text-xs font-bold">+</span>
 												<span
 													class="data-pill px-2 py-0.5 text-xs text-card font-bold"
-													style="background-color: var(--color-tone-{item.tones[1] ?? 0});"
+													style="background-color: {toneCssVar(item.tones[1] ?? 0)};"
 												>
 													T{item.tones[1] ?? 0}
 												</span>
@@ -901,6 +931,12 @@
 											</button>
 										</td>
 									{/if}
+								</tr>
+							{:else}
+								<tr>
+									<td colspan="5" class="py-8 text-center text-sm text-ink-muted">
+										{t().toneLab.noResults}
+									</td>
 								</tr>
 							{/each}
 						{/if}
@@ -942,39 +978,107 @@
 		/>
 
 		<div class="mx-auto flex w-full max-w-xl flex-col gap-6">
-			<section class="mech-card p-6 flex flex-col items-center gap-5 text-center">
-				<h2 class="sr-only">Ear Training</h2>
-				<button
-					type="button"
-					class="mech-btn px-6 py-4 font-display text-lg font-bold disabled:opacity-40 cursor-pointer inline-flex items-center gap-2"
-					disabled={blindBusy}
-					onclick={() => void lab.playBlindPrompt()}
-				>
-					<span aria-hidden="true">▶</span>
-					<span>{t().toneLab.playReference}</span>
-				</button>
-
-				<div role="status" aria-live="polite" class="min-h-[28px] flex items-center justify-center">
-					{#if lab.blindFeedback !== "idle"}
-						<span
-							class="data-pill px-3 py-1 text-sm text-card font-bold"
-							class:bg-success={lab.blindFeedback === "correct"}
-							class:bg-alert={lab.blindFeedback === "incorrect"}
-						>
-							{lab.blindFeedback === "correct"
-								? t().common.valid
-								: t().common.retry}
+			{#if lab.mode === "minimal" && current?.itemA && current?.itemB}
+				{@const itemA = current.itemA}
+				{@const itemB = current.itemB}
+				<section class="mech-card p-6 flex flex-col items-center gap-5 text-center">
+					<h2 class="sr-only">Ear Training</h2>
+					{#if current.label}
+						<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold">
+							{current.label}
 						</span>
 					{/if}
-				</div>
+					<p class="font-sans text-xs text-ink-muted">
+						{t().toneLab.minimalListenPrompt}
+					</p>
+					<button
+						type="button"
+						class="mech-btn px-6 py-4 font-display text-lg font-bold disabled:opacity-40 cursor-pointer inline-flex items-center gap-2"
+						disabled={blindBusy}
+						onclick={() => void lab.playMinimalPrompt()}
+					>
+						<span aria-hidden="true">▶</span>
+						<span>{t().toneLab.playReference}</span>
+					</button>
 
-				<div class="w-full pt-2">
-					<EarTrainingPad
-						disabled={lab.blindTarget === null || blindBusy || lab.blindFeedback !== "idle"}
-						onSelect={(tone) => void lab.answerBlindTone(tone)}
-					/>
-				</div>
-			</section>
+					<div role="status" aria-live="polite" class="min-h-[28px] flex items-center justify-center">
+						{#if lab.minimalResult !== null}
+							<span
+								class="data-pill px-3 py-1 text-sm text-card font-bold"
+								class:bg-success={lab.minimalResult}
+								class:bg-alert={!lab.minimalResult}
+							>
+								{lab.minimalResult ? t().common.valid : t().common.retry}
+							</span>
+						{/if}
+					</div>
+
+					<div class="grid grid-cols-2 gap-3 w-full pt-2">
+						<button
+							type="button"
+							disabled={blindBusy || lab.minimalAnswered !== null}
+							onclick={() => void lab.answerMinimal("A")}
+							class="mech-btn p-4 flex flex-col items-center gap-1 cursor-pointer disabled:opacity-60"
+							class:bg-green-100={lab.minimalAnswered !== null && lab.minimalTarget === "A"}
+							class:bg-red-100={lab.minimalAnswered === "A" && lab.minimalTarget !== "A"}
+						>
+							<span class="font-hanzi text-3xl font-bold text-ink">{itemA.hanzi}</span>
+							<span class="font-mono text-sm font-bold text-ink">{itemA.pinyin}</span>
+							<span class="font-sans text-xs text-ink-muted">
+								{i18n.locale === "es" ? itemA.es : itemA.en}
+							</span>
+						</button>
+						<button
+							type="button"
+							disabled={blindBusy || lab.minimalAnswered !== null}
+							onclick={() => void lab.answerMinimal("B")}
+							class="mech-btn p-4 flex flex-col items-center gap-1 cursor-pointer disabled:opacity-60"
+							class:bg-green-100={lab.minimalAnswered !== null && lab.minimalTarget === "B"}
+							class:bg-red-100={lab.minimalAnswered === "B" && lab.minimalTarget !== "B"}
+						>
+							<span class="font-hanzi text-3xl font-bold text-ink">{itemB.hanzi}</span>
+							<span class="font-mono text-sm font-bold text-ink">{itemB.pinyin}</span>
+							<span class="font-sans text-xs text-ink-muted">
+								{i18n.locale === "es" ? itemB.es : itemB.en}
+							</span>
+						</button>
+					</div>
+				</section>
+			{:else}
+				<section class="mech-card p-6 flex flex-col items-center gap-5 text-center">
+					<h2 class="sr-only">Ear Training</h2>
+					<button
+						type="button"
+						class="mech-btn px-6 py-4 font-display text-lg font-bold disabled:opacity-40 cursor-pointer inline-flex items-center gap-2"
+						disabled={blindBusy}
+						onclick={() => void lab.playBlindPrompt()}
+					>
+						<span aria-hidden="true">▶</span>
+						<span>{t().toneLab.playReference}</span>
+					</button>
+
+					<div role="status" aria-live="polite" class="min-h-[28px] flex items-center justify-center">
+						{#if lab.blindFeedback !== "idle"}
+							<span
+								class="data-pill px-3 py-1 text-sm text-card font-bold"
+								class:bg-success={lab.blindFeedback === "correct"}
+								class:bg-alert={lab.blindFeedback === "incorrect"}
+							>
+								{lab.blindFeedback === "correct"
+									? t().common.valid
+									: t().common.retry}
+							</span>
+						{/if}
+					</div>
+
+					<div class="w-full pt-2">
+						<EarTrainingPad
+							disabled={lab.blindTarget === null || blindBusy || lab.blindFeedback !== "idle"}
+							onSelect={(tone) => void lab.answerBlindTone(tone)}
+						/>
+					</div>
+				</section>
+			{/if}
 
 			<div class="flex items-center justify-between">
 				<button
@@ -987,7 +1091,7 @@
 				<button
 					type="button"
 					class="mech-btn px-4 py-2 font-display text-sm font-bold cursor-pointer"
-					onclick={() => void lab.playBlindPrompt()}
+					onclick={nextListenPrompt}
 				>
 					{t().common.next} →
 				</button>

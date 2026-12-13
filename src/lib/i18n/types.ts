@@ -101,6 +101,8 @@ export interface TranslationSchema {
 			finals: string;
 			tones: string;
 		};
+		noResults: string;
+		minimalListenPrompt: string;
 	};
 	wordBank: {
 		title: string;
@@ -212,6 +214,19 @@ export interface TranslationSchema {
 		slotNext: string;
 		wordsPlaced: string;
 		tapToPlace: string;
+		validation: {
+			empty: string;
+			correct: string;
+			correctAlternative: string;
+			partialValid: string;
+			mismatch: string;
+			validOrder: string;
+			validCanonical: string;
+			validTimeFronted: string;
+			timeBeforeVerb: string;
+			locationBeforeVerb: string;
+			defaultOrder: string;
+		};
 	};
 	reader: {
 		title: string;
@@ -224,6 +239,7 @@ export interface TranslationSchema {
 		traceInStudio: string;
 		playSentence: string;
 		characterLookup: string;
+		characterFallback: string;
 	};
 	settings: {
 		title: string;

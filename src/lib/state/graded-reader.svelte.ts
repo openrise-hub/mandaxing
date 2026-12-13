@@ -1,5 +1,7 @@
 import { AudioPlayer } from "#lib/audio/reference-audio";
 import passagesData from "#lib/data/graded-passages.json";
+import { en } from "#lib/i18n/locales/en";
+import { es } from "#lib/i18n/locales/es";
 
 export interface GradedSentence {
 	id: string;
@@ -36,6 +38,7 @@ class GradedReaderState {
 	selectedCharacter = $state<CharacterWordLookup | null>(null);
 	playbackSpeed = $state<0.75 | 1.0>(1.0);
 	isPlaying = $state(false);
+	audioUnavailable = $state(false);
 	showPinyin = $state(false);
 	private player = new AudioPlayer();
 
@@ -55,8 +58,8 @@ class GradedReaderState {
 			this.selectedCharacter = {
 				character,
 				pinyin: "",
-				en: "Character",
-				es: "Caracter",
+				en: en.reader.characterFallback,
+				es: es.reader.characterFallback,
 			};
 		}
 	}
@@ -75,6 +78,7 @@ class GradedReaderState {
 
 	async playSentence(sentence: GradedSentence): Promise<void> {
 		if (sentence.syllables.length === 0) return;
+		this.audioUnavailable = false;
 		this.isPlaying = true;
 		this.activeSentenceId = sentence.id;
 		try {
@@ -86,7 +90,7 @@ class GradedReaderState {
 				{ playbackRate: this.playbackSpeed },
 			);
 		} catch {
-			return;
+			this.audioUnavailable = true;
 		} finally {
 			if (this.activeSentenceId === sentence.id) {
 				this.isPlaying = false;
@@ -97,17 +101,23 @@ class GradedReaderState {
 
 	nextPassage(): void {
 		if (this.currentPassageIndex < this.passages.length - 1) {
+			this.player.stop();
 			this.currentPassageIndex++;
 			this.closePopover();
 			this.activeSentenceId = null;
+			this.isPlaying = false;
+			this.audioUnavailable = false;
 		}
 	}
 
 	previousPassage(): void {
 		if (this.currentPassageIndex > 0) {
+			this.player.stop();
 			this.currentPassageIndex--;
 			this.closePopover();
 			this.activeSentenceId = null;
+			this.isPlaying = false;
+			this.audioUnavailable = false;
 		}
 	}
 }

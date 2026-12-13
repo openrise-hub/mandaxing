@@ -110,6 +110,8 @@ export const es: TranslationSchema = {
 			finals: "Finales nasales (-n vs -ng)",
 			tones: "Contrastes de tono",
 		},
+		noResults: "No se encontraron resultados",
+		minimalListenPrompt: "Escucha y elige la palabra que oyes",
 	},
 	wordBank: {
 		title: "Vocabulario de práctica",
@@ -224,6 +226,23 @@ export const es: TranslationSchema = {
 		slotNext: "Siguiente",
 		wordsPlaced: "palabras colocadas",
 		tapToPlace: "Toque una palabra abajo para colocarla en la ranura",
+		validation: {
+			empty: "Arrastre o toque palabras para ubicarlas en la ranura",
+			correct: "¡Estructura de oración correcta!",
+			correctAlternative: "¡Estructura alternativa correcta!",
+			partialValid: "El orden es correcto hasta ahora, continúe",
+			mismatch:
+				"Orden incorrecto. Revise la estructura sintáctica estándar en mandarín",
+			validOrder: "Orden válido",
+			validCanonical: "Orden canónico válido",
+			validTimeFronted: "Orden con tiempo inicial válido",
+			timeBeforeVerb:
+				"En mandarín, las palabras de tiempo deben colocarse antes del verbo principal",
+			locationBeforeVerb:
+				"En mandarín, el lugar (zai + lugar) precede al verbo de acción",
+			defaultOrder:
+				"El orden de la oración en mandarín es: Sujeto + Tiempo + Lugar + Verbo + Objeto",
+		},
 	},
 	reader: {
 		title: "Lecturas Graduadas",
@@ -236,6 +255,7 @@ export const es: TranslationSchema = {
 		traceInStudio: "Practicar Trazo en Hanzi Studio",
 		playSentence: "Reproducir audio de la oración",
 		characterLookup: "Clic para ver detalles del carácter",
+		characterFallback: "Carácter",
 	},
 	settings: {
 		title: "Ajustes y Datos",

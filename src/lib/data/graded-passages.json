@@ -292,7 +292,44 @@
 				"pinyin": "jīng",
 				"en": "Capital city",
 				"es": "Capital"
-			}
+			},
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Present, now",
+				"es": "Presente, hoy"
+			},
+			{ "character": "我", "pinyin": "wǒ", "en": "I, me", "es": "Yo" },
+			{ "character": "喝", "pinyin": "hē", "en": "To drink", "es": "Beber" },
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completed action particle",
+				"es": "Partícula de acción completada"
+			},
+			{ "character": "水", "pinyin": "shuǐ", "en": "Water", "es": "Agua" },
+			{ "character": "和", "pinyin": "hé", "en": "And, with", "es": "Y, con" },
+			{ "character": "朋", "pinyin": "péng", "en": "Friend", "es": "Amigo" },
+			{
+				"character": "友",
+				"pinyin": "yǒu",
+				"en": "Companion, friend",
+				"es": "Compañero, amigo"
+			},
+			{ "character": "买", "pinyin": "mǎi", "en": "To buy", "es": "Comprar" },
+			{
+				"character": "两",
+				"pinyin": "liǎng",
+				"en": "Two (before classifiers)",
+				"es": "Dos (antes de clasificadores)"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix for people",
+				"es": "Sufijo plural"
+			},
+			{ "character": "去", "pinyin": "qù", "en": "To go", "es": "Ir" }
 		]
 	}
 ]
