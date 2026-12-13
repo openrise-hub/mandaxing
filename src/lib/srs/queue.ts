@@ -40,17 +40,18 @@ export async function ensureCard(
 	itemId: string,
 	now = new Date(),
 ): Promise<SRSCardRecord> {
-	const existing = await db.cards
-		.where("itemId")
-		.equals(itemId)
-		.and((card) => card.itemType === itemType)
-		.first();
-	if (existing) {
-		return existing;
-	}
-	const card = createNewFSRSCard(itemType, itemId, now);
-	card.id = await db.cards.add(card);
-	return card;
+	return db.transaction("rw", [db.cards], async () => {
+		const existing = await db.cards
+			.where("[itemType+itemId]")
+			.equals([itemType, itemId])
+			.first();
+		if (existing) {
+			return existing;
+		}
+		const card = createNewFSRSCard(itemType, itemId, now);
+		card.id = await db.cards.add(card);
+		return card;
+	});
 }
 
 export async function submitReview(

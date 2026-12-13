@@ -34,6 +34,7 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
 	await expect(page.getByText("Backup restored")).toBeVisible();
+	await expect(page.getByText("Due now: 33")).toBeVisible();
 
 	await page.reload();
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();

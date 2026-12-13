@@ -2,8 +2,12 @@
 	import {
 		exportDatabaseToJson,
 		importDatabaseFromJson,
+		MAX_BACKUP_BYTES,
 	} from "#lib/db/backup";
-	import { t } from "#lib/i18n/index.svelte";
+	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { review } from "#lib/state/daily-review.svelte";
+	import { studio } from "#lib/state/hanzi-studio.svelte";
+	import { wordMatrix } from "#lib/state/word-matrix.svelte";
 
 	type BackupStatus = "idle" | "success" | "error" | "exportError";
 
@@ -30,7 +34,17 @@
 		const file = input.files?.[0];
 		if (!file) return;
 		try {
+			if (file.size > MAX_BACKUP_BYTES) {
+				status = "error";
+				return;
+			}
 			await importDatabaseFromJson(await file.text());
+			await Promise.all([
+				i18n.init(),
+				review.rehydrate(),
+				wordMatrix.loadStability(),
+				studio.refreshMastery(),
+			]);
 			status = "success";
 		} catch {
 			status = "error";
