@@ -154,7 +154,7 @@ describe("isolated tones catalog", () => {
 
 	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
 		const scenes = dialoguesData as DialogueScene[];
-		expect(scenes.length).toBe(8);
+		expect(scenes.length).toBe(16);
 		expectUniqueIds(scenes);
 		for (const scene of scenes) {
 			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
@@ -216,7 +216,7 @@ describe("tone pairs catalog", () => {
 
 	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
 		const scenes = dialoguesData as DialogueScene[];
-		expect(scenes.length).toBe(8);
+		expect(scenes.length).toBe(16);
 		expectUniqueIds(scenes);
 		for (const scene of scenes) {
 			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
@@ -266,7 +266,7 @@ describe("minimal pairs catalog", () => {
 
 	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
 		const scenes = dialoguesData as DialogueScene[];
-		expect(scenes.length).toBe(8);
+		expect(scenes.length).toBe(16);
 		expectUniqueIds(scenes);
 		for (const scene of scenes) {
 			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
@@ -287,9 +287,9 @@ describe("minimal pairs catalog", () => {
 });
 
 describe("word banks registry", () => {
-	it("registers all 12 word banks with unique ids and audio-ready entries", () => {
-		expect(WORD_BANKS.length).toBe(12);
-		expect(ALL_WORD_BANK_ITEMS.length).toBe(220);
+	it("registers all 20 word banks with unique ids and audio-ready entries", () => {
+		expect(WORD_BANKS.length).toBe(20);
+		expect(ALL_WORD_BANK_ITEMS.length).toBe(444);
 		expectAudioReadyEntries(ALL_WORD_BANK_ITEMS);
 		for (const bank of WORD_BANKS) {
 			expect(bank.items.length).toBeGreaterThan(0);
@@ -342,7 +342,7 @@ describe("graded reader passages", () => {
 	});
 
 	it("defines comprehension questions for every passage", () => {
-		expect(gradedPassages.length).toBe(8);
+		expect(gradedPassages.length).toBe(16);
 		for (const passage of gradedPassages) {
 			expect(passage.questions.length).toBeGreaterThanOrEqual(2);
 			for (const question of passage.questions) {
@@ -355,7 +355,7 @@ describe("graded reader passages", () => {
 
 	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
 		const scenes = dialoguesData as DialogueScene[];
-		expect(scenes.length).toBe(8);
+		expect(scenes.length).toBe(16);
 		expectUniqueIds(scenes);
 		for (const scene of scenes) {
 			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
@@ -376,8 +376,8 @@ describe("graded reader passages", () => {
 });
 
 describe("guided course units and syntax drills", () => {
-	it("connects all 8 units cleanly to valid banks, characters, drills, and passages", () => {
-		expect(COURSE_UNITS.length).toBe(8);
+	it("connects all 16 units cleanly to valid banks, characters, drills, and passages", () => {
+		expect(COURSE_UNITS.length).toBe(16);
 		const bankKeys = new Set(WORD_BANKS.map((bank) => bank.key));
 		const sentenceIds = new Set(syntaxSentences.map((sentence) => sentence.id));
 		const passageIds = new Set(gradedPassages.map((passage) => passage.id));
@@ -385,7 +385,7 @@ describe("guided course units and syntax drills", () => {
 			ALL_STUDIO_CHARACTERS.map((entry) => entry.character),
 		);
 
-		expect(syntaxSentences.length).toBe(24);
+		expect(syntaxSentences.length).toBe(48);
 		for (const unit of COURSE_UNITS) {
 			expect(bankKeys.has(unit.wordBank)).toBe(true);
 			expect(passageIds.has(unit.passageId)).toBe(true);
@@ -404,7 +404,7 @@ describe("guided course units and syntax drills", () => {
 
 	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
 		const scenes = dialoguesData as DialogueScene[];
-		expect(scenes.length).toBe(8);
+		expect(scenes.length).toBe(16);
 		expectUniqueIds(scenes);
 		for (const scene of scenes) {
 			expect(scene.turns.length).toBeGreaterThanOrEqual(4);

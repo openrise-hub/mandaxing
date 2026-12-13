@@ -27,7 +27,8 @@ describe("Home Dashboard and View Navigation", () => {
 		expect(body).toContain("aria-labelledby=");
 		expect(body).not.toContain('aria-label="Daily Review"');
 		expect(body).toContain("Guided Path");
-		expect(body).toContain("All 8 Units");
+		expect(body).toContain("Unit 1/16");
+		expect(body).toContain("All 16 Units");
 		expect(body).toContain('role="progressbar"');
 	});
 

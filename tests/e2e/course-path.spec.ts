@@ -26,13 +26,13 @@ test.describe("Guided course path and contextual UX", () => {
 		page,
 	}) => {
 		await expect(
-			page.getByText(/Guided Path · Unit 1\/8/i).filter({ visible: true }),
+			page.getByText(/Guided Path · Unit 1\/16/i).filter({ visible: true }),
 		).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: /Start Unit 1/i }),
 		).toBeVisible();
 		await expect(
-			page.getByRole("button", { name: "All 8 Units" }),
+			page.getByRole("button", { name: "All 16 Units" }),
 		).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: "Daily Review", exact: true }),
@@ -45,14 +45,14 @@ test.describe("Guided course path and contextual UX", () => {
 	test("walks through Guided Course steps, persists progress, and hands off across modules", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: "All 8 Units" }).click();
+		await page.getByRole("button", { name: "All 16 Units" }).click();
 		await expect(
 			page.getByRole("heading", { name: "Guided Mandarin Path" }),
 		).toBeVisible();
-		await expect(page.getByText("0 / 48 steps")).toBeVisible();
+		await expect(page.getByText("0 / 96 steps")).toBeVisible();
 
 		await page.getByRole("button", { name: "Mark done" }).first().click();
-		await expect(page.getByText("1 / 48 steps")).toBeVisible();
+		await expect(page.getByText("1 / 96 steps")).toBeVisible();
 
 		await page
 			.getByRole("button", { name: /Practice/i })
@@ -71,10 +71,16 @@ test.describe("Guided course path and contextual UX", () => {
 		await expect(page.getByText("Unit focus (6)")).toBeVisible();
 
 		await page.getByRole("button", { name: /Course Path/i }).click();
-		await expect(page.getByText("2 / 48 steps")).toBeVisible();
+		await expect(page.getByText("2 / 96 steps")).toBeVisible();
 
 		await page.reload();
-		await expect(page.getByText("2 / 48 steps")).toBeVisible();
+		await expect(page.getByText("2 / 96 steps")).toBeVisible();
+
+		await page.getByRole("button", { name: "HSK 2", exact: true }).click();
+		await expect(page.getByText("Unit 09", { exact: true })).toBeVisible();
+		await expect(
+			page.getByText("Seasons, Weather, and Temperatures").first(),
+		).toBeVisible();
 	});
 
 	test("opens contextual How it works guide and story comprehension check", async ({

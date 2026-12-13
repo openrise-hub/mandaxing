@@ -1,0 +1,625 @@
+[
+	{
+		"id": "wb20_xishou",
+		"characters": "洗手",
+		"pinyin": "xǐ shǒu",
+		"syllables": ["xi", "shou"],
+		"tones": [3, 3],
+		"en": "To wash hands",
+		"es": "Lavarse las manos",
+		"breakdown": [
+			{
+				"character": "洗",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water/wash", "es": "lavar" },
+				"phonetic": "先",
+				"phoneticHint": "xiān"
+			},
+			{
+				"character": "手",
+				"radical": "手",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_chuan_yifu",
+		"characters": "穿衣服",
+		"pinyin": "chuān yīfu",
+		"syllables": ["chuan", "yi", "fu"],
+		"tones": [1, 1, 0],
+		"en": "To put on clothes",
+		"es": "Vestirse",
+		"breakdown": [
+			{
+				"character": "穿",
+				"radical": "穴",
+				"radicalMeaning": { "en": "wear", "es": "vestir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "衣",
+				"radical": "衣",
+				"radicalMeaning": { "en": "clothes", "es": "ropa" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "服",
+				"radical": "月",
+				"radicalMeaning": { "en": "garment", "es": "prenda" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_guanmen",
+		"characters": "关门",
+		"pinyin": "guān mén",
+		"syllables": ["guan", "men"],
+		"tones": [1, 2],
+		"en": "To close the door",
+		"es": "Cerrar la puerta",
+		"breakdown": [
+			{
+				"character": "关",
+				"radical": "八",
+				"radicalMeaning": { "en": "close/shut", "es": "cerrar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "门",
+				"radical": "门",
+				"radicalMeaning": { "en": "door", "es": "puerta" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_kaideng",
+		"characters": "开灯",
+		"pinyin": "kāi dēng",
+		"syllables": ["kai", "deng"],
+		"tones": [1, 1],
+		"en": "To turn on the light",
+		"es": "Encender la luz",
+		"breakdown": [
+			{
+				"character": "开",
+				"radical": "廾",
+				"radicalMeaning": { "en": "open/turn on", "es": "encender" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "灯",
+				"radical": "火",
+				"radicalMeaning": { "en": "fire/lamp", "es": "lámpara" },
+				"phonetic": "丁",
+				"phoneticHint": "dīng"
+			}
+		]
+	},
+	{
+		"id": "wb20_dasao",
+		"characters": "打扫",
+		"pinyin": "dǎsǎo",
+		"syllables": ["da", "sao"],
+		"tones": [3, 3],
+		"en": "To clean, sweep",
+		"es": "Limpiar, barrer",
+		"breakdown": [
+			{
+				"character": "打",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": "丁",
+				"phoneticHint": "dīng"
+			},
+			{
+				"character": "扫",
+				"radical": "扌",
+				"radicalMeaning": { "en": "sweep", "es": "barrer" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_na",
+		"characters": "拿",
+		"pinyin": "ná",
+		"syllables": ["na"],
+		"tones": [2],
+		"en": "To hold, pick up",
+		"es": "Tomar, agarrar",
+		"breakdown": [
+			{
+				"character": "拿",
+				"radical": "手",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_fang",
+		"characters": "放",
+		"pinyin": "fàng",
+		"syllables": ["fang"],
+		"tones": [4],
+		"en": "To put, place",
+		"es": "Poner, colocar",
+		"breakdown": [
+			{
+				"character": "放",
+				"radical": "攵",
+				"radicalMeaning": { "en": "put/release", "es": "poner" },
+				"phonetic": "方",
+				"phoneticHint": "fāng"
+			}
+		]
+	},
+	{
+		"id": "wb20_zhao",
+		"characters": "找",
+		"pinyin": "zhǎo",
+		"syllables": ["zhao"],
+		"tones": [3],
+		"en": "To look for, seek",
+		"es": "Buscar",
+		"breakdown": [
+			{
+				"character": "找",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand/seek", "es": "buscar" },
+				"phonetic": "戈",
+				"phoneticHint": "gē"
+			}
+		]
+	},
+	{
+		"id": "wb20_deng",
+		"characters": "等",
+		"pinyin": "děng",
+		"syllables": ["deng"],
+		"tones": [3],
+		"en": "To wait",
+		"es": "Esperar",
+		"breakdown": [
+			{
+				"character": "等",
+				"radical": "竹",
+				"radicalMeaning": { "en": "wait/rank", "es": "esperar" },
+				"phonetic": "寺",
+				"phoneticHint": "sì"
+			}
+		]
+	},
+	{
+		"id": "wb20_song",
+		"characters": "送",
+		"pinyin": "sòng",
+		"syllables": ["song"],
+		"tones": [4],
+		"en": "To deliver, give as a gift",
+		"es": "Enviar, regalar",
+		"breakdown": [
+			{
+				"character": "送",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/send", "es": "enviar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_jie",
+		"characters": "借",
+		"pinyin": "jiè",
+		"syllables": ["jie"],
+		"tones": [4],
+		"en": "To borrow, lend",
+		"es": "Pedir o prestar",
+		"breakdown": [
+			{
+				"character": "借",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/lend", "es": "prestar" },
+				"phonetic": "昔",
+				"phoneticHint": "xī"
+			}
+		]
+	},
+	{
+		"id": "wb20_huan",
+		"characters": "还",
+		"pinyin": "huán",
+		"syllables": ["huan"],
+		"tones": [2],
+		"en": "To return (something)",
+		"es": "Devolver",
+		"breakdown": [
+			{
+				"character": "还",
+				"radical": "辶",
+				"radicalMeaning": { "en": "return", "es": "devolver" },
+				"phonetic": "不",
+				"phoneticHint": "bù"
+			}
+		]
+	},
+	{
+		"id": "wb20_huan_change",
+		"characters": "换",
+		"pinyin": "huàn",
+		"syllables": ["huan"],
+		"tones": [4],
+		"en": "To exchange, change",
+		"es": "Cambiar, intercambiar",
+		"breakdown": [
+			{
+				"character": "换",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand/swap", "es": "cambiar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_xuan",
+		"characters": "选",
+		"pinyin": "xuǎn",
+		"syllables": ["xuan"],
+		"tones": [3],
+		"en": "To choose, select",
+		"es": "Elegir, seleccionar",
+		"breakdown": [
+			{
+				"character": "选",
+				"radical": "辶",
+				"radicalMeaning": { "en": "choose", "es": "elegir" },
+				"phonetic": "先",
+				"phoneticHint": "xiān"
+			}
+		]
+	},
+	{
+		"id": "wb20_yong",
+		"characters": "用",
+		"pinyin": "yòng",
+		"syllables": ["yong"],
+		"tones": [4],
+		"en": "To use",
+		"es": "Usar",
+		"breakdown": [
+			{
+				"character": "用",
+				"radical": "用",
+				"radicalMeaning": { "en": "use", "es": "usar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_shi",
+		"characters": "试",
+		"pinyin": "shì",
+		"syllables": ["shi"],
+		"tones": [4],
+		"en": "To try, test",
+		"es": "Intentar, probar",
+		"breakdown": [
+			{
+				"character": "试",
+				"radical": "讠",
+				"radicalMeaning": { "en": "try", "es": "probar" },
+				"phonetic": "式",
+				"phoneticHint": "shì"
+			}
+		]
+	},
+	{
+		"id": "wb20_jiang",
+		"characters": "讲",
+		"pinyin": "jiǎng",
+		"syllables": ["jiang"],
+		"tones": [3],
+		"en": "To explain, speak",
+		"es": "Explicar, hablar",
+		"breakdown": [
+			{
+				"character": "讲",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech", "es": "habla" },
+				"phonetic": "井",
+				"phoneticHint": "jǐng"
+			}
+		]
+	},
+	{
+		"id": "wb20_wen",
+		"characters": "问",
+		"pinyin": "wèn",
+		"syllables": ["wen"],
+		"tones": [4],
+		"en": "To ask",
+		"es": "Preguntar",
+		"breakdown": [
+			{
+				"character": "问",
+				"radical": "门",
+				"radicalMeaning": { "en": "ask", "es": "preguntar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_tingdong",
+		"characters": "听懂",
+		"pinyin": "tīngdǒng",
+		"syllables": ["ting", "dong"],
+		"tones": [1, 3],
+		"en": "To understand (by listening)",
+		"es": "Entender al escuchar",
+		"breakdown": [
+			{
+				"character": "听",
+				"radical": "口",
+				"radicalMeaning": { "en": "listen", "es": "escuchar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "懂",
+				"radical": "忄",
+				"radicalMeaning": { "en": "understand", "es": "entender" },
+				"phonetic": "董",
+				"phoneticHint": "dǒng"
+			}
+		]
+	},
+	{
+		"id": "wb20_kanjian",
+		"characters": "看见",
+		"pinyin": "kànjiàn",
+		"syllables": ["kan", "jian"],
+		"tones": [4, 4],
+		"en": "To see, catch sight of",
+		"es": "Ver",
+		"breakdown": [
+			{
+				"character": "看",
+				"radical": "目",
+				"radicalMeaning": { "en": "look", "es": "mirar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "见",
+				"radical": "见",
+				"radicalMeaning": { "en": "see", "es": "ver" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_zhaodao",
+		"characters": "找到",
+		"pinyin": "zhǎodào",
+		"syllables": ["zhao", "dao"],
+		"tones": [3, 4],
+		"en": "To find",
+		"es": "Encontrar",
+		"breakdown": [
+			{
+				"character": "找",
+				"radical": "扌",
+				"radicalMeaning": { "en": "seek", "es": "buscar" },
+				"phonetic": "戈",
+				"phoneticHint": "gē"
+			},
+			{
+				"character": "到",
+				"radical": "刂",
+				"radicalMeaning": { "en": "reach/result", "es": "alcanzar" },
+				"phonetic": "至",
+				"phoneticHint": "zhì"
+			}
+		]
+	},
+	{
+		"id": "wb20_kanwan",
+		"characters": "看完",
+		"pinyin": "kànwán",
+		"syllables": ["kan", "wan"],
+		"tones": [4, 2],
+		"en": "To finish reading / watching",
+		"es": "Terminar de leer / ver",
+		"breakdown": [
+			{
+				"character": "看",
+				"radical": "目",
+				"radicalMeaning": { "en": "watch/read", "es": "mirar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "完",
+				"radical": "宀",
+				"radicalMeaning": { "en": "finish", "es": "terminar" },
+				"phonetic": "元",
+				"phoneticHint": "yuán"
+			}
+		]
+	},
+	{
+		"id": "wb20_zuofan",
+		"characters": "做饭",
+		"pinyin": "zuò fàn",
+		"syllables": ["zuo", "fan"],
+		"tones": [4, 4],
+		"en": "To cook a meal",
+		"es": "Cocinar",
+		"breakdown": [
+			{
+				"character": "做",
+				"radical": "亻",
+				"radicalMeaning": { "en": "make/do", "es": "hacer" },
+				"phonetic": "故",
+				"phoneticHint": "gù"
+			},
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": { "en": "food/meal", "es": "comida" },
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			}
+		]
+	},
+	{
+		"id": "wb20_xiyifu",
+		"characters": "洗衣服",
+		"pinyin": "xǐ yīfu",
+		"syllables": ["xi", "yi", "fu"],
+		"tones": [3, 1, 0],
+		"en": "To wash clothes",
+		"es": "Lavar la ropa",
+		"breakdown": [
+			{
+				"character": "洗",
+				"radical": "氵",
+				"radicalMeaning": { "en": "wash", "es": "lavar" },
+				"phonetic": "先",
+				"phoneticHint": "xiān"
+			},
+			{
+				"character": "衣",
+				"radical": "衣",
+				"radicalMeaning": { "en": "clothes", "es": "ropa" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "服",
+				"radical": "月",
+				"radicalMeaning": { "en": "garment", "es": "prenda" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_jinlai",
+		"characters": "进来",
+		"pinyin": "jìnlái",
+		"syllables": ["jin", "lai"],
+		"tones": [4, 2],
+		"en": "To come in",
+		"es": "Entrar",
+		"breakdown": [
+			{
+				"character": "进",
+				"radical": "辶",
+				"radicalMeaning": { "en": "enter", "es": "entrar" },
+				"phonetic": "井",
+				"phoneticHint": "jǐng"
+			},
+			{
+				"character": "来",
+				"radical": "木",
+				"radicalMeaning": { "en": "come", "es": "venir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_chuqu",
+		"characters": "出去",
+		"pinyin": "chūqù",
+		"syllables": ["chu", "qu"],
+		"tones": [1, 4],
+		"en": "To go out",
+		"es": "Salir",
+		"breakdown": [
+			{
+				"character": "出",
+				"radical": "凵",
+				"radicalMeaning": { "en": "exit", "es": "salir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "去",
+				"radical": "土",
+				"radicalMeaning": { "en": "go", "es": "ir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_xiaoxin",
+		"characters": "小心",
+		"pinyin": "xiǎoxīn",
+		"syllables": ["xiao", "xin"],
+		"tones": [3, 1],
+		"en": "Careful, watch out",
+		"es": "Tener cuidado",
+		"breakdown": [
+			{
+				"character": "小",
+				"radical": "小",
+				"radicalMeaning": { "en": "small/careful", "es": "pequeño" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "心",
+				"radical": "心",
+				"radicalMeaning": { "en": "heart/mind", "es": "mente" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb20_kaishi",
+		"characters": "开始",
+		"pinyin": "kāishǐ",
+		"syllables": ["kai", "shi"],
+		"tones": [1, 3],
+		"en": "To begin, start",
+		"es": "Empezar, comenzar",
+		"breakdown": [
+			{
+				"character": "开",
+				"radical": "廾",
+				"radicalMeaning": { "en": "open", "es": "abrir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "始",
+				"radical": "女",
+				"radicalMeaning": { "en": "begin", "es": "comenzar" },
+				"phonetic": "台",
+				"phoneticHint": "tái"
+			}
+		]
+	}
+]

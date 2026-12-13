@@ -1,0 +1,702 @@
+[
+	{
+		"id": "wb15_zuobian",
+		"characters": "左边",
+		"pinyin": "zuǒbiān",
+		"syllables": ["zuo", "bian"],
+		"tones": [3, 1],
+		"en": "Left side",
+		"es": "Izquierda",
+		"breakdown": [
+			{
+				"character": "左",
+				"radical": "工",
+				"radicalMeaning": { "en": "left", "es": "izquierda" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "边",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/side", "es": "lado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_youbian",
+		"characters": "右边",
+		"pinyin": "yòubiān",
+		"syllables": ["you", "bian"],
+		"tones": [4, 1],
+		"en": "Right side",
+		"es": "Derecha",
+		"breakdown": [
+			{
+				"character": "右",
+				"radical": "口",
+				"radicalMeaning": { "en": "right", "es": "derecha" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "边",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/side", "es": "lado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_pangbian",
+		"characters": "旁边",
+		"pinyin": "pángbiān",
+		"syllables": ["pang", "bian"],
+		"tones": [2, 1],
+		"en": "Beside, next to",
+		"es": "Al lado",
+		"breakdown": [
+			{
+				"character": "旁",
+				"radical": "方",
+				"radicalMeaning": { "en": "beside", "es": "al lado" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "边",
+				"radical": "辶",
+				"radicalMeaning": { "en": "side", "es": "lado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_fujin",
+		"characters": "附近",
+		"pinyin": "fùjìn",
+		"syllables": ["fu", "jin"],
+		"tones": [4, 4],
+		"en": "Nearby, vicinity",
+		"es": "Cerca, alrededores",
+		"breakdown": [
+			{
+				"character": "附",
+				"radical": "阝",
+				"radicalMeaning": { "en": "near", "es": "cerca" },
+				"phonetic": "付",
+				"phoneticHint": "fù"
+			},
+			{
+				"character": "近",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/near", "es": "cercano" },
+				"phonetic": "斤",
+				"phoneticHint": "jīn"
+			}
+		]
+	},
+	{
+		"id": "wb15_li",
+		"characters": "离",
+		"pinyin": "lí",
+		"syllables": ["li"],
+		"tones": [2],
+		"en": "Away from (distance)",
+		"es": "A distancia de",
+		"breakdown": [
+			{
+				"character": "离",
+				"radical": "禸",
+				"radicalMeaning": { "en": "depart/away", "es": "distancia" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_wang",
+		"characters": "往",
+		"pinyin": "wǎng",
+		"syllables": ["wang"],
+		"tones": [3],
+		"en": "Toward (direction)",
+		"es": "Hacia",
+		"breakdown": [
+			{
+				"character": "往",
+				"radical": "彳",
+				"radicalMeaning": { "en": "step", "es": "paso" },
+				"phonetic": "主",
+				"phoneticHint": "zhǔ"
+			}
+		]
+	},
+	{
+		"id": "wb15_lukou",
+		"characters": "路口",
+		"pinyin": "lùkǒu",
+		"syllables": ["lu", "kou"],
+		"tones": [4, 3],
+		"en": "Intersection, crossing",
+		"es": "Cruce, esquina",
+		"breakdown": [
+			{
+				"character": "路",
+				"radical": "足",
+				"radicalMeaning": { "en": "foot/road", "es": "camino" },
+				"phonetic": "各",
+				"phoneticHint": "gè"
+			},
+			{
+				"character": "口",
+				"radical": "口",
+				"radicalMeaning": { "en": "mouth/opening", "es": "boca/cruce" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_gonggongqiche",
+		"characters": "公共汽车",
+		"pinyin": "gōnggòng qìchē",
+		"syllables": ["gong", "gong", "qi", "che"],
+		"tones": [1, 4, 4, 1],
+		"en": "City bus",
+		"es": "Autobús público",
+		"breakdown": [
+			{
+				"character": "公",
+				"radical": "八",
+				"radicalMeaning": { "en": "public", "es": "público" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "共",
+				"radical": "八",
+				"radicalMeaning": { "en": "shared", "es": "compartido" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "汽",
+				"radical": "氵",
+				"radicalMeaning": { "en": "steam/motor", "es": "vapor" },
+				"phonetic": "气",
+				"phoneticHint": "qì"
+			},
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": { "en": "vehicle", "es": "vehículo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_ditiezhan",
+		"characters": "地铁站",
+		"pinyin": "dìtiězhàn",
+		"syllables": ["di", "tie", "zhan"],
+		"tones": [4, 3, 4],
+		"en": "Subway station",
+		"es": "Estación de metro",
+		"breakdown": [
+			{
+				"character": "地",
+				"radical": "土",
+				"radicalMeaning": { "en": "ground", "es": "suelo" },
+				"phonetic": "也",
+				"phoneticHint": "yě"
+			},
+			{
+				"character": "铁",
+				"radical": "钅",
+				"radicalMeaning": { "en": "iron/rail", "es": "hierro" },
+				"phonetic": "失",
+				"phoneticHint": "shī"
+			},
+			{
+				"character": "站",
+				"radical": "立",
+				"radicalMeaning": { "en": "stand/station", "es": "estación" },
+				"phonetic": "占",
+				"phoneticHint": "zhàn"
+			}
+		]
+	},
+	{
+		"id": "wb15_jichang",
+		"characters": "机场",
+		"pinyin": "jīchǎng",
+		"syllables": ["ji", "chang"],
+		"tones": [1, 3],
+		"en": "Airport",
+		"es": "Aeropuerto",
+		"breakdown": [
+			{
+				"character": "机",
+				"radical": "木",
+				"radicalMeaning": { "en": "machine", "es": "máquina" },
+				"phonetic": "几",
+				"phoneticHint": "jǐ"
+			},
+			{
+				"character": "场",
+				"radical": "土",
+				"radicalMeaning": { "en": "field", "es": "campo" },
+				"phonetic": "汤",
+				"phoneticHint": "tāng"
+			}
+		]
+	},
+	{
+		"id": "wb15_zixingche",
+		"characters": "自行车",
+		"pinyin": "zìxíngchē",
+		"syllables": ["zi", "xing", "che"],
+		"tones": [4, 2, 1],
+		"en": "Bicycle",
+		"es": "Bicicleta",
+		"breakdown": [
+			{
+				"character": "自",
+				"radical": "自",
+				"radicalMeaning": { "en": "self", "es": "propio" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "行",
+				"radical": "行",
+				"radicalMeaning": { "en": "travel", "es": "andar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": { "en": "vehicle", "es": "vehículo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_kaiche",
+		"characters": "开车",
+		"pinyin": "kāi chē",
+		"syllables": ["kai", "che"],
+		"tones": [1, 1],
+		"en": "To drive a car",
+		"es": "Conducir",
+		"breakdown": [
+			{
+				"character": "开",
+				"radical": "廾",
+				"radicalMeaning": { "en": "open/operate", "es": "abrir/operar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": { "en": "vehicle", "es": "vehículo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_zoulu",
+		"characters": "走路",
+		"pinyin": "zǒu lù",
+		"syllables": ["zou", "lu"],
+		"tones": [3, 4],
+		"en": "To walk",
+		"es": "Caminar",
+		"breakdown": [
+			{
+				"character": "走",
+				"radical": "走",
+				"radicalMeaning": { "en": "walk", "es": "caminar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "路",
+				"radical": "足",
+				"radicalMeaning": { "en": "road", "es": "camino" },
+				"phonetic": "各",
+				"phoneticHint": "gè"
+			}
+		]
+	},
+	{
+		"id": "wb15_ditu",
+		"characters": "地图",
+		"pinyin": "dìtú",
+		"syllables": ["di", "tu"],
+		"tones": [4, 2],
+		"en": "Map",
+		"es": "Mapa",
+		"breakdown": [
+			{
+				"character": "地",
+				"radical": "土",
+				"radicalMeaning": { "en": "earth", "es": "tierra" },
+				"phonetic": "也",
+				"phoneticHint": "yě"
+			},
+			{
+				"character": "图",
+				"radical": "口",
+				"radicalMeaning": { "en": "enclosure/chart", "es": "mapa/dibujo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_yuan",
+		"characters": "远",
+		"pinyin": "yuǎn",
+		"syllables": ["yuan"],
+		"tones": [3],
+		"en": "Far",
+		"es": "Lejos",
+		"breakdown": [
+			{
+				"character": "远",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/distance", "es": "distancia" },
+				"phonetic": "元",
+				"phoneticHint": "yuán"
+			}
+		]
+	},
+	{
+		"id": "wb15_jin",
+		"characters": "近",
+		"pinyin": "jìn",
+		"syllables": ["jin"],
+		"tones": [4],
+		"en": "Near, close",
+		"es": "Cerca",
+		"breakdown": [
+			{
+				"character": "近",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/distance", "es": "distancia" },
+				"phonetic": "斤",
+				"phoneticHint": "jīn"
+			}
+		]
+	},
+	{
+		"id": "wb15_piao",
+		"characters": "票",
+		"pinyin": "piào",
+		"syllables": ["piao"],
+		"tones": [4],
+		"en": "Ticket",
+		"es": "Boleto, entrada",
+		"breakdown": [
+			{
+				"character": "票",
+				"radical": "示",
+				"radicalMeaning": { "en": "ticket/slip", "es": "boleto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_huzhao",
+		"characters": "护照",
+		"pinyin": "hùzhào",
+		"syllables": ["hu", "zhao"],
+		"tones": [4, 4],
+		"en": "Passport",
+		"es": "Pasaporte",
+		"breakdown": [
+			{
+				"character": "护",
+				"radical": "扌",
+				"radicalMeaning": { "en": "protect", "es": "proteger" },
+				"phonetic": "户",
+				"phoneticHint": "hù"
+			},
+			{
+				"character": "照",
+				"radical": "灬",
+				"radicalMeaning": { "en": "shine/permit", "es": "luz/documento" },
+				"phonetic": "召",
+				"phoneticHint": "zhào"
+			}
+		]
+	},
+	{
+		"id": "wb15_xingli",
+		"characters": "行李",
+		"pinyin": "xíngli",
+		"syllables": ["xing", "li"],
+		"tones": [2, 3],
+		"en": "Luggage",
+		"es": "Equipaje",
+		"breakdown": [
+			{
+				"character": "行",
+				"radical": "行",
+				"radicalMeaning": { "en": "travel", "es": "viajar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "李",
+				"radical": "木",
+				"radicalMeaning": { "en": "plum/luggage", "es": "equipaje" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_binguan",
+		"characters": "宾馆",
+		"pinyin": "bīnguǎn",
+		"syllables": ["bin", "guan"],
+		"tones": [1, 3],
+		"en": "Hotel",
+		"es": "Hotel",
+		"breakdown": [
+			{
+				"character": "宾",
+				"radical": "宀",
+				"radicalMeaning": { "en": "roof/guest", "es": "huésped" },
+				"phonetic": "兵",
+				"phoneticHint": "bīng"
+			},
+			{
+				"character": "馆",
+				"radical": "饣",
+				"radicalMeaning": { "en": "building/hall", "es": "edificio" },
+				"phonetic": "官",
+				"phoneticHint": "guān"
+			}
+		]
+	},
+	{
+		"id": "wb15_fangjian",
+		"characters": "房间",
+		"pinyin": "fángjiān",
+		"syllables": ["fang", "jian"],
+		"tones": [2, 1],
+		"en": "Room",
+		"es": "Habitación",
+		"breakdown": [
+			{
+				"character": "房",
+				"radical": "户",
+				"radicalMeaning": { "en": "door/house", "es": "casa" },
+				"phonetic": "方",
+				"phoneticHint": "fāng"
+			},
+			{
+				"character": "间",
+				"radical": "门",
+				"radicalMeaning": { "en": "gate/space", "es": "espacio" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_menkou",
+		"characters": "门口",
+		"pinyin": "ménkǒu",
+		"syllables": ["men", "kou"],
+		"tones": [2, 3],
+		"en": "Doorway, entrance",
+		"es": "Entrada, puerta",
+		"breakdown": [
+			{
+				"character": "门",
+				"radical": "门",
+				"radicalMeaning": { "en": "door", "es": "puerta" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "口",
+				"radical": "口",
+				"radicalMeaning": { "en": "opening", "es": "entrada" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_dianti",
+		"characters": "电梯",
+		"pinyin": "diàntī",
+		"syllables": ["dian", "ti"],
+		"tones": [4, 1],
+		"en": "Elevator",
+		"es": "Ascensor",
+		"breakdown": [
+			{
+				"character": "电",
+				"radical": "电",
+				"radicalMeaning": { "en": "electric", "es": "eléctrico" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "梯",
+				"radical": "木",
+				"radicalMeaning": { "en": "wood/ladder", "es": "escalera" },
+				"phonetic": "弟",
+				"phoneticHint": "dì"
+			}
+		]
+	},
+	{
+		"id": "wb15_chuxing",
+		"characters": "出发",
+		"pinyin": "chūfā",
+		"syllables": ["chu", "fa"],
+		"tones": [1, 1],
+		"en": "To set off, depart",
+		"es": "Salir, partir",
+		"breakdown": [
+			{
+				"character": "出",
+				"radical": "凵",
+				"radicalMeaning": { "en": "go out", "es": "salir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "发",
+				"radical": "又",
+				"radicalMeaning": { "en": "launch", "es": "salir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_daoda",
+		"characters": "到达",
+		"pinyin": "dàodá",
+		"syllables": ["dao", "da"],
+		"tones": [4, 2],
+		"en": "To arrive",
+		"es": "Llegar",
+		"breakdown": [
+			{
+				"character": "到",
+				"radical": "刂",
+				"radicalMeaning": { "en": "arrive", "es": "llegar" },
+				"phonetic": "至",
+				"phoneticHint": "zhì"
+			},
+			{
+				"character": "达",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk/reach", "es": "alcanzar" },
+				"phonetic": "大",
+				"phoneticHint": "dà"
+			}
+		]
+	},
+	{
+		"id": "wb15_guomalu",
+		"characters": "过马路",
+		"pinyin": "guò mǎlù",
+		"syllables": ["guo", "ma", "lu"],
+		"tones": [4, 3, 4],
+		"en": "To cross the street",
+		"es": "Cruzar la calle",
+		"breakdown": [
+			{
+				"character": "过",
+				"radical": "辶",
+				"radicalMeaning": { "en": "cross", "es": "cruzar" },
+				"phonetic": "寸",
+				"phoneticHint": "cùn"
+			},
+			{
+				"character": "马",
+				"radical": "马",
+				"radicalMeaning": { "en": "horse", "es": "caballo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "路",
+				"radical": "足",
+				"radicalMeaning": { "en": "road", "es": "camino" },
+				"phonetic": "各",
+				"phoneticHint": "gè"
+			}
+		]
+	},
+	{
+		"id": "wb15_lvyou",
+		"characters": "旅游",
+		"pinyin": "lǚyóu",
+		"syllables": ["luu", "you"],
+		"tones": [3, 2],
+		"en": "To travel, tour",
+		"es": "Viajar, hacer turismo",
+		"breakdown": [
+			{
+				"character": "旅",
+				"radical": "方",
+				"radicalMeaning": { "en": "travel/trip", "es": "viaje" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "游",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water/roam", "es": "recorrer" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb15_huilai",
+		"characters": "回来",
+		"pinyin": "huílai",
+		"syllables": ["hui", "lai"],
+		"tones": [2, 2],
+		"en": "To come back",
+		"es": "Regresar, volver",
+		"breakdown": [
+			{
+				"character": "回",
+				"radical": "口",
+				"radicalMeaning": { "en": "return", "es": "volver" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "来",
+				"radical": "木",
+				"radicalMeaning": { "en": "come", "es": "venir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	}
+]

@@ -223,7 +223,7 @@ export const es: TranslationSchema = {
 	},
 	matrix: {
 		title: "Matriz de Vocabulario",
-		subtitle: "Vocabulario esencial en 12 categorías gramaticales",
+		subtitle: "Vocabulario esencial en 20 categorías gramaticales",
 		searchPlaceholder: "Buscar por carácter, pinyin o significado…",
 		practiceCategory: "Practicar Categoría",
 		wordsCount: "palabras en categoría",
@@ -261,6 +261,9 @@ export const es: TranslationSchema = {
 		dictationWrongTones: "Sílabas correctas, revisa los tonos",
 		dictationMismatch: "Esperado",
 		dictationPromptHanzi: "Escucha y elige la palabra en mandarín:",
+		levelAll: "Todos los Niveles",
+		levelHsk1: "HSK 1",
+		levelHsk2: "HSK 2",
 	},
 	sentenceBuilder: {
 		title: "Constructor de Oraciones",
@@ -339,11 +342,11 @@ export const es: TranslationSchema = {
 		navLabel: "Curso",
 		title: "Ruta Guiada de Mandarín",
 		subtitle:
-			"Sigue 8 unidades paso a paso (HSK 1+) que combinan gramática, tonos, vocabulario, escritura, sintaxis y lecturas.",
+			"Sigue 16 unidades paso a paso (HSK 1-2) que combinan gramática, tonos, vocabulario, escritura, sintaxis y lecturas.",
 		bannerLabel: "Ruta Guiada",
 		startCourse: "Empezar Unidad 1",
 		continueStep: "Continuar",
-		viewCourse: "Ver 8 Unidades",
+		viewCourse: "Ver 16 Unidades",
 		unitLabel: "Unidad",
 		stepsCompleted: "pasos",
 		overallProgress: "Progreso del curso",
@@ -361,6 +364,9 @@ export const es: TranslationSchema = {
 			sentences: "Oraciones",
 			reader: "Lectura",
 		},
+		levelAll: "Todas",
+		levelHsk1: "HSK 1",
+		levelHsk2: "HSK 2",
 		howItWorks: "Cómo usar este espacio",
 		guides: {
 			lab: {
@@ -392,7 +398,7 @@ export const es: TranslationSchema = {
 			},
 			matrix: {
 				summary:
-					"Explora 220 palabras clave de HSK 1+ en 12 categorías con cuatro modos de práctica.",
+					"Explora 444 palabras clave de HSK 1-2 en 20 categorías con cinco modos de práctica.",
 				steps: [
 					"Elige una categoría y escucha la pronunciación nativa en Lista de Palabras.",
 					"Cambia de pestaña a Tarjetas, Aprender o Emparejar para practicar recuerdo activo.",

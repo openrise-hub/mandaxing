@@ -136,12 +136,12 @@ describe("review queue", () => {
 		expect(due.map((card) => card.itemId)).toEqual(["wb1_ta_he", "wb1_wo"]);
 	});
 
-	it("initializes one card per word bank item across all 12 banks and stays idempotent", async () => {
+	it("initializes one card per word bank item across all 20 banks and stays idempotent", async () => {
 		const created = await initializeWordCards(NOW);
-		expect(created).toBe(220);
+		expect(created).toBe(444);
 		const second = await initializeWordCards(NOW);
 		expect(second).toBe(0);
-		expect(await db.cards.count()).toBe(220);
+		expect(await db.cards.count()).toBe(444);
 	});
 
 	it("creates a card on demand and reuses the existing one", async () => {

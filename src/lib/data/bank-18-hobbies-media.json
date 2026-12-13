@@ -1,0 +1,716 @@
+[
+	{
+		"id": "wb18_aihao",
+		"characters": "爱好",
+		"pinyin": "àihào",
+		"syllables": ["ai", "hao"],
+		"tones": [4, 4],
+		"en": "Hobby, interest",
+		"es": "Pasatiempo, afición",
+		"breakdown": [
+			{
+				"character": "爱",
+				"radical": "爫",
+				"radicalMeaning": { "en": "love", "es": "amar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "好",
+				"radical": "女",
+				"radicalMeaning": { "en": "fond of", "es": "gustar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_yinyue",
+		"characters": "音乐",
+		"pinyin": "yīnyuè",
+		"syllables": ["yin", "yue"],
+		"tones": [1, 4],
+		"en": "Music",
+		"es": "Música",
+		"breakdown": [
+			{
+				"character": "音",
+				"radical": "音",
+				"radicalMeaning": { "en": "sound", "es": "sonido" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "乐",
+				"radical": "丿",
+				"radicalMeaning": { "en": "music/joy", "es": "música" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_changge",
+		"characters": "唱歌",
+		"pinyin": "chàng gē",
+		"syllables": ["chang", "ge"],
+		"tones": [4, 1],
+		"en": "To sing",
+		"es": "Cantar",
+		"breakdown": [
+			{
+				"character": "唱",
+				"radical": "口",
+				"radicalMeaning": { "en": "mouth/sing", "es": "cantar" },
+				"phonetic": "昌",
+				"phoneticHint": "chāng"
+			},
+			{
+				"character": "歌",
+				"radical": "欠",
+				"radicalMeaning": { "en": "song", "es": "canción" },
+				"phonetic": "哥",
+				"phoneticHint": "gē"
+			}
+		]
+	},
+	{
+		"id": "wb18_tiaowu",
+		"characters": "跳舞",
+		"pinyin": "tiào wǔ",
+		"syllables": ["tiao", "wu"],
+		"tones": [4, 3],
+		"en": "To dance",
+		"es": "Bailar",
+		"breakdown": [
+			{
+				"character": "跳",
+				"radical": "足",
+				"radicalMeaning": { "en": "foot/jump", "es": "saltar" },
+				"phonetic": "兆",
+				"phoneticHint": "zhào"
+			},
+			{
+				"character": "舞",
+				"radical": "夕",
+				"radicalMeaning": { "en": "dance", "es": "bailar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_huahua",
+		"characters": "画画",
+		"pinyin": "huà huà",
+		"syllables": ["hua", "hua"],
+		"tones": [4, 4],
+		"en": "To draw, paint",
+		"es": "Dibujar, pintar",
+		"breakdown": [
+			{
+				"character": "画",
+				"radical": "田",
+				"radicalMeaning": { "en": "paint/picture", "es": "pintar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "画",
+				"radical": "田",
+				"radicalMeaning": { "en": "painting", "es": "cuadro" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_zhaoxiang",
+		"characters": "照相",
+		"pinyin": "zhào xiàng",
+		"syllables": ["zhao", "xiang"],
+		"tones": [4, 4],
+		"en": "To take a photo",
+		"es": "Sacar fotos",
+		"breakdown": [
+			{
+				"character": "照",
+				"radical": "灬",
+				"radicalMeaning": { "en": "light/shoot", "es": "luz" },
+				"phonetic": "召",
+				"phoneticHint": "zhào"
+			},
+			{
+				"character": "相",
+				"radical": "目",
+				"radicalMeaning": { "en": "eye/image", "es": "imagen" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_shouji",
+		"characters": "手机",
+		"pinyin": "shǒujī",
+		"syllables": ["shou", "ji"],
+		"tones": [3, 1],
+		"en": "Mobile phone",
+		"es": "Teléfono móvil",
+		"breakdown": [
+			{
+				"character": "手",
+				"radical": "手",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "机",
+				"radical": "木",
+				"radicalMeaning": { "en": "device", "es": "aparato" },
+				"phonetic": "几",
+				"phoneticHint": "jǐ"
+			}
+		]
+	},
+	{
+		"id": "wb18_dianshi",
+		"characters": "电视",
+		"pinyin": "diànshì",
+		"syllables": ["dian", "shi"],
+		"tones": [4, 4],
+		"en": "Television",
+		"es": "Televisión",
+		"breakdown": [
+			{
+				"character": "电",
+				"radical": "电",
+				"radicalMeaning": { "en": "electric", "es": "eléctrico" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "视",
+				"radical": "见",
+				"radicalMeaning": { "en": "view", "es": "ver" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_baozhi",
+		"characters": "报纸",
+		"pinyin": "bàozhǐ",
+		"syllables": ["bao", "zhi"],
+		"tones": [4, 3],
+		"en": "Newspaper",
+		"es": "Periódico",
+		"breakdown": [
+			{
+				"character": "报",
+				"radical": "扌",
+				"radicalMeaning": { "en": "report", "es": "informar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "纸",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk/paper", "es": "papel" },
+				"phonetic": "氏",
+				"phoneticHint": "shì"
+			}
+		]
+	},
+	{
+		"id": "wb18_gushi",
+		"characters": "故事",
+		"pinyin": "gùshi",
+		"syllables": ["gu", "shi"],
+		"tones": [4, 0],
+		"en": "Story, tale",
+		"es": "Historia, cuento",
+		"breakdown": [
+			{
+				"character": "故",
+				"radical": "攵",
+				"radicalMeaning": { "en": "old/story", "es": "antiguo" },
+				"phonetic": "古",
+				"phoneticHint": "gǔ"
+			},
+			{
+				"character": "事",
+				"radical": "亅",
+				"radicalMeaning": { "en": "affair", "es": "asunto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_xiaohua",
+		"characters": "笑话",
+		"pinyin": "xiàohua",
+		"syllables": ["xiao", "hua"],
+		"tones": [4, 4],
+		"en": "Joke",
+		"es": "Chiste",
+		"breakdown": [
+			{
+				"character": "笑",
+				"radical": "竹",
+				"radicalMeaning": { "en": "laugh", "es": "reír" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "话",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/words", "es": "palabras" },
+				"phonetic": "舌",
+				"phoneticHint": "shé"
+			}
+		]
+	},
+	{
+		"id": "wb18_bisai",
+		"characters": "比赛",
+		"pinyin": "bǐsài",
+		"syllables": ["bi", "sai"],
+		"tones": [3, 4],
+		"en": "Match, competition",
+		"es": "Partido, competencia",
+		"breakdown": [
+			{
+				"character": "比",
+				"radical": "比",
+				"radicalMeaning": { "en": "compare", "es": "comparar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "赛",
+				"radical": "贝",
+				"radicalMeaning": { "en": "compete", "es": "competir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_zuqiu",
+		"characters": "足球",
+		"pinyin": "zúqiú",
+		"syllables": ["zu", "qiu"],
+		"tones": [2, 2],
+		"en": "Soccer, football",
+		"es": "Fútbol",
+		"breakdown": [
+			{
+				"character": "足",
+				"radical": "足",
+				"radicalMeaning": { "en": "foot", "es": "pie" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "球",
+				"radical": "王",
+				"radicalMeaning": { "en": "jade/ball", "es": "pelota" },
+				"phonetic": "求",
+				"phoneticHint": "qiú"
+			}
+		]
+	},
+	{
+		"id": "wb18_lanqiu",
+		"characters": "篮球",
+		"pinyin": "lánqiú",
+		"syllables": ["lan", "qiu"],
+		"tones": [2, 2],
+		"en": "Basketball",
+		"es": "Baloncesto",
+		"breakdown": [
+			{
+				"character": "篮",
+				"radical": "竹",
+				"radicalMeaning": { "en": "bamboo/basket", "es": "canasta" },
+				"phonetic": "监",
+				"phoneticHint": "jiān"
+			},
+			{
+				"character": "球",
+				"radical": "王",
+				"radicalMeaning": { "en": "ball", "es": "pelota" },
+				"phonetic": "求",
+				"phoneticHint": "qiú"
+			}
+		]
+	},
+	{
+		"id": "wb18_shengri",
+		"characters": "生日",
+		"pinyin": "shēngrì",
+		"syllables": ["sheng", "ri"],
+		"tones": [1, 4],
+		"en": "Birthday",
+		"es": "Cumpleaños",
+		"breakdown": [
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": { "en": "birth", "es": "nacer" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "日",
+				"radical": "日",
+				"radicalMeaning": { "en": "day", "es": "día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_kuaile",
+		"characters": "快乐",
+		"pinyin": "kuàilè",
+		"syllables": ["kuai", "le"],
+		"tones": [4, 4],
+		"en": "Happy, cheerful",
+		"es": "Feliz, alegre",
+		"breakdown": [
+			{
+				"character": "快",
+				"radical": "忄",
+				"radicalMeaning": { "en": "heart/joy", "es": "alegría" },
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			},
+			{
+				"character": "乐",
+				"radical": "丿",
+				"radicalMeaning": { "en": "joy", "es": "alegría" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_jieri",
+		"characters": "节日",
+		"pinyin": "jiérì",
+		"syllables": ["jie", "ri"],
+		"tones": [2, 4],
+		"en": "Holiday, festival",
+		"es": "Día festivo, fiesta",
+		"breakdown": [
+			{
+				"character": "节",
+				"radical": "艹",
+				"radicalMeaning": { "en": "festival", "es": "fiesta" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "日",
+				"radical": "日",
+				"radicalMeaning": { "en": "day", "es": "día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_youxi",
+		"characters": "游戏",
+		"pinyin": "yóuxì",
+		"syllables": ["you", "xi"],
+		"tones": [2, 4],
+		"en": "Game",
+		"es": "Juego",
+		"breakdown": [
+			{
+				"character": "游",
+				"radical": "氵",
+				"radicalMeaning": { "en": "roam/play", "es": "jugar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "戏",
+				"radical": "又",
+				"radicalMeaning": { "en": "play/drama", "es": "juego" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_liaotian",
+		"characters": "聊天",
+		"pinyin": "liáo tiān",
+		"syllables": ["liao", "tian"],
+		"tones": [2, 1],
+		"en": "To chat",
+		"es": "Charlar",
+		"breakdown": [
+			{
+				"character": "聊",
+				"radical": "耳",
+				"radicalMeaning": { "en": "ear/chat", "es": "charlar" },
+				"phonetic": "卯",
+				"phoneticHint": "mǎo"
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/topics", "es": "cielo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_shangwang",
+		"characters": "上网",
+		"pinyin": "shàng wǎng",
+		"syllables": ["shang", "wang"],
+		"tones": [4, 3],
+		"en": "To go online",
+		"es": "Navegar por internet",
+		"breakdown": [
+			{
+				"character": "上",
+				"radical": "一",
+				"radicalMeaning": { "en": "get on", "es": "subir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "网",
+				"radical": "冂",
+				"radicalMeaning": { "en": "net/web", "es": "red" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_tushuguan",
+		"characters": "图书馆",
+		"pinyin": "túshūguǎn",
+		"syllables": ["tu", "shu", "guan"],
+		"tones": [2, 1, 3],
+		"en": "Library",
+		"es": "Biblioteca",
+		"breakdown": [
+			{
+				"character": "图",
+				"radical": "口",
+				"radicalMeaning": { "en": "diagram", "es": "mapa" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "书",
+				"radical": "乛",
+				"radicalMeaning": { "en": "book", "es": "libro" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "馆",
+				"radical": "饣",
+				"radicalMeaning": { "en": "hall", "es": "edificio" },
+				"phonetic": "官",
+				"phoneticHint": "guān"
+			}
+		]
+	},
+	{
+		"id": "wb18_gongyuan",
+		"characters": "公园",
+		"pinyin": "gōngyuán",
+		"syllables": ["gong", "yuan"],
+		"tones": [1, 2],
+		"en": "Park",
+		"es": "Parque",
+		"breakdown": [
+			{
+				"character": "公",
+				"radical": "八",
+				"radicalMeaning": { "en": "public", "es": "público" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "园",
+				"radical": "囗",
+				"radicalMeaning": { "en": "garden/enclosure", "es": "jardín" },
+				"phonetic": "元",
+				"phoneticHint": "yuán"
+			}
+		]
+	},
+	{
+		"id": "wb18_sanbu",
+		"characters": "散步",
+		"pinyin": "sàn bù",
+		"syllables": ["san", "bu"],
+		"tones": [4, 4],
+		"en": "To take a walk",
+		"es": "Dar un paseo",
+		"breakdown": [
+			{
+				"character": "散",
+				"radical": "攵",
+				"radicalMeaning": { "en": "stroll/scatter", "es": "pasear" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "步",
+				"radical": "止",
+				"radicalMeaning": { "en": "step", "es": "paso" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_dianyingyuan",
+		"characters": "电影院",
+		"pinyin": "diànyǐngyuàn",
+		"syllables": ["dian", "ying", "yuan"],
+		"tones": [4, 3, 4],
+		"en": "Cinema, movie theater",
+		"es": "Cine",
+		"breakdown": [
+			{
+				"character": "电",
+				"radical": "电",
+				"radicalMeaning": { "en": "electric", "es": "eléctrico" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "影",
+				"radical": "彡",
+				"radicalMeaning": { "en": "shadow/film", "es": "imagen" },
+				"phonetic": "景",
+				"phoneticHint": "jǐng"
+			},
+			{
+				"character": "院",
+				"radical": "阝",
+				"radicalMeaning": { "en": "hall/yard", "es": "sala" },
+				"phonetic": "完",
+				"phoneticHint": "wán"
+			}
+		]
+	},
+	{
+		"id": "wb18_wanr",
+		"characters": "玩",
+		"pinyin": "wán",
+		"syllables": ["wan"],
+		"tones": [2],
+		"en": "To play, have fun",
+		"es": "Jugar, divertirse",
+		"breakdown": [
+			{
+				"character": "玩",
+				"radical": "王",
+				"radicalMeaning": { "en": "jade/play", "es": "jugar" },
+				"phonetic": "元",
+				"phoneticHint": "yuán"
+			}
+		]
+	},
+	{
+		"id": "wb18_tingyinyue",
+		"characters": "听音乐",
+		"pinyin": "tīng yīnyuè",
+		"syllables": ["ting", "yin", "yue"],
+		"tones": [1, 1, 4],
+		"en": "To listen to music",
+		"es": "Escuchar música",
+		"breakdown": [
+			{
+				"character": "听",
+				"radical": "口",
+				"radicalMeaning": { "en": "listen", "es": "oír" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "音",
+				"radical": "音",
+				"radicalMeaning": { "en": "sound", "es": "sonido" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "乐",
+				"radical": "丿",
+				"radicalMeaning": { "en": "music", "es": "música" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb18_youqu",
+		"characters": "有趣",
+		"pinyin": "yǒuqù",
+		"syllables": ["you", "qu"],
+		"tones": [3, 4],
+		"en": "Interesting, amusing",
+		"es": "Interesante, divertido",
+		"breakdown": [
+			{
+				"character": "有",
+				"radical": "月",
+				"radicalMeaning": { "en": "have", "es": "tener" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "趣",
+				"radical": "走",
+				"radicalMeaning": { "en": "interest", "es": "interés" },
+				"phonetic": "取",
+				"phoneticHint": "qǔ"
+			}
+		]
+	},
+	{
+		"id": "wb18_zhaopian",
+		"characters": "照片",
+		"pinyin": "zhàopiàn",
+		"syllables": ["zhao", "pian"],
+		"tones": [4, 4],
+		"en": "Photograph",
+		"es": "Fotografía",
+		"breakdown": [
+			{
+				"character": "照",
+				"radical": "灬",
+				"radicalMeaning": { "en": "shine/photo", "es": "luz" },
+				"phonetic": "召",
+				"phoneticHint": "zhào"
+			},
+			{
+				"character": "片",
+				"radical": "片",
+				"radicalMeaning": { "en": "slice/sheet", "es": "lámina" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	}
+]

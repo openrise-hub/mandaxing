@@ -10,6 +10,14 @@ import bank09 from "#lib/data/bank-09-greetings-social.json";
 import bank10 from "#lib/data/bank-10-family-people.json";
 import bank11 from "#lib/data/bank-11-food-drink.json";
 import bank12 from "#lib/data/bank-12-places-daily-life.json";
+import bank13 from "#lib/data/bank-13-weather-seasons.json";
+import bank14 from "#lib/data/bank-14-shopping-money.json";
+import bank15 from "#lib/data/bank-15-transport-directions.json";
+import bank16 from "#lib/data/bank-16-health-body.json";
+import bank17 from "#lib/data/bank-17-work-study.json";
+import bank18 from "#lib/data/bank-18-hobbies-media.json";
+import bank19 from "#lib/data/bank-19-grammar-particles.json";
+import bank20 from "#lib/data/bank-20-daily-actions.json";
 import gradedPassages from "#lib/data/graded-passages.json";
 import type {
 	ComponentBreakdown,
@@ -29,12 +37,21 @@ export type WordCategory =
 	| "greetings"
 	| "family"
 	| "food"
-	| "places";
+	| "places"
+	| "weather"
+	| "shopping"
+	| "transport"
+	| "health"
+	| "work"
+	| "hobbies"
+	| "particles"
+	| "actions";
 
 export type AnyWordBankItem = WordBankItem | WordBankEntry;
 
 export interface WordBankDefinition {
 	key: WordCategory;
+	level: "HSK 1" | "HSK 2";
 	fileName: string;
 	labelEn: string;
 	labelEs: string;
@@ -59,6 +76,7 @@ export function hasBreakdown(item: AnyWordBankItem): item is WordBankEntry {
 export const WORD_BANKS: readonly WordBankDefinition[] = [
 	{
 		key: "pronouns",
+		level: "HSK 1",
 		fileName: "bank-01-pronouns.json",
 		labelEn: "Pronouns",
 		labelEs: "Pronombres",
@@ -66,6 +84,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "questions",
+		level: "HSK 1",
 		fileName: "bank-02-questions.json",
 		labelEn: "Questions",
 		labelEs: "Preguntas",
@@ -73,6 +92,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "verbs",
+		level: "HSK 1",
 		fileName: "bank-03-verbs.json",
 		labelEn: "Core Verbs",
 		labelEs: "Verbos Clave",
@@ -80,6 +100,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "logical",
+		level: "HSK 1",
 		fileName: "bank-04-logical.json",
 		labelEn: "Connectors",
 		labelEs: "Conectores",
@@ -87,6 +108,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "spacetime",
+		level: "HSK 1",
 		fileName: "bank-05-space-time.json",
 		labelEn: "Space and Time",
 		labelEs: "Espacio y Tiempo",
@@ -94,6 +116,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "numbers",
+		level: "HSK 1",
 		fileName: "bank-06-numbers-classifiers.json",
 		labelEn: "Numbers",
 		labelEs: "Números",
@@ -101,6 +124,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "nouns",
+		level: "HSK 1",
 		fileName: "bank-07-survival-nouns.json",
 		labelEn: "Survival Nouns",
 		labelEs: "Sustantivos",
@@ -108,6 +132,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "adjectives",
+		level: "HSK 1",
 		fileName: "bank-08-polar-adjectives.json",
 		labelEn: "Adjectives",
 		labelEs: "Adjetivos",
@@ -115,6 +140,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "greetings",
+		level: "HSK 1",
 		fileName: "bank-09-greetings-social.json",
 		labelEn: "Greetings",
 		labelEs: "Saludos",
@@ -122,6 +148,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "family",
+		level: "HSK 1",
 		fileName: "bank-10-family-people.json",
 		labelEn: "Family and People",
 		labelEs: "Familia y Personas",
@@ -129,6 +156,7 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "food",
+		level: "HSK 1",
 		fileName: "bank-11-food-drink.json",
 		labelEn: "Food and Drink",
 		labelEs: "Comida y Bebida",
@@ -136,10 +164,75 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 	},
 	{
 		key: "places",
+		level: "HSK 1",
 		fileName: "bank-12-places-daily-life.json",
 		labelEn: "Places and Travel",
 		labelEs: "Lugares y Viajes",
 		items: bank12 as WordBankEntry[],
+	},
+	{
+		key: "weather",
+		level: "HSK 2",
+		fileName: "bank-13-weather-seasons.json",
+		labelEn: "Weather & Seasons",
+		labelEs: "Clima y Estaciones",
+		items: bank13 as WordBankEntry[],
+	},
+	{
+		key: "shopping",
+		level: "HSK 2",
+		fileName: "bank-14-shopping-money.json",
+		labelEn: "Shopping & Colors",
+		labelEs: "Compras y Colores",
+		items: bank14 as WordBankEntry[],
+	},
+	{
+		key: "transport",
+		level: "HSK 2",
+		fileName: "bank-15-transport-directions.json",
+		labelEn: "Transit & Directions",
+		labelEs: "Transporte y Rutas",
+		items: bank15 as WordBankEntry[],
+	},
+	{
+		key: "health",
+		level: "HSK 2",
+		fileName: "bank-16-health-body.json",
+		labelEn: "Health & Body",
+		labelEs: "Salud y Cuerpo",
+		items: bank16 as WordBankEntry[],
+	},
+	{
+		key: "work",
+		level: "HSK 2",
+		fileName: "bank-17-work-study.json",
+		labelEn: "Work & Study",
+		labelEs: "Trabajo y Estudio",
+		items: bank17 as WordBankEntry[],
+	},
+	{
+		key: "hobbies",
+		level: "HSK 2",
+		fileName: "bank-18-hobbies-media.json",
+		labelEn: "Hobbies & Media",
+		labelEs: "Ocio y Medios",
+		items: bank18 as WordBankEntry[],
+	},
+	{
+		key: "particles",
+		level: "HSK 2",
+		fileName: "bank-19-grammar-particles.json",
+		labelEn: "Grammar Particles",
+		labelEs: "Partículas y Nexos",
+		items: bank19 as WordBankEntry[],
+	},
+	{
+		key: "actions",
+		level: "HSK 2",
+		fileName: "bank-20-daily-actions.json",
+		labelEn: "Daily Actions",
+		labelEs: "Acciones Diarias",
+		items: bank20 as WordBankEntry[],
 	},
 ];
 

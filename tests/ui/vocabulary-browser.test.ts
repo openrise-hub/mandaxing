@@ -19,13 +19,17 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		expect(body).toContain('role="tabpanel"');
 		expect(body).toContain('data-slot="toggle-group"');
 		expect(body).toContain("Dictation");
+		expect(body).toContain("All Levels");
+		expect(body).toContain("HSK 2");
 		expect(body).toContain("Pronouns");
 		expect(body).toContain("我");
 		expect(body).toContain("wǒ");
 	});
 
-	it("has 12 populated grammatical categories", () => {
-		expect(CATEGORIES).toHaveLength(12);
+	it("has 20 populated grammatical categories across HSK 1 and HSK 2", () => {
+		expect(CATEGORIES).toHaveLength(20);
+		expect(CATEGORIES.filter((cat) => cat.level === "HSK 1")).toHaveLength(12);
+		expect(CATEGORIES.filter((cat) => cat.level === "HSK 2")).toHaveLength(8);
 		for (const cat of CATEGORIES) {
 			expect(cat.items.length).toBeGreaterThan(0);
 		}
