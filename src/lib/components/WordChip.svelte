@@ -33,14 +33,12 @@
 	class="mech-btn flex items-center gap-2 px-3 py-2 cursor-pointer transition-transform group text-left {className}"
 	aria-label="{word.characters} ({word.pinyin}) - {word.role}"
 >
-	<!-- Role color indicator dot/stripe -->
 	<span
 		class="w-2.5 h-2.5 rounded-full flex-shrink-0"
 		style="background-color: {roleColors[word.role] ?? 'var(--color-ink)'}"
 		title={word.role}
 	></span>
 
-	<!-- Character and Pinyin -->
 	<div class="flex flex-col">
 		<span class="font-hanzi text-lg font-bold text-[var(--color-ink)] leading-none">
 			{word.characters}

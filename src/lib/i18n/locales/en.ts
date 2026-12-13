@@ -57,7 +57,6 @@ export const en: TranslationSchema = {
 		syllableColumn: "Syllable",
 		syllablesCount: "tones",
 		baseSyllablesCount: "syllables",
-		allTones: "All Tones",
 		allInitials: "All Initials",
 		initialsLabel: "Initials",
 		toneGuideTitle: "The 4 Mandarin Tones",
@@ -112,11 +111,6 @@ export const en: TranslationSchema = {
 		},
 		noResults: "No matching entries found",
 		minimalListenPrompt: "Listen and pick the word you hear",
-	},
-	wordBank: {
-		title: "Practice Vocabulary",
-		pronouns: "Pronouns",
-		greetings: "Greetings",
 	},
 	hanziStudio: {
 		title: "Hanzi Blueprint Studio",
@@ -175,10 +169,8 @@ export const en: TranslationSchema = {
 		reviewTitle: "Daily Review",
 		reviewSubtitle: "Spaced Repetition",
 		dueBadge: "Due",
-		currentBadge: "Current",
 		readerTitle: "Graded Reader",
 		readerSubtitle: "Synchronized Audio Texts",
-		storiesBadge: "Stories",
 	},
 	matrix: {
 		title: "Vocabulary Matrix",
@@ -195,7 +187,6 @@ export const en: TranslationSchema = {
 		flashcards: "Flashcards",
 		learn: "Learn",
 		match: "Match",
-		test: "Test",
 		wordList: "Word List",
 		flipHint: "Tap card or press Space to flip",
 		score: "Score",

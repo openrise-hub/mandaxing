@@ -13,6 +13,7 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 	await page.keyboard.press("Digit3");
 	await expect(page.getByText("Due now: 18")).toBeVisible();
 
+	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const [download] = await Promise.all([
 		page.waitForEvent("download"),
 		page.getByRole("button", { name: "Export JSON" }).click(),
@@ -28,12 +29,18 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 	expect((payload.reviews as unknown[]).length).toBe(2);
 	expect((payload.cards as unknown[]).length).toBe(76);
 
+	await page.getByRole("button", { name: "Mandaxing" }).click();
+	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
 	await page.getByRole("button", { name: "Show answer" }).click();
 	await page.keyboard.press("Digit3");
 	await expect(page.getByText("Due now: 17")).toBeVisible();
 
+	await page.getByRole("button", { name: "Settings and Data" }).click();
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
 	await expect(page.getByText("Backup restored")).toBeVisible();
+
+	await page.getByRole("button", { name: "Mandaxing" }).click();
+	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
 	await expect(page.getByText("Due now: 18")).toBeVisible();
 
 	await page.reload();

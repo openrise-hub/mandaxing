@@ -46,7 +46,6 @@ describe("translation catalogs", () => {
 			"settings",
 			"srs",
 			"toneLab",
-			"wordBank",
 		];
 		expect(Object.keys(en).sort()).toEqual(sections);
 		expect(Object.keys(es).sort()).toEqual(sections);

@@ -1,10 +1,9 @@
 <script lang="ts">
 	interface Props {
 		class?: string;
-		twoLoops?: boolean;
 	}
 
-	let { class: className = "", twoLoops = false }: Props = $props();
+	let { class: className = "" }: Props = $props();
 
 	let innerWidth = $state(1440);
 	let innerHeight = $state(900);
@@ -20,7 +19,9 @@
 	const headerOffset = 65;
 
 	let containerWidth = $derived(Math.max(innerWidth || 1440, 400));
-	let containerHeight = $derived(Math.max((innerHeight || 900) - headerOffset, 400));
+	let containerHeight = $derived(
+		Math.max((innerHeight || 900) - headerOffset, 400),
+	);
 
 	let stripeData = $derived.by(() => {
 		const W = containerWidth;
@@ -35,7 +36,6 @@
 		const d2 = 2 * rb2 + 3 * sw;
 		const ribbonHeight = d1 + d2 + 4 * sw;
 
-		// Vertically center within the open area below the header
 		const yStart = Math.max(20, (H - ribbonHeight) / 2);
 
 		const xr1 = Math.max(W - Math.min(200, W * 0.12), W * 0.82);
@@ -88,4 +88,3 @@
 		{/each}
 	</g>
 </svg>
-

@@ -82,6 +82,11 @@
 		user-select: none;
 	}
 
+	.mech-btn:disabled {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
 	.mech-btn:hover:not(:disabled) {
 		transform: translate(-1px, -1px);
 		box-shadow: 4px 4px 0 0 var(--color-ink);
@@ -90,11 +95,6 @@
 	.mech-btn:active:not(:disabled) {
 		box-shadow: 1px 1px 0 0 var(--color-ink);
 		transform: translate(2px, 2px);
-	}
-
-	.mech-btn:disabled {
-		cursor: not-allowed;
-		opacity: 0.45;
 	}
 
 	.data-pill {

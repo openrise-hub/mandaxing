@@ -57,7 +57,6 @@ export const es: TranslationSchema = {
 		syllableColumn: "Sílaba",
 		syllablesCount: "tonos",
 		baseSyllablesCount: "sílabas",
-		allTones: "Todos los tonos",
 		allInitials: "Todas las iniciales",
 		initialsLabel: "Iniciales",
 		toneGuideTitle: "Los 4 tonos del mandarín",
@@ -112,11 +111,6 @@ export const es: TranslationSchema = {
 		},
 		noResults: "No se encontraron resultados",
 		minimalListenPrompt: "Escucha y elige la palabra que oyes",
-	},
-	wordBank: {
-		title: "Vocabulario de práctica",
-		pronouns: "Pronombres",
-		greetings: "Saludos",
 	},
 	hanziStudio: {
 		title: "Estudio de Caracteres Hanzi",
@@ -177,10 +171,8 @@ export const es: TranslationSchema = {
 		reviewTitle: "Repaso Diario",
 		reviewSubtitle: "Repetición Espaciada",
 		dueBadge: "Pendientes",
-		currentBadge: "Al Día",
 		readerTitle: "Lecturas Graduadas",
 		readerSubtitle: "Textos con Audio Sincronizado",
-		storiesBadge: "Lecturas",
 	},
 	matrix: {
 		title: "Matriz de Vocabulario",
@@ -197,7 +189,6 @@ export const es: TranslationSchema = {
 		flashcards: "Tarjetas",
 		learn: "Aprender",
 		match: "Emparejar",
-		test: "Evaluación",
 		wordList: "Lista de Palabras",
 		flipHint: "Toca la tarjeta o pulsa Espacio para voltear",
 		score: "Puntaje",

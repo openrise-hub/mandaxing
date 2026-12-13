@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Rating, type Grade } from "ts-fsrs";
+	import { type Grade, Rating } from "ts-fsrs";
 	import { t } from "#lib/i18n/index.svelte";
 	import { formatReviewInterval } from "#lib/srs/format-interval";
 	import type { RatingPreview } from "#lib/srs/scheduler";

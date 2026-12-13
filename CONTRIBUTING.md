@@ -20,16 +20,16 @@ Dependency lifecycle scripts are disabled (`ignore-scripts=true` in `.npmrc`) to
 
 ## Scripts
 
-| Command            | Description                                          |
-| ------------------ | ---------------------------------------------------- |
-| `pnpm dev`         | Start the dev server                                 |
-| `pnpm build`       | Production build (static output in `build/`)         |
-| `pnpm preview`     | Preview the production build                         |
-| `pnpm check`       | SvelteKit sync + `svelte-check`                      |
-| `pnpm lint`        | Biome lint and format check                          |
-| `pnpm format`      | Biome format (writes changes)                        |
-| `pnpm test`        | Vitest, single run                                   |
-| `pnpm test:unit`   | Vitest, watch mode                                   |
+| Command          | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `pnpm dev`       | Start the dev server                         |
+| `pnpm build`     | Production build (static output in `build/`) |
+| `pnpm preview`   | Preview the production build                 |
+| `pnpm check`     | SvelteKit sync + `svelte-check`              |
+| `pnpm lint`      | Biome lint and format check                  |
+| `pnpm format`    | Biome format (writes changes)                |
+| `pnpm test`      | Vitest, single run                           |
+| `pnpm test:unit` | Vitest, watch mode                           |
 
 ## Branches and commits
 

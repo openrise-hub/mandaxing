@@ -1,12 +1,12 @@
 <script lang="ts">
 	import './layout.css';
-	import ToneStripeBanner from "#lib/components/ToneStripeBanner.svelte";
+	import { onMount } from "svelte";
+	import favicon from "#lib/assets/favicon.svg";
 	import LanguageSwitcher from "#lib/components/LanguageSwitcher.svelte";
 	import SerpentineRibbon from "#lib/components/shapes/SerpentineRibbon.svelte";
+	import ToneStripeBanner from "#lib/components/ToneStripeBanner.svelte";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
-	import favicon from "#lib/assets/favicon.svg";
-	import { onMount } from "svelte";
 	import type { LayoutProps } from "./$types";
 
 	let { children }: LayoutProps = $props();
