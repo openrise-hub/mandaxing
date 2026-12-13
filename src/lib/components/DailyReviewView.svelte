@@ -26,8 +26,21 @@
 	});
 
 	function handleKeydown(event: KeyboardEvent): void {
-		if (event.target instanceof HTMLInputElement) return;
+		const target = event.target;
+		if (
+			target instanceof HTMLInputElement ||
+			target instanceof HTMLTextAreaElement ||
+			target instanceof HTMLSelectElement
+		) {
+			return;
+		}
 		if (event.code === "Space") {
+			if (
+				target instanceof HTMLButtonElement ||
+				target instanceof HTMLAnchorElement
+			) {
+				return;
+			}
 			event.preventDefault();
 			review.reveal();
 			return;

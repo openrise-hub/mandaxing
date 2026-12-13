@@ -37,7 +37,6 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 	await expect(page.getByText("Due now: 18")).toBeVisible();
 
 	await page.reload();
-	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
 	await expect(page.getByText("Due now: 18")).toBeVisible();
 
 	const reviewCount = await page.evaluate(async () => {

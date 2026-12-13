@@ -18,15 +18,20 @@ test.describe("Sentence builder practice", () => {
 		await expect(page.getByText("Available Word Pool")).toBeVisible();
 
 		await page.getByRole("button", { name: /我/ }).first().click();
+		const checkBtn = page.getByRole("button", { name: "Check Order" });
+		await checkBtn.click();
+		await expect(page.getByText(/Word order is correct so far/i)).toBeVisible();
+		await expect(page.locator("button.bg-success")).toHaveCount(0);
+
 		await page.getByRole("button", { name: /今天/ }).first().click();
 		await page.getByRole("button", { name: /喝/ }).first().click();
 		await page.getByRole("button", { name: /水/ }).first().click();
 
-		const checkBtn = page.getByRole("button", { name: "Check Order" });
 		await expect(checkBtn).toBeEnabled();
 		await checkBtn.click();
 
 		await expect(page.getByText(/Correct sentence structure/i)).toBeVisible();
+		await expect(page.locator("button.bg-success")).toBeVisible();
 	});
 
 	test("allows removing chips and clearing the track", async ({ page }) => {

@@ -21,7 +21,6 @@
 		subtitle={t().sentenceBuilder.subtitle}
 	/>
 
-	<!-- Target Prompt Card -->
 	<section class="mech-card p-6 flex flex-col gap-3">
 		<div class="flex items-center justify-between">
 			<span class="data-pill px-2.5 py-1 text-xs font-bold text-ink bg-paper font-mono tabular-nums">
@@ -39,7 +38,6 @@
 		</div>
 	</section>
 
-	<!-- Slot Assembly Track -->
 	<section class="mech-card p-6 flex flex-col gap-4 bg-paper/50 min-h-[160px]">
 		<div class="flex items-center justify-between border-b border-ink/15 pb-2">
 			<div class="flex items-center gap-2">
@@ -62,7 +60,6 @@
 			{/if}
 		</div>
 
-		<!-- Discrete Dashed Slot Grid -->
 		<div class="flex flex-wrap items-center gap-3 py-2 min-h-[70px]">
 			{#each slots as index (index)}
 				{#if index < placed.length && placed[index]}
@@ -75,7 +72,6 @@
 						/>
 					</div>
 				{:else if index === placed.length}
-					<!-- Active Target Slot -->
 					<div
 						class="min-h-[52px] min-w-[96px] px-3 py-2 border-2 border-dashed border-action bg-action/5 rounded-[2px] flex items-center justify-center gap-1.5 transition-all text-action"
 						title={t().sentenceBuilder.tapToPlace}
@@ -84,7 +80,6 @@
 						<span class="font-display text-xs font-bold uppercase tracking-wide">{t().sentenceBuilder.slotNext}</span>
 					</div>
 				{:else}
-					<!-- Pending Slot -->
 					<div
 						class="min-h-[52px] min-w-[80px] px-3 py-2 border-2 border-dashed border-ink/20 bg-paper/30 rounded-[2px] flex items-center justify-center text-ink-muted/50"
 					>
@@ -94,7 +89,6 @@
 			{/each}
 		</div>
 
-		<!-- Validation Controls and Feedback -->
 		<div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-ink/15">
 			<div class="flex items-center gap-3">
 				<button
@@ -106,7 +100,7 @@
 					{t().sentenceBuilder.checkOrder}
 				</button>
 
-				{#if validation?.valid && syntaxAssembly.currentIndex < syntaxAssembly.sentences.length - 1}
+				{#if validation?.valid && validation.completed && syntaxAssembly.currentIndex < syntaxAssembly.sentences.length - 1}
 					<button
 						type="button"
 						onclick={() => syntaxAssembly.next()}
@@ -129,14 +123,13 @@
 						class:text-alert={!validation.valid}
 						class:border-alert={!validation.valid}
 					>
-						{i18n.current === "es" ? validation.messageEs : validation.messageEn}
+						{t().sentenceBuilder.validation[validation.messageKey]}
 					</div>
 				{/if}
 			</div>
 		</div>
 	</section>
 
-	<!-- Available Word Tray -->
 	<section class="mech-card p-6 flex flex-col gap-3">
 		<div class="flex items-center justify-between">
 			<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted">
@@ -162,7 +155,6 @@
 		</div>
 	</section>
 
-	<!-- Drill Step Navigation -->
 	<div class="flex items-center justify-between pt-2">
 		<button
 			type="button"

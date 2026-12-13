@@ -6,6 +6,7 @@ import type {
 	WordBankEntry,
 	WordBankItem,
 } from "#lib/types/catalogs";
+import gradedPassages from "./graded-passages.json";
 import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
 import tonePairs from "./tone-pairs.json";
@@ -243,5 +244,30 @@ describe("word banks registry", () => {
 		expect(chars).toContain("我");
 		expect(chars).toContain("水");
 		expect(chars).toContain("大");
+	});
+});
+
+describe("graded reader passages", () => {
+	const punctuation = "，。！？、；：“”‘’（）《》";
+
+	it("defines dictionary vocabulary entries for every character in every passage", () => {
+		for (const passage of gradedPassages) {
+			const vocabSet = new Set(passage.vocabulary.map((v) => v.character));
+			for (const sentence of passage.sentences) {
+				const hanChars = Array.from(sentence.hanzi).filter(
+					(char) => !punctuation.includes(char),
+				);
+				expect(
+					sentence.syllables.length,
+					`${passage.id}/${sentence.id}: syllable count must match character count`,
+				).toBe(hanChars.length);
+				for (const char of hanChars) {
+					expect(
+						vocabSet.has(char),
+						`${passage.id}: missing vocabulary entry for ${char}`,
+					).toBe(true);
+				}
+			}
+		}
 	});
 });

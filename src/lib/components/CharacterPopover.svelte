@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { i18n } from "#lib/i18n/index.svelte";
+	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
 	import {
 		type CharacterWordLookup,
@@ -56,7 +56,7 @@
 			onclick={practiceCharacter}
 			class="mech-btn w-full py-1.5 font-display text-xs font-bold text-center bg-[var(--color-panel)] hover:bg-white cursor-pointer transition-colors"
 		>
-			{i18n.current === "es" ? "Practicar Trazo en Hanzi Studio" : "Trace in Hanzi Studio"} →
+			{t().reader.traceInStudio} →
 		</button>
 	</div>
 </div>

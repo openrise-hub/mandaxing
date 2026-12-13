@@ -28,7 +28,6 @@ test("persists the language choice across reloads", async ({ page }) => {
 	).toBeVisible();
 
 	await page.reload();
-	await page.getByRole("button", { name: "Tonos", exact: true }).click();
 	await expect(
 		page.getByRole("heading", { name: "Tonos y Pinyin" }),
 	).toBeVisible();
