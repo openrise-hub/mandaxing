@@ -1,6 +1,4 @@
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
+import { AudioPlayer } from "#lib/audio/reference-audio";
 import bank02 from "#lib/data/bank-02-questions.json";
 import bank03 from "#lib/data/bank-03-verbs.json";
 import { db } from "#lib/db/database";
@@ -69,6 +67,7 @@ class HanziStudio {
 	mastered = $state(false);
 	playing = $state(false);
 	audioUnavailable = $state(false);
+	private player = new AudioPlayer();
 
 	get characters(): StudioCharacter[] {
 		return STUDIO_CHARACTERS;
@@ -163,22 +162,17 @@ class HanziStudio {
 
 	async playAudio(): Promise<void> {
 		const current = this.current;
-		if (!current || this.playing) return;
+		if (!current) return;
 		this.audioUnavailable = false;
 		this.playing = true;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffer = await fetchAudioBuffer(
-				context,
-				current.syllable,
-				current.tone,
-			);
-			await playSequence(context, [buffer]);
+			await this.player.play([
+				{ syllable: current.syllable, tone: current.tone },
+			]);
 		} catch {
 			this.audioUnavailable = true;
 		} finally {
-			this.playing = false;
+			this.playing = this.player.playing;
 		}
 	}
 

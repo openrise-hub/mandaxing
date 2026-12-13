@@ -46,8 +46,8 @@
 		"id": "wb2_nar",
 		"characters": "哪儿",
 		"pinyin": "nǎr",
-		"syllables": ["nar"],
-		"tones": [3],
+		"syllables": ["na", "er"],
+		"tones": [3, 2],
 		"en": "Where",
 		"es": "Dónde",
 		"breakdown": [

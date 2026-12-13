@@ -35,7 +35,6 @@
 		dashed: boolean,
 		width: number,
 		height: number,
-		scale: number,
 	): void {
 		const voiced = contour.filter((point) => point.frequency > 0);
 		if (voiced.length < 2) return;
@@ -45,9 +44,9 @@
 
 		context.save();
 		context.strokeStyle = color;
-		context.lineWidth = 2 * scale;
+		context.lineWidth = 2;
 		if (dashed) {
-			context.setLineDash([6 * scale, 5 * scale]);
+			context.setLineDash([6, 5]);
 		}
 		context.beginPath();
 		let started = false;
@@ -107,13 +106,13 @@
 		}
 		context.setLineDash([]);
 
-		drawCurve(context, reference, cssVar("--color-ink", canvas), true, width, height, scale);
-		drawCurve(context, user, cssVar("--color-action", canvas), false, width, height, scale);
+		drawCurve(context, reference, cssVar("--color-ink", canvas), true, width, height);
+		drawCurve(context, user, cssVar("--color-action", canvas), false, width, height);
 	}
 
 	$effect(() => {
-		void reference;
-		void user;
+		void reference.length;
+		void user.length;
 		void highlightTones;
 		draw();
 	});

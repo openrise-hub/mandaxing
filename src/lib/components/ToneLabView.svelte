@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from "svelte";
 	import ControlPanel from "#lib/components/ControlPanel.svelte";
 	import EarTrainingPad from "#lib/components/EarTrainingPad.svelte";
 	import PitchCanvas from "#lib/components/PitchCanvas.svelte";
@@ -58,9 +59,20 @@
 	let canUse = $derived(
 		Boolean(current) && !lab.currentUnavailable && lab.status !== "offline",
 	);
+	let micError = $derived<"denied" | "unavailable" | null>(
+		lab.status === "mic-denied"
+			? "denied"
+			: lab.status === "mic-unavailable"
+				? "unavailable"
+				: null,
+	);
 	let blindBusy = $derived(
 		lab.status === "loading" || lab.status === "playing",
 	);
+
+	onDestroy(() => {
+		lab.teardown();
+	});
 
 	function getMinimalCategory(contrast: string): string {
 		if (/^(b vs p|d vs t|g vs k|zh vs ch|z vs c|j vs q)/.test(contrast)) {
@@ -184,12 +196,19 @@
 	}
 
 	function startListenPick(): void {
+		lab.teardown();
 		viewMode = "listen-pick";
 		void lab.playBlindPrompt();
 	}
 
 	function startSpeakMatch(): void {
+		lab.teardown();
 		viewMode = "speak-match";
+	}
+
+	function returnToDictionary(): void {
+		lab.teardown();
+		viewMode = "dictionary";
 	}
 </script>
 
@@ -720,7 +739,7 @@
 													</button>
 												</div>
 											{:else}
-												<span class="font-mono text-xs text-ink/20 select-none" aria-hidden="true">—</span>
+												<span class="font-mono text-xs text-ink/20 select-none" aria-hidden="true">-</span>
 											{/if}
 										</td>
 									{/each}
@@ -745,7 +764,7 @@
 												</div>
 											{/if}
 										{:else}
-											<span class="font-mono text-xs text-ink/20 select-none" aria-hidden="true">—</span>
+											<span class="font-mono text-xs text-ink/20 select-none" aria-hidden="true">-</span>
 										{/if}
 									</td>
 								</tr>
@@ -919,7 +938,7 @@
 			title={t().toneLab.listenAndPick}
 			subtitle={t().toneLab.listenAndPickDesc}
 			backLabel={t().toneLab.backToDictionary}
-			onBack={() => { viewMode = "dictionary"; }}
+			onBack={returnToDictionary}
 		/>
 
 		<div class="mx-auto flex w-full max-w-xl flex-col gap-6">
@@ -961,7 +980,7 @@
 				<button
 					type="button"
 					class="mech-btn px-4 py-2 font-display text-sm font-bold cursor-pointer"
-					onclick={() => { viewMode = "dictionary"; }}
+					onclick={returnToDictionary}
 				>
 					← {t().toneLab.backToDictionary}
 				</button>
@@ -980,7 +999,7 @@
 			title={t().toneLab.speakAndMatch}
 			subtitle={t().toneLab.speakAndMatchDesc}
 			backLabel={t().toneLab.backToDictionary}
-			onBack={() => { viewMode = "dictionary"; }}
+			onBack={returnToDictionary}
 		/>
 
 		<div class="grid items-start gap-6 lg:grid-cols-2">
@@ -1014,6 +1033,7 @@
 					{canUse}
 					unavailable={lab.currentUnavailable}
 					offline={lab.status === "offline"}
+					{micError}
 					onListen={() => void lab.play()}
 					onRecord={() => void lab.startRecording()}
 					onStop={() => void lab.stopRecording()}

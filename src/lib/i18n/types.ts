@@ -32,6 +32,8 @@ export interface TranslationSchema {
 		playReference: string;
 		recordVoice: string;
 		stopVoice: string;
+		micDenied: string;
+		micUnavailable: string;
 		listeningPadTitle: string;
 		pitchAnchors: {
 			high: string;

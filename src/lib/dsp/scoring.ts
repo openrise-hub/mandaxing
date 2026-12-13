@@ -7,6 +7,7 @@ export const SCORING = {
 	passThreshold: 80,
 	resamplePoints: 64,
 	minVoicedPoints: 10,
+	flatContourStdSemitones: 0.5,
 } as const;
 
 export interface ScoreResult {
@@ -34,9 +35,10 @@ function toSemitones(frequencies: number[], center: number): number[] {
 }
 
 function resampleSeries(series: number[], targetLength: number): number[] {
-	if (series.length === 0) return [];
-	if (series.length === 1)
+	if (series.length === 0 || targetLength <= 0) return [];
+	if (series.length === 1 || targetLength === 1) {
 		return new Array<number>(targetLength).fill(series[0] ?? 0);
+	}
 	const result: number[] = [];
 	for (let index = 0; index < targetLength; index++) {
 		const position = (index / (targetLength - 1)) * (series.length - 1);
@@ -48,6 +50,14 @@ function resampleSeries(series: number[], targetLength: number): number[] {
 		);
 	}
 	return result;
+}
+
+function standardDeviation(values: number[]): number {
+	if (values.length === 0) return 0;
+	const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+	const variance =
+		values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length;
+	return Math.sqrt(variance);
 }
 
 function pearson(a: number[], b: number[]): number {
@@ -89,8 +99,25 @@ export function evaluateContour(
 		toSemitones(referenceFrequencies, median(referenceFrequencies)),
 		config.resamplePoints,
 	);
+	if (userSeries.length === 0 || referenceSeries.length === 0) {
+		return null;
+	}
 
-	const correlation = pearson(userSeries, referenceSeries);
+	const referenceStd = standardDeviation(referenceSeries);
+	const userStd = standardDeviation(userSeries);
+	const flatThreshold =
+		"flatContourStdSemitones" in config
+			? config.flatContourStdSemitones
+			: SCORING.flatContourStdSemitones;
+
+	const correlation =
+		referenceStd < flatThreshold
+			? Math.max(
+					0,
+					1 - Math.abs(userStd - referenceStd) / config.rmseToleranceSemitones,
+				)
+			: pearson(userSeries, referenceSeries);
+
 	const rmseSemitones = Math.sqrt(
 		userSeries.reduce(
 			(sum, value, index) => sum + (value - (referenceSeries[index] ?? 0)) ** 2,

@@ -33,6 +33,8 @@ export const en: TranslationSchema = {
 		playReference: "Listen",
 		recordVoice: "Record",
 		stopVoice: "Stop",
+		micDenied: "Microphone access denied",
+		micUnavailable: "Microphone unavailable",
 		listeningPadTitle: "Ear Training",
 		pitchAnchors: {
 			high: "High",

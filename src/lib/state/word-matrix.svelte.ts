@@ -1,6 +1,4 @@
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
+import { AudioPlayer } from "#lib/audio/reference-audio";
 import bank01 from "#lib/data/bank-01-pronouns.json";
 import bank02 from "#lib/data/bank-02-questions.json";
 import bank03 from "#lib/data/bank-03-verbs.json";
@@ -85,6 +83,7 @@ class WordMatrixState {
 	searchQuery = $state("");
 	playingId = $state<string | null>(null);
 	stabilityMap = $state<Record<string, number>>({});
+	private player = new AudioPlayer();
 
 	get activeCategory(): CategoryMeta {
 		const found = CATEGORIES.find((c) => c.key === this.selectedCategory);
@@ -118,21 +117,21 @@ class WordMatrixState {
 	}
 
 	async playAudio(item: WordBankItem | WordBankEntry): Promise<void> {
-		if (this.playingId || item.syllables.length === 0) return;
+		if (item.syllables.length === 0) return;
 		this.playingId = item.id;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffers = await Promise.all(
-				item.syllables.map((syllable, idx) =>
-					fetchAudioBuffer(context, syllable, item.tones[idx] ?? 0),
-				),
+			await this.player.play(
+				item.syllables.map((syllable, idx) => ({
+					syllable,
+					tone: item.tones[idx] ?? 0,
+				})),
 			);
-			await playSequence(context, buffers);
 		} catch {
-			// graceful audio failure
+			return;
 		} finally {
-			this.playingId = null;
+			if (this.playingId === item.id) {
+				this.playingId = null;
+			}
 		}
 	}
 }

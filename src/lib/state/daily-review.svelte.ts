@@ -1,7 +1,5 @@
 import type { Grade } from "ts-fsrs";
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
+import { AudioPlayer } from "#lib/audio/reference-audio";
 import bank01 from "#lib/data/bank-01-pronouns.json";
 import bank02 from "#lib/data/bank-02-questions.json";
 import bank03 from "#lib/data/bank-03-verbs.json";
@@ -85,6 +83,7 @@ class DailyReview {
 	submitting = $state(false);
 	playing = $state(false);
 	audioUnavailable = $state(false);
+	private player = new AudioPlayer();
 
 	get current(): ReviewCardView | undefined {
 		return this.queue[0];
@@ -153,22 +152,20 @@ class DailyReview {
 
 	async playAudio(): Promise<void> {
 		const current = this.current;
-		if (!current || this.playing || current.syllables.length === 0) return;
+		if (!current || current.syllables.length === 0) return;
 		this.audioUnavailable = false;
 		this.playing = true;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffers = await Promise.all(
-				current.syllables.map((syllable, index) =>
-					fetchAudioBuffer(context, syllable, current.tones[index] ?? 0),
-				),
+			await this.player.play(
+				current.syllables.map((syllable, index) => ({
+					syllable,
+					tone: current.tones[index] ?? 0,
+				})),
 			);
-			await playSequence(context, buffers);
 		} catch {
 			this.audioUnavailable = true;
 		} finally {
-			this.playing = false;
+			this.playing = this.player.playing;
 		}
 	}
 }

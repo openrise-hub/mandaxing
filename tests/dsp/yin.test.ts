@@ -67,4 +67,16 @@ describe("YIN pitch detection", () => {
 		);
 		expect(frequencies.every((frequency) => frequency === 0)).toBe(true);
 	});
+
+	it("gates low-amplitude room hum below the RMS silence threshold", () => {
+		const sampleRate = 44100;
+		const hum = new Float32Array(sampleRate);
+		for (let i = 0; i < hum.length; i++) {
+			hum[i] = 0.005 * Math.sin((2 * Math.PI * 120 * i) / sampleRate);
+		}
+		const frequencies = analyzeContour(hum, sampleRate).map(
+			(point) => point.frequency,
+		);
+		expect(frequencies.every((frequency) => frequency === 0)).toBe(true);
+	});
 });
