@@ -25,6 +25,8 @@ export interface TranslationSchema {
 		singleTones: string;
 		tonePairs: string;
 		minimalPairs: string;
+		pinyinChart: string;
+		toneSandhi: string;
 	};
 	toneLab: {
 		title: string;
@@ -103,6 +105,35 @@ export interface TranslationSchema {
 		};
 		noResults: string;
 		minimalListenPrompt: string;
+		chartTitle: string;
+		chartSubtitle: string;
+		chartActiveTone: string;
+		chartFocusGroup: string;
+		chartSelectedSyllable: string;
+		chartClickPrompt: string;
+		chartInitialHeader: string;
+		sandhiTitle: string;
+		sandhiSubtitle: string;
+		sandhiStudyMode: string;
+		sandhiQuizMode: string;
+		sandhiListenSpoken: string;
+		sandhiUnderlyingLabel: string;
+		sandhiSpokenLabel: string;
+		sandhiQuizPrompt: string;
+		sandhiCorrect: string;
+		sandhiIncorrect: string;
+		sandhiRules: {
+			all: string;
+			thirdTone: string;
+			bu: string;
+			yi: string;
+		};
+		sandhiExplanations: {
+			all: string;
+			thirdTone: string;
+			bu: string;
+			yi: string;
+		};
 	};
 	hanziStudio: {
 		title: string;

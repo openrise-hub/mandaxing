@@ -25,6 +25,8 @@ export const es: TranslationSchema = {
 		singleTones: "Tonos individuales",
 		tonePairs: "Combinaciones de tonos",
 		minimalPairs: "Pares mínimos",
+		pinyinChart: "Tabla Pinyin",
+		toneSandhi: "Sandhi Tonal",
 	},
 	toneLab: {
 		title: "Tonos y Pinyin",
@@ -113,6 +115,39 @@ export const es: TranslationSchema = {
 		},
 		noResults: "No se encontraron resultados",
 		minimalListenPrompt: "Escucha y elige la palabra que oyes",
+		chartTitle: "Tabla Interactiva de Pinyin",
+		chartSubtitle:
+			"Explora iniciales y finales del mandarín. Resalta grupos difíciles y pulsa cualquier celda para oír los 4 tonos.",
+		chartActiveTone: "Tono al pulsar",
+		chartFocusGroup: "Grupo fonético",
+		chartSelectedSyllable: "Sílaba seleccionada",
+		chartClickPrompt:
+			"Pulsa cualquier celda de la tabla para ver y oír todos sus tonos.",
+		chartInitialHeader: "Inic / Fin",
+		sandhiTitle: "Entrenador de Sandhi Tonal",
+		sandhiSubtitle:
+			"Practica las 3 reglas cotidianas donde los tonos hablados cambian automáticamente al enlazar sílabas.",
+		sandhiStudyMode: "Estudiar Reglas",
+		sandhiQuizMode: "Modo Práctica",
+		sandhiListenSpoken: "Escuchar (Hablado)",
+		sandhiUnderlyingLabel: "Escrito",
+		sandhiSpokenLabel: "Hablado",
+		sandhiQuizPrompt: "¿Qué tonos se pronuncian en realidad?",
+		sandhiCorrect: "Cambio correcto",
+		sandhiIncorrect: "Casi",
+		sandhiRules: {
+			all: "Todas las reglas",
+			thirdTone: "3 + 3 -> 2 + 3",
+			bu: "不 (bù -> bú)",
+			yi: "一 (yī -> yí / yì)",
+		},
+		sandhiExplanations: {
+			all: "El sandhi tonal ajusta suavemente un tono según el tono que aparece justo después.",
+			thirdTone:
+				"Dos terceros tonos seguidos pasan a Tono 2 + Tono 3 (ejemplo: nǐ hǎo suena ní hǎo).",
+			bu: "不 (bù) sube a Tono 2 ascendente (bú) siempre que va justo delante de un Tono 4 descendente.",
+			yi: "一 (yī) pasa a Tono 2 (yí) delante de Tono 4, y a Tono 4 (yì) delante de Tonos 1, 2 o 3.",
+		},
 	},
 	hanziStudio: {
 		title: "Estudio de Caracteres Hanzi",

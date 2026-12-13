@@ -12,6 +12,7 @@ import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
 import syntaxSentences from "./syntax-sentences.json";
 import tonePairs from "./tone-pairs.json";
+import toneSandhi from "./tone-sandhi.json";
 import {
 	ALL_STUDIO_CHARACTERS,
 	ALL_WORD_BANK_ITEMS,
@@ -153,6 +154,7 @@ describe("isolated tones catalog", () => {
 describe("tone pairs catalog", () => {
 	it("covers the full 20-pair matrix", () => {
 		expect(pairs.length).toBeGreaterThanOrEqual(20);
+		expect(toneSandhi.length).toBe(18);
 		expect(
 			new Set(pairs.map((item) => item.pair)).size,
 			"covers all 20 tone pair combinations",

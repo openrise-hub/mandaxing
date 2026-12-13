@@ -25,6 +25,8 @@ export const en: TranslationSchema = {
 		singleTones: "Single Tones",
 		tonePairs: "Tone Pairs",
 		minimalPairs: "Minimal Pairs",
+		pinyinChart: "Pinyin Chart",
+		toneSandhi: "Tone Sandhi",
 	},
 	toneLab: {
 		title: "Pinyin and Tones",
@@ -112,6 +114,39 @@ export const en: TranslationSchema = {
 		},
 		noResults: "No matching entries found",
 		minimalListenPrompt: "Listen and pick the word you hear",
+		chartTitle: "Interactive Pinyin Sound Chart",
+		chartSubtitle:
+			"Explore Mandarin initials and finals. Highlight tricky sound groups and tap any cell to hear all 4 tones.",
+		chartActiveTone: "Playback tone",
+		chartFocusGroup: "Sound focus",
+		chartSelectedSyllable: "Selected syllable",
+		chartClickPrompt:
+			"Tap any cell in the grid to inspect all available tones.",
+		chartInitialHeader: "Init / Fin",
+		sandhiTitle: "Tone Sandhi Trainer",
+		sandhiSubtitle:
+			"Practice the 3 everyday rules where spoken tones automatically shift in connected Mandarin.",
+		sandhiStudyMode: "Study Rules",
+		sandhiQuizMode: "Practice Quiz",
+		sandhiListenSpoken: "Listen (Spoken)",
+		sandhiUnderlyingLabel: "Written",
+		sandhiSpokenLabel: "Spoken",
+		sandhiQuizPrompt: "Which tones do you actually say?",
+		sandhiCorrect: "Correct shift",
+		sandhiIncorrect: "Not quite",
+		sandhiRules: {
+			all: "All Rules",
+			thirdTone: "3 + 3 -> 2 + 3",
+			bu: "不 (bù -> bú)",
+			yi: "一 (yī -> yí / yì)",
+		},
+		sandhiExplanations: {
+			all: "Sandhi means a tone changes smoothly depending on the tone right after it.",
+			thirdTone:
+				"Two Tone 3 syllables in a row become Tone 2 + Tone 3 (e.g. nǐ hǎo sounds like ní hǎo).",
+			bu: "不 (bù) shifts up to rising Tone 2 (bú) whenever it comes directly before a falling Tone 4 syllable.",
+			yi: "一 (yī) shifts to rising Tone 2 (yí) before Tone 4, and to falling Tone 4 (yì) before Tones 1, 2, or 3.",
+		},
 	},
 	hanziStudio: {
 		title: "Hanzi Blueprint Studio",

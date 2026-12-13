@@ -61,3 +61,18 @@ export interface ComponentBreakdown {
 export interface WordBankEntry extends WordBankItem {
 	breakdown: ComponentBreakdown[];
 }
+
+export type ToneSandhiRule = "third-tone" | "bu" | "yi";
+
+export interface ToneSandhiItem {
+	id: string;
+	rule: ToneSandhiRule;
+	hanzi: string;
+	underlyingPinyin: string;
+	spokenPinyin: string;
+	underlyingTones: number[];
+	spokenTones: number[];
+	syllables: string[];
+	en: string;
+	es: string;
+}

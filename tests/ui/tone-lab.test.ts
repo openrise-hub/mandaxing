@@ -16,6 +16,8 @@ describe("ToneLabView, PitchCanvas, and RatingControlBar components", () => {
 		expect(body).toContain("Single Tones");
 		expect(body).toContain("Tone Pairs");
 		expect(body).toContain("Minimal Pairs");
+		expect(body).toContain("Pinyin Chart");
+		expect(body).toContain("Tone Sandhi");
 		expect(body).toContain("color: var(--color-ink);");
 		expect(body).toContain("--color-tone-2-strong");
 		expect(body).toContain("--color-tone-neutral-strong");

@@ -64,6 +64,9 @@ const passages = JSON.parse(
 const sentences = JSON.parse(
 	readFileSync(join(dataDir, "syntax-sentences.json"), "utf8"),
 );
+const sandhi = JSON.parse(
+	readFileSync(join(dataDir, "tone-sandhi.json"), "utf8"),
+);
 const banks = [
 	"bank-01-pronouns.json",
 	"bank-02-questions.json",
@@ -122,6 +125,12 @@ for (const sentence of sentences) {
 			add(syllable, sentence.tones[index], `syntax/${sentence.id}`);
 		});
 	}
+}
+for (const item of sandhi) {
+	item.syllables.forEach((syllable, index) => {
+		add(syllable, item.spokenTones[index], `sandhi/${item.id}`);
+		add(syllable, item.underlyingTones[index], `sandhi-base/${item.id}`);
+	});
 }
 
 const manifestResponse = await fetch(MANIFEST_URL, {
