@@ -20,6 +20,7 @@ describe("Graded Reader workspace and character lookup", () => {
 		expect(body).toContain("0.75x");
 		expect(body).toContain("1.0x");
 		expect(body).toContain("Show Pinyin");
+		expect(body).toContain("Dialogue Roleplay");
 		expect(body).toContain('data-slot="popover-trigger"');
 	});
 

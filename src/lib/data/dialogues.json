@@ -1,0 +1,965 @@
+[
+	{
+		"id": "dialogue_01",
+		"unitId": "unit_01",
+		"level": "HSK 1",
+		"titleHanzi": "初次见面",
+		"titlePinyin": "Chūcì jiànmiàn",
+		"titleEn": "First Greeting",
+		"titleEs": "Primer Saludo",
+		"speakerAEn": "Anna",
+		"speakerAEs": "Ana",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d1_t1",
+				"speaker": "A",
+				"hanzi": "你好！我叫安娜。",
+				"pinyin": "Nǐhǎo! Wǒ jiào Ānnà.",
+				"syllables": ["ni", "hao", "wo", "jiao", "an", "na"],
+				"tones": [3, 3, 3, 4, 1, 4],
+				"en": "Hello! My name is Anna.",
+				"es": "¡Hola! Me llamo Ana."
+			},
+			{
+				"id": "d1_t2",
+				"speaker": "B",
+				"promptEn": "Greet Anna and say your name is Li Ming.",
+				"promptEs": "Saluda a Ana y di que te llamas Li Ming.",
+				"options": [
+					{
+						"id": "d1_t2_o1",
+						"hanzi": "你好！我叫李明。",
+						"pinyin": "Nǐhǎo! Wǒ jiào Lǐ Míng.",
+						"syllables": ["ni", "hao", "wo", "jiao", "li", "ming"],
+						"tones": [3, 3, 3, 4, 3, 2],
+						"en": "Hello! My name is Li Ming.",
+						"es": "¡Hola! Me llamo Li Ming.",
+						"appropriate": true
+					},
+					{
+						"id": "d1_t2_o2",
+						"hanzi": "我喝水。",
+						"pinyin": "Wǒ hē shuǐ.",
+						"syllables": ["wo", "he", "shui"],
+						"tones": [3, 1, 3],
+						"en": "I drink water.",
+						"es": "Yo bebo agua.",
+						"appropriate": false
+					},
+					{
+						"id": "d1_t2_o3",
+						"hanzi": "明天见。",
+						"pinyin": "Míngtiān jiàn.",
+						"syllables": ["ming", "tian", "jian"],
+						"tones": [2, 1, 4],
+						"en": "See you tomorrow.",
+						"es": "Hasta mañana.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d1_t3",
+				"speaker": "A",
+				"hanzi": "你是老师吗？",
+				"pinyin": "Nǐ shì lǎoshī ma?",
+				"syllables": ["ni", "shi", "lao", "shi", "ma"],
+				"tones": [3, 4, 3, 1, 0],
+				"en": "Are you a teacher?",
+				"es": "¿Eres profesor?"
+			},
+			{
+				"id": "d1_t4",
+				"speaker": "B",
+				"promptEn": "Reply politely that you are a student, not a teacher.",
+				"promptEs": "Responde que eres estudiante, no profesor.",
+				"options": [
+					{
+						"id": "d1_t4_o1",
+						"hanzi": "太贵了。",
+						"pinyin": "Tài guì le.",
+						"syllables": ["tai", "gui", "le"],
+						"tones": [4, 4, 0],
+						"en": "Too expensive.",
+						"es": "Demasiado caro.",
+						"appropriate": false
+					},
+					{
+						"id": "d1_t4_o2",
+						"hanzi": "我不是老师，我是学生。",
+						"pinyin": "Wǒ bú shì lǎoshī, wǒ shì xuésheng.",
+						"syllables": [
+							"wo",
+							"bu",
+							"shi",
+							"lao",
+							"shi",
+							"wo",
+							"shi",
+							"xue",
+							"sheng"
+						],
+						"tones": [3, 4, 4, 3, 1, 3, 4, 2, 0],
+						"en": "I am not a teacher; I am a student.",
+						"es": "No soy profesor; soy estudiante.",
+						"appropriate": true
+					},
+					{
+						"id": "d1_t4_o3",
+						"hanzi": "不客气。",
+						"pinyin": "Bú kèqi.",
+						"syllables": ["bu", "ke", "qi"],
+						"tones": [4, 4, 0],
+						"en": "You are welcome.",
+						"es": "De nada.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_02",
+		"unitId": "unit_02",
+		"level": "HSK 1",
+		"titleHanzi": "介绍家人",
+		"titlePinyin": "Jièshào jiārén",
+		"titleEn": "Talking About Family",
+		"titleEs": "Hablar de la Familia",
+		"speakerAEn": "Friend",
+		"speakerAEs": "Amigo",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d2_t1",
+				"speaker": "A",
+				"hanzi": "这是谁？",
+				"pinyin": "Zhè shì shéi?",
+				"syllables": ["zhe", "shi", "shei"],
+				"tones": [4, 4, 2],
+				"en": "Who is this?",
+				"es": "¿Quién es esta persona?"
+			},
+			{
+				"id": "d2_t2",
+				"speaker": "B",
+				"promptEn": "Say that this is your dad.",
+				"promptEs": "Di que es tu papá.",
+				"options": [
+					{
+						"id": "d2_t2_o1",
+						"hanzi": "这是我爸爸。",
+						"pinyin": "Zhè shì wǒ bàba.",
+						"syllables": ["zhe", "shi", "wo", "ba", "ba"],
+						"tones": [4, 4, 3, 4, 0],
+						"en": "This is my dad.",
+						"es": "Este es mi papá.",
+						"appropriate": true
+					},
+					{
+						"id": "d2_t2_o2",
+						"hanzi": "我没有时间。",
+						"pinyin": "Wǒ méiyǒu shíjiān.",
+						"syllables": ["wo", "mei", "you", "shi", "jian"],
+						"tones": [3, 2, 3, 2, 1],
+						"en": "I have no time.",
+						"es": "No tengo tiempo.",
+						"appropriate": false
+					},
+					{
+						"id": "d2_t2_o3",
+						"hanzi": "谢谢你！",
+						"pinyin": "Xièxie nǐ!",
+						"syllables": ["xie", "xie", "ni"],
+						"tones": [4, 0, 3],
+						"en": "Thank you!",
+						"es": "¡Gracias!",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d2_t3",
+				"speaker": "A",
+				"hanzi": "你有哥哥吗？",
+				"pinyin": "Nǐ yǒu gēge ma?",
+				"syllables": ["ni", "you", "ge", "ge", "ma"],
+				"tones": [3, 3, 1, 0, 0],
+				"en": "Do you have an older brother?",
+				"es": "¿Tienes hermano mayor?"
+			},
+			{
+				"id": "d2_t4",
+				"speaker": "B",
+				"promptEn": "Answer that you do not have an older brother, but you have a younger sister.",
+				"promptEs": "Responde que no tienes hermano mayor, pero sí una hermana menor.",
+				"options": [
+					{
+						"id": "d2_t4_o1",
+						"hanzi": "我很好。",
+						"pinyin": "Wǒ hěn hǎo.",
+						"syllables": ["wo", "hen", "hao"],
+						"tones": [3, 3, 3],
+						"en": "I am fine.",
+						"es": "Estoy bien.",
+						"appropriate": false
+					},
+					{
+						"id": "d2_t4_o2",
+						"hanzi": "我没有哥哥，我有一个妹妹。",
+						"pinyin": "Wǒ méiyǒu gēge, wǒ yǒu yí gè mèimei.",
+						"syllables": [
+							"wo",
+							"mei",
+							"you",
+							"ge",
+							"ge",
+							"wo",
+							"you",
+							"yi",
+							"ge",
+							"mei",
+							"mei"
+						],
+						"tones": [3, 2, 3, 1, 0, 3, 3, 1, 0, 4, 0],
+						"en": "I do not have an older brother; I have a younger sister.",
+						"es": "No tengo hermano mayor; tengo una hermana menor.",
+						"appropriate": true
+					},
+					{
+						"id": "d2_t4_o3",
+						"hanzi": "我去学校。",
+						"pinyin": "Wǒ qù xuéxiào.",
+						"syllables": ["wo", "qu", "xue", "xiao"],
+						"tones": [3, 4, 2, 4],
+						"en": "I go to school.",
+						"es": "Voy a la escuela.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_03",
+		"unitId": "unit_03",
+		"level": "HSK 1",
+		"titleHanzi": "买水果",
+		"titlePinyin": "Mǎi shuǐguǒ",
+		"titleEn": "Buying Fruit",
+		"titleEs": "Comprar Fruta",
+		"speakerAEn": "Clerk",
+		"speakerAEs": "Vendedor",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d3_t1",
+				"speaker": "A",
+				"hanzi": "你要买什么？",
+				"pinyin": "Nǐ yào mǎi shénme?",
+				"syllables": ["ni", "yao", "mai", "shen", "me"],
+				"tones": [3, 4, 3, 2, 0],
+				"en": "What would you like to buy?",
+				"es": "¿Qué quieres comprar?"
+			},
+			{
+				"id": "d3_t2",
+				"speaker": "B",
+				"promptEn": "Ask for three apples.",
+				"promptEs": "Pide tres manzanas.",
+				"options": [
+					{
+						"id": "d3_t2_o1",
+						"hanzi": "我要买三个苹果。",
+						"pinyin": "Wǒ yào mǎi sān gè píngguǒ.",
+						"syllables": ["wo", "yao", "mai", "san", "ge", "ping", "guo"],
+						"tones": [3, 4, 3, 1, 0, 2, 3],
+						"en": "I want to buy three apples.",
+						"es": "Quiero comprar tres manzanas.",
+						"appropriate": true
+					},
+					{
+						"id": "d3_t2_o2",
+						"hanzi": "我是医生。",
+						"pinyin": "Wǒ shì yīshēng.",
+						"syllables": ["wo", "shi", "yi", "sheng"],
+						"tones": [3, 4, 1, 1],
+						"en": "I am a doctor.",
+						"es": "Soy médico.",
+						"appropriate": false
+					},
+					{
+						"id": "d3_t2_o3",
+						"hanzi": "你在哪里？",
+						"pinyin": "Nǐ zài nǎlǐ?",
+						"syllables": ["ni", "zai", "na", "li"],
+						"tones": [3, 4, 3, 3],
+						"en": "Where are you?",
+						"es": "¿Dónde estás?",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d3_t3",
+				"speaker": "A",
+				"hanzi": "十块钱。",
+				"pinyin": "Shí kuài qián.",
+				"syllables": ["shi", "kuai", "qian"],
+				"tones": [2, 4, 2],
+				"en": "Ten yuan.",
+				"es": "Diez yuanes."
+			},
+			{
+				"id": "d3_t4",
+				"speaker": "B",
+				"promptEn": "Say the price is good and thank the clerk.",
+				"promptEs": "Di que no está caro y da las gracias.",
+				"options": [
+					{
+						"id": "d3_t4_o1",
+						"hanzi": "很冷。",
+						"pinyin": "Hěn lěng.",
+						"syllables": ["hen", "leng"],
+						"tones": [3, 3],
+						"en": "Very cold.",
+						"es": "Hace mucho frío.",
+						"appropriate": false
+					},
+					{
+						"id": "d3_t4_o2",
+						"hanzi": "不贵，谢谢！",
+						"pinyin": "Bú guì, xièxie!",
+						"syllables": ["bu", "gui", "xie", "xie"],
+						"tones": [4, 4, 4, 0],
+						"en": "Not expensive, thank you!",
+						"es": "No es caro, ¡gracias!",
+						"appropriate": true
+					},
+					{
+						"id": "d3_t4_o3",
+						"hanzi": "几点了？",
+						"pinyin": "Jǐ diǎn le?",
+						"syllables": ["ji", "dian", "le"],
+						"tones": [3, 3, 0],
+						"en": "What time is it?",
+						"es": "¿Qué hora es?",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_04",
+		"unitId": "unit_04",
+		"level": "HSK 1",
+		"titleHanzi": "在餐厅喝茶",
+		"titlePinyin": "Zài cāntīng hē chá",
+		"titleEn": "At the Cafe",
+		"titleEs": "En la Cafetería",
+		"speakerAEn": "Waiter",
+		"speakerAEs": "Mesero",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d4_t1",
+				"speaker": "A",
+				"hanzi": "你喝茶还是喝咖啡？",
+				"pinyin": "Nǐ hē chá háishi hē kāfēi?",
+				"syllables": ["ni", "he", "cha", "hai", "shi", "he", "ka", "fei"],
+				"tones": [3, 1, 2, 2, 0, 1, 1, 1],
+				"en": "Do you drink tea or coffee?",
+				"es": "¿Tomas té o café?"
+			},
+			{
+				"id": "d4_t2",
+				"speaker": "B",
+				"promptEn": "Choose hot tea politely.",
+				"promptEs": "Elige té caliente con cortesía.",
+				"options": [
+					{
+						"id": "d4_t2_o1",
+						"hanzi": "我喝热茶，谢谢。",
+						"pinyin": "Wǒ hē rè chá, xièxie.",
+						"syllables": ["wo", "he", "re", "cha", "xie", "xie"],
+						"tones": [3, 1, 4, 2, 4, 0],
+						"en": "I will have hot tea, thank you.",
+						"es": "Tomo té caliente, gracias.",
+						"appropriate": true
+					},
+					{
+						"id": "d4_t2_o2",
+						"hanzi": "今天星期五。",
+						"pinyin": "Jīntiān xīngqīwǔ.",
+						"syllables": ["jin", "tian", "xing", "qi", "wu"],
+						"tones": [1, 1, 1, 1, 3],
+						"en": "Today is Friday.",
+						"es": "Hoy es viernes.",
+						"appropriate": false
+					},
+					{
+						"id": "d4_t2_o3",
+						"hanzi": "爸爸在家。",
+						"pinyin": "Bàba zài jiā.",
+						"syllables": ["ba", "ba", "zai", "jia"],
+						"tones": [4, 0, 4, 1],
+						"en": "Dad is at home.",
+						"es": "Papá está en casa.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d4_t3",
+				"speaker": "A",
+				"hanzi": "你吃米饭吗？",
+				"pinyin": "Nǐ chī mǐfàn ma?",
+				"syllables": ["ni", "chi", "mi", "fan", "ma"],
+				"tones": [3, 1, 3, 4, 0],
+				"en": "Do you eat rice?",
+				"es": "¿Comes arroz?"
+			},
+			{
+				"id": "d4_t4",
+				"speaker": "B",
+				"promptEn": "Say that you want to eat rice and chicken.",
+				"promptEs": "Di que quieres comer arroz y pollo.",
+				"options": [
+					{
+						"id": "d4_t4_o1",
+						"hanzi": "我要吃米饭和鸡肉。",
+						"pinyin": "Wǒ yào chī mǐfàn hé jīròu.",
+						"syllables": ["wo", "yao", "chi", "mi", "fan", "he", "ji", "rou"],
+						"tones": [3, 4, 1, 3, 4, 2, 1, 4],
+						"en": "I want to eat rice and chicken.",
+						"es": "Quiero comer arroz y pollo.",
+						"appropriate": true
+					},
+					{
+						"id": "d4_t4_o2",
+						"hanzi": "对不起。",
+						"pinyin": "Duìbuqǐ.",
+						"syllables": ["dui", "bu", "qi"],
+						"tones": [4, 0, 3],
+						"en": "I am sorry.",
+						"es": "Lo siento.",
+						"appropriate": false
+					},
+					{
+						"id": "d4_t4_o3",
+						"hanzi": "这是医院。",
+						"pinyin": "Zhè shì yīyuàn.",
+						"syllables": ["zhe", "shi", "yi", "yuan"],
+						"tones": [4, 4, 1, 4],
+						"en": "This is the hospital.",
+						"es": "Este es el hospital.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_05",
+		"unitId": "unit_05",
+		"level": "HSK 1+",
+		"titleHanzi": "周末安排",
+		"titlePinyin": "Zhōumò ānpái",
+		"titleEn": "Asking the Time",
+		"titleEs": "Preguntar la Hora",
+		"speakerAEn": "Classmate",
+		"speakerAEs": "Compañero",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d5_t1",
+				"speaker": "A",
+				"hanzi": "现在几点？",
+				"pinyin": "Xiànzài jǐ diǎn?",
+				"syllables": ["xian", "zai", "ji", "dian"],
+				"tones": [4, 4, 3, 3],
+				"en": "What time is it now?",
+				"es": "¿Qué hora es ahora?"
+			},
+			{
+				"id": "d5_t2",
+				"speaker": "B",
+				"promptEn": "Say it is nine o'clock now.",
+				"promptEs": "Di que ahora son las nueve.",
+				"options": [
+					{
+						"id": "d5_t2_o1",
+						"hanzi": "现在九点。",
+						"pinyin": "Xiànzài jiǔ diǎn.",
+						"syllables": ["xian", "zai", "jiu", "dian"],
+						"tones": [4, 4, 3, 3],
+						"en": "It is nine o'clock now.",
+						"es": "Ahora son las nueve.",
+						"appropriate": true
+					},
+					{
+						"id": "d5_t2_o2",
+						"hanzi": "苹果很好吃。",
+						"pinyin": "Píngguǒ hěn hǎochī.",
+						"syllables": ["ping", "guo", "hen", "hao", "chi"],
+						"tones": [2, 3, 3, 3, 1],
+						"en": "Apples are delicious.",
+						"es": "Las manzanas están muy ricas.",
+						"appropriate": false
+					},
+					{
+						"id": "d5_t2_o3",
+						"hanzi": "我喜欢猫。",
+						"pinyin": "Wǒ xǐhuan māo.",
+						"syllables": ["wo", "xi", "huan", "mao"],
+						"tones": [3, 3, 0, 1],
+						"en": "I like cats.",
+						"es": "Me gustan los gatos.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d5_t3",
+				"speaker": "A",
+				"hanzi": "我们十点去学校，好吗？",
+				"pinyin": "Wǒmen shí diǎn qù xuéxiào, hǎo ma?",
+				"syllables": [
+					"wo",
+					"men",
+					"shi",
+					"dian",
+					"qu",
+					"xue",
+					"xiao",
+					"hao",
+					"ma"
+				],
+				"tones": [3, 0, 2, 3, 4, 2, 4, 3, 0],
+				"en": "Shall we go to school at ten?",
+				"es": "¿Vamos a la escuela a las diez?"
+			},
+			{
+				"id": "d5_t4",
+				"speaker": "B",
+				"promptEn": "Agree enthusiastically.",
+				"promptEs": "Acepta la propuesta.",
+				"options": [
+					{
+						"id": "d5_t4_o1",
+						"hanzi": "很大。",
+						"pinyin": "Hěn dà.",
+						"syllables": ["hen", "da"],
+						"tones": [3, 4],
+						"en": "Very big.",
+						"es": "Muy grande.",
+						"appropriate": false
+					},
+					{
+						"id": "d5_t4_o2",
+						"hanzi": "好啊，十点见！",
+						"pinyin": "Hǎo a, shí diǎn jiàn!",
+						"syllables": ["hao", "a", "shi", "dian", "jian"],
+						"tones": [3, 1, 2, 3, 4],
+						"en": "Sure, see you at ten!",
+						"es": "¡Vale, nos vemos a las diez!",
+						"appropriate": true
+					},
+					{
+						"id": "d5_t4_o3",
+						"hanzi": "我不是医生。",
+						"pinyin": "Wǒ bú shì yīshēng.",
+						"syllables": ["wo", "bu", "shi", "yi", "sheng"],
+						"tones": [3, 4, 4, 1, 1],
+						"en": "I am not a doctor.",
+						"es": "No soy médico.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_06",
+		"unitId": "unit_06",
+		"level": "HSK 1+",
+		"titleHanzi": "找商店",
+		"titlePinyin": "Zhǎo shāngdiàn",
+		"titleEn": "Finding the Store",
+		"titleEs": "Buscar la Tienda",
+		"speakerAEn": "Neighbor",
+		"speakerAEs": "Vecino",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d6_t1",
+				"speaker": "A",
+				"hanzi": "请问，商店在哪里？",
+				"pinyin": "Qǐngwèn, shāngdiàn zài nǎlǐ?",
+				"syllables": ["qing", "wen", "shang", "dian", "zai", "na", "li"],
+				"tones": [3, 4, 1, 4, 4, 3, 3],
+				"en": "Excuse me, where is the store?",
+				"es": "Disculpa, ¿dónde está la tienda?"
+			},
+			{
+				"id": "d6_t2",
+				"speaker": "B",
+				"promptEn": "Tell them the store is next to the school.",
+				"promptEs": "Dile que la tienda está al lado de la escuela.",
+				"options": [
+					{
+						"id": "d6_t2_o1",
+						"hanzi": "商店在学校旁边。",
+						"pinyin": "Shāngdiàn zài xuéxiào pángbiān.",
+						"syllables": [
+							"shang",
+							"dian",
+							"zai",
+							"xue",
+							"xiao",
+							"pang",
+							"bian"
+						],
+						"tones": [1, 4, 4, 2, 4, 2, 1],
+						"en": "The store is beside the school.",
+						"es": "La tienda está al lado de la escuela.",
+						"appropriate": true
+					},
+					{
+						"id": "d6_t2_o2",
+						"hanzi": "今天很热。",
+						"pinyin": "Jīntiān hěn rè.",
+						"syllables": ["jin", "tian", "hen", "re"],
+						"tones": [1, 1, 3, 4],
+						"en": "Today is very hot.",
+						"es": "Hoy hace mucho calor.",
+						"appropriate": false
+					},
+					{
+						"id": "d6_t2_o3",
+						"hanzi": "我在看书。",
+						"pinyin": "Wǒ zài kàn shū.",
+						"syllables": ["wo", "zai", "kan", "shu"],
+						"tones": [3, 4, 4, 1],
+						"en": "I am reading a book.",
+						"es": "Estoy leyendo un libro.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d6_t3",
+				"speaker": "A",
+				"hanzi": "谢谢！你怎么去学校？",
+				"pinyin": "Xièxie! Nǐ zěnme qù xuéxiào?",
+				"syllables": ["xie", "xie", "ni", "zen", "me", "qu", "xue", "xiao"],
+				"tones": [4, 0, 3, 3, 0, 4, 2, 4],
+				"en": "Thanks! How do you get to school?",
+				"es": "¡Gracias! ¿Cómo vas a la escuela?"
+			},
+			{
+				"id": "d6_t4",
+				"speaker": "B",
+				"promptEn": "Say that you take the subway.",
+				"promptEs": "Di que vas en metro.",
+				"options": [
+					{
+						"id": "d6_t4_o1",
+						"hanzi": "我坐地铁去学校。",
+						"pinyin": "Wǒ zuò dìtiě qù xuéxiào.",
+						"syllables": ["wo", "zuo", "di", "tie", "qu", "xue", "xiao"],
+						"tones": [3, 4, 4, 3, 4, 2, 4],
+						"en": "I take the subway to school.",
+						"es": "Voy a la escuela en metro.",
+						"appropriate": true
+					},
+					{
+						"id": "d6_t4_o2",
+						"hanzi": "桌子上有水。",
+						"pinyin": "Zhuōzi shàng yǒu shuǐ.",
+						"syllables": ["zhuo", "zi", "shang", "you", "shui"],
+						"tones": [1, 0, 4, 3, 3],
+						"en": "There is water on the table.",
+						"es": "Hay agua en la mesa.",
+						"appropriate": false
+					},
+					{
+						"id": "d6_t4_o3",
+						"hanzi": "我不吃鱼。",
+						"pinyin": "Wǒ bù chī yú.",
+						"syllables": ["wo", "bu", "chi", "yu"],
+						"tones": [3, 4, 1, 2],
+						"en": "I do not eat fish.",
+						"es": "No como pescado.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_07",
+		"unitId": "unit_07",
+		"level": "HSK 1+",
+		"titleHanzi": "工作与学习",
+		"titlePinyin": "Gōngzuò yǔ xuéxí",
+		"titleEn": "Work and Study",
+		"titleEs": "Trabajo y Estudio",
+		"speakerAEn": "Colleague",
+		"speakerAEs": "Colega",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d7_t1",
+				"speaker": "A",
+				"hanzi": "你喜欢学汉语吗？",
+				"pinyin": "Nǐ xǐhuan xué Hànyǔ ma?",
+				"syllables": ["ni", "xi", "huan", "xue", "han", "yu", "ma"],
+				"tones": [3, 3, 0, 2, 4, 3, 0],
+				"en": "Do you like studying Chinese?",
+				"es": "¿Te gusta estudiar chino?"
+			},
+			{
+				"id": "d7_t2",
+				"speaker": "B",
+				"promptEn": "Say that you really like studying Chinese.",
+				"promptEs": "Di que te gusta mucho estudiar chino.",
+				"options": [
+					{
+						"id": "d7_t2_o1",
+						"hanzi": "我很喜欢学汉语。",
+						"pinyin": "Wǒ hěn xǐhuan xué Hànyǔ.",
+						"syllables": ["wo", "hen", "xi", "huan", "xue", "han", "yu"],
+						"tones": [3, 3, 3, 0, 2, 4, 3],
+						"en": "I really like studying Chinese.",
+						"es": "Me gusta mucho estudiar chino.",
+						"appropriate": true
+					},
+					{
+						"id": "d7_t2_o2",
+						"hanzi": "商店很大。",
+						"pinyin": "Shāngdiàn hěn dà.",
+						"syllables": ["shang", "dian", "hen", "da"],
+						"tones": [1, 4, 3, 4],
+						"en": "The store is very big.",
+						"es": "La tienda es muy grande.",
+						"appropriate": false
+					},
+					{
+						"id": "d7_t2_o3",
+						"hanzi": "椅子在这里。",
+						"pinyin": "Yǐzi zài zhèlǐ.",
+						"syllables": ["yi", "zi", "zai", "zhe", "li"],
+						"tones": [3, 0, 4, 4, 3],
+						"en": "The chair is here.",
+						"es": "La silla está aquí.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d7_t3",
+				"speaker": "A",
+				"hanzi": "汉字难吗？",
+				"pinyin": "Hànzì nán ma?",
+				"syllables": ["han", "zi", "nan", "ma"],
+				"tones": [4, 4, 2, 0],
+				"en": "Are Chinese characters difficult?",
+				"es": "¿Son difíciles los caracteres chinos?"
+			},
+			{
+				"id": "d7_t4",
+				"speaker": "B",
+				"promptEn": "Reply that writing is not hard, just interesting.",
+				"promptEs": "Responde que no es muy difícil y es interesante.",
+				"options": [
+					{
+						"id": "d7_t4_o1",
+						"hanzi": "不太难，我觉得很有意思。",
+						"pinyin": "Bú tài nán, wǒ juéde hěn yǒu yìsi.",
+						"syllables": [
+							"bu",
+							"tai",
+							"nan",
+							"wo",
+							"jue",
+							"de",
+							"hen",
+							"you",
+							"yi",
+							"si"
+						],
+						"tones": [4, 4, 2, 3, 2, 0, 3, 3, 4, 1],
+						"en": "Not too hard, I think it is very interesting.",
+						"es": "No es muy difícil, me parece muy interesante.",
+						"appropriate": true
+					},
+					{
+						"id": "d7_t4_o2",
+						"hanzi": "我去买茶。",
+						"pinyin": "Wǒ qù mǎi chá.",
+						"syllables": ["wo", "qu", "mai", "cha"],
+						"tones": [3, 4, 3, 2],
+						"en": "I am going to buy tea.",
+						"es": "Voy a comprar té.",
+						"appropriate": false
+					},
+					{
+						"id": "d7_t4_o3",
+						"hanzi": "现在八点。",
+						"pinyin": "Xiànzài bā diǎn.",
+						"syllables": ["xian", "zai", "ba", "dian"],
+						"tones": [4, 4, 1, 3],
+						"en": "It is eight o'clock now.",
+						"es": "Ahora son las ocho.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "dialogue_08",
+		"unitId": "unit_08",
+		"level": "HSK 1+",
+		"titleHanzi": "看电影吧",
+		"titlePinyin": "Kàn diànyǐng ba",
+		"titleEn": "Making Weekend Plans",
+		"titleEs": "Hacer Planes",
+		"speakerAEn": "Lin",
+		"speakerAEs": "Lin",
+		"speakerBEn": "You",
+		"speakerBEs": "Tú",
+		"turns": [
+			{
+				"id": "d8_t1",
+				"speaker": "A",
+				"hanzi": "明天天气很好！",
+				"pinyin": "Míngtiān tiānqì hěn hǎo!",
+				"syllables": ["ming", "tian", "tian", "qi", "hen", "hao"],
+				"tones": [2, 1, 1, 4, 3, 3],
+				"en": "The weather tomorrow will be very good!",
+				"es": "¡Mañana hará muy buen tiempo!"
+			},
+			{
+				"id": "d8_t2",
+				"speaker": "B",
+				"promptEn": "Suggest going to see a movie together tomorrow.",
+				"promptEs": "Sugiere ir a ver una película juntos mañana.",
+				"options": [
+					{
+						"id": "d8_t2_o1",
+						"hanzi": "我们明天一起去看电影吧！",
+						"pinyin": "Wǒmen míngtiān yìqǐ qù kàn diànyǐng ba!",
+						"syllables": [
+							"wo",
+							"men",
+							"ming",
+							"tian",
+							"yi",
+							"qi",
+							"qu",
+							"kan",
+							"dian",
+							"ying",
+							"ba"
+						],
+						"tones": [3, 0, 2, 1, 1, 3, 4, 4, 4, 3, 0],
+						"en": "Let's go see a movie together tomorrow!",
+						"es": "¡Vamos a ver una película juntos mañana!",
+						"appropriate": true
+					},
+					{
+						"id": "d8_t2_o2",
+						"hanzi": "昨天很冷。",
+						"pinyin": "Zuótiān hěn lěng.",
+						"syllables": ["zuo", "tian", "hen", "leng"],
+						"tones": [2, 1, 3, 3],
+						"en": "Yesterday was cold.",
+						"es": "Ayer hizo frío.",
+						"appropriate": false
+					},
+					{
+						"id": "d8_t2_o3",
+						"hanzi": "这是我的电脑。",
+						"pinyin": "Zhè shì wǒ de diànnǎo.",
+						"syllables": ["zhe", "shi", "wo", "de", "dian", "nao"],
+						"tones": [4, 4, 3, 0, 4, 3],
+						"en": "This is my computer.",
+						"es": "Esta es mi computadora.",
+						"appropriate": false
+					}
+				]
+			},
+			{
+				"id": "d8_t3",
+				"speaker": "A",
+				"hanzi": "太好了！我们都喜欢看电影。",
+				"pinyin": "Tài hǎo le! Wǒmen dōu xǐhuan kàn diànyǐng.",
+				"syllables": [
+					"tai",
+					"hao",
+					"le",
+					"wo",
+					"men",
+					"dou",
+					"xi",
+					"huan",
+					"kan",
+					"dian",
+					"ying"
+				],
+				"tones": [4, 3, 0, 3, 0, 1, 3, 0, 4, 4, 3],
+				"en": "Awesome! We both love watching movies.",
+				"es": "¡Genial! A los dos nos encanta ver películas."
+			},
+			{
+				"id": "d8_t4",
+				"speaker": "B",
+				"promptEn": "Say goodbye and see you tomorrow.",
+				"promptEs": "Despídete y di hasta mañana.",
+				"options": [
+					{
+						"id": "d8_t4_o1",
+						"hanzi": "再见，明天见！",
+						"pinyin": "Zàijiàn, míngtiān jiàn!",
+						"syllables": ["zai", "jian", "ming", "tian", "jian"],
+						"tones": [4, 4, 2, 1, 4],
+						"en": "Goodbye, see you tomorrow!",
+						"es": "¡Adiós, hasta mañana!",
+						"appropriate": true
+					},
+					{
+						"id": "d8_t4_o2",
+						"hanzi": "苹果五个。",
+						"pinyin": "Píngguǒ wǔ gè.",
+						"syllables": ["ping", "guo", "wu", "ge"],
+						"tones": [2, 3, 3, 0],
+						"en": "Five apples.",
+						"es": "Cinco manzanas.",
+						"appropriate": false
+					},
+					{
+						"id": "d8_t4_o3",
+						"hanzi": "我没有猫。",
+						"pinyin": "Wǒ méiyǒu māo.",
+						"syllables": ["wo", "mei", "you", "mao"],
+						"tones": [3, 2, 3, 1],
+						"en": "I have no cat.",
+						"es": "No tengo gato.",
+						"appropriate": false
+					}
+				]
+			}
+		]
+	}
+]

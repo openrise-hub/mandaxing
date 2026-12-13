@@ -80,9 +80,80 @@ export function normalizePinyinSearch(input: string): string {
 		.normalize("NFD")
 		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
+		.replace(/uu/g, "u")
 		.replace(/v/g, "u")
 		.replace(/ü/g, "u")
 		.trim();
+}
+
+export function numberedPinyinToDiacritics(input: string): string {
+	const cleaned = input.replace(/u:/gi, "ü").replace(/v/gi, "ü");
+	return cleaned.replace(/([a-zA-ZüÜ]+)([0-5])/g, (_match, rawSyl, digit) => {
+		const toneNum = Number(digit);
+		const tone = toneNum === 5 ? 0 : toneNum;
+		const syl = String(rawSyl).toLowerCase();
+		const converted = syllableToTonePinyin(syl, tone);
+		if (rawSyl[0] && rawSyl[0] === rawSyl[0].toUpperCase()) {
+			return converted.charAt(0).toUpperCase() + converted.slice(1);
+		}
+		return converted;
+	});
+}
+
+function normalizeToneComparison(input: string): string {
+	return numberedPinyinToDiacritics(input)
+		.toLowerCase()
+		.replace(/v/g, "ü")
+		.replace(/uu/g, "ü")
+		.replace(/[\s'’\-.,!?]+/g, "");
+}
+
+export interface PinyinCheckResult {
+	exactMatch: boolean;
+	syllablesMatch: boolean;
+	tonesMatch: boolean;
+	expectedDisplay: string;
+}
+
+export function checkPinyinAnswer(
+	input: string,
+	target: {
+		syllables: readonly string[];
+		tones: readonly number[];
+		pinyin: string;
+	},
+): PinyinCheckResult {
+	const expectedDisplay = target.pinyin;
+	const userNormalized = normalizeToneComparison(input);
+	if (!userNormalized) {
+		return {
+			exactMatch: false,
+			syllablesMatch: false,
+			tonesMatch: false,
+			expectedDisplay,
+		};
+	}
+
+	const expectedFromSyllables = target.syllables
+		.map((syl, idx) => syllableToTonePinyin(syl, target.tones[idx] ?? 0))
+		.join("")
+		.toLowerCase();
+	const expectedFromPinyin = normalizeToneComparison(target.pinyin);
+
+	const exactMatch =
+		userNormalized === expectedFromSyllables ||
+		userNormalized === expectedFromPinyin;
+
+	const userBase = normalizePinyinSearch(userNormalized);
+	const expectedBase = normalizePinyinSearch(target.syllables.join(""));
+	const syllablesMatch = userBase.length > 0 && userBase === expectedBase;
+
+	return {
+		exactMatch,
+		syllablesMatch,
+		tonesMatch: exactMatch,
+		expectedDisplay,
+	};
 }
 
 export function toneCssVar(tone: number): string {

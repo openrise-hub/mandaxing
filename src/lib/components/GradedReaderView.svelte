@@ -4,8 +4,10 @@
 		Popover,
 		PopoverTrigger,
 	} from "@ui-sdk/svelte/popover";
+	import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/svelte/tabs";
 	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import CharacterPopover from "#lib/components/CharacterPopover.svelte";
+	import DialogueRoleplay from "#lib/components/reader/DialogueRoleplay.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import { alignSentenceTokens } from "#lib/data/pinyin";
@@ -15,9 +17,17 @@
 
 	const popoverController = createPopoverController<string>();
 
+	let readerTab = $state<"stories" | "roleplay">("stories");
 	let passage = $derived(gradedReader.currentPassage);
 	let popover = $derived(gradedReader.selectedCharacter);
 	let selectedAnswers = $state<Record<string, number>>({});
+
+	function handleReaderTabChange(value: string | null): void {
+		if (value === "stories" || value === "roleplay") {
+			popoverController.close();
+			readerTab = value;
+		}
+	}
 
 	function handleSpeedChange(values: string[]): void {
 		const next = values[0];
@@ -71,7 +81,31 @@
 
 	<StudyGuideBanner module="reader" stepKind="reader" />
 
-	<fieldset class="flex flex-wrap items-center gap-1.5 border-0 p-0 m-0" aria-label={t().reader.storyPicker}>
+	<Tabs
+		value={readerTab}
+		onValueChange={handleReaderTabChange}
+		class="flex flex-col gap-5"
+	>
+		<TabsList
+			aria-label={t().reader.title}
+			class="flex flex-wrap items-center gap-2"
+		>
+			<TabsTab
+				value="stories"
+				class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-selected:bg-card data-selected:text-ink data-selected:shadow-[2px_2px_0px_#1E1B18]"
+			>
+				{t().reader.storiesTab}
+			</TabsTab>
+			<TabsTab
+				value="roleplay"
+				class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-selected:bg-card data-selected:text-ink data-selected:shadow-[2px_2px_0px_#1E1B18]"
+			>
+				{t().reader.roleplayTab}
+			</TabsTab>
+		</TabsList>
+
+		<TabsPanel value="stories" class="flex flex-col gap-6">
+			<fieldset class="flex flex-wrap items-center gap-1.5 border-0 p-0 m-0" aria-label={t().reader.storyPicker}>
 		{#each gradedReader.passages as story, idx (story.id)}
 			{@const isActive = story.id === passage.id}
 			<button
@@ -291,4 +325,10 @@
 			<span aria-hidden="true">→</span>
 		</button>
 	</div>
+		</TabsPanel>
+
+		<TabsPanel value="roleplay">
+			<DialogueRoleplay />
+		</TabsPanel>
+	</Tabs>
 </div>

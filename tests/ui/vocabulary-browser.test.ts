@@ -18,6 +18,7 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		expect(body).toContain('role="tab"');
 		expect(body).toContain('role="tabpanel"');
 		expect(body).toContain('data-slot="toggle-group"');
+		expect(body).toContain("Dictation");
 		expect(body).toContain("Pronouns");
 		expect(body).toContain("我");
 		expect(body).toContain("wǒ");

@@ -67,6 +67,9 @@ const sentences = JSON.parse(
 const sandhi = JSON.parse(
 	readFileSync(join(dataDir, "tone-sandhi.json"), "utf8"),
 );
+const dialogues = JSON.parse(
+	readFileSync(join(dataDir, "dialogues.json"), "utf8"),
+);
 const banks = [
 	"bank-01-pronouns.json",
 	"bank-02-questions.json",
@@ -131,6 +134,26 @@ for (const item of sandhi) {
 		add(syllable, item.spokenTones[index], `sandhi/${item.id}`);
 		add(syllable, item.underlyingTones[index], `sandhi-base/${item.id}`);
 	});
+}
+for (const scene of dialogues) {
+	for (const turn of scene.turns) {
+		if (Array.isArray(turn.syllables) && Array.isArray(turn.tones)) {
+			turn.syllables.forEach((syllable, index) => {
+				add(syllable, turn.tones[index], `dialogue/${scene.id}/${turn.id}`);
+			});
+		}
+		if (Array.isArray(turn.options)) {
+			for (const opt of turn.options) {
+				opt.syllables.forEach((syllable, index) => {
+					add(
+						syllable,
+						opt.tones[index],
+						`dialogue/${scene.id}/${turn.id}/${opt.id}`,
+					);
+				});
+			}
+		}
+	}
 }
 
 const manifestResponse = await fetch(MANIFEST_URL, {

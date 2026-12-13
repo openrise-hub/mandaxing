@@ -231,6 +231,18 @@ export interface TranslationSchema {
 		finishTest: string;
 		testResult: string;
 		flip: string;
+		dictation: string;
+		dictationTypePinyin: string;
+		dictationPickHanzi: string;
+		dictationPlaySlow: string;
+		dictationInputPlaceholder: string;
+		dictationLivePreview: string;
+		dictationCheck: string;
+		dictationShowHint: string;
+		dictationExactMatch: string;
+		dictationWrongTones: string;
+		dictationMismatch: string;
+		dictationPromptHanzi: string;
 	};
 	sentenceBuilder: {
 		title: string;
@@ -288,6 +300,16 @@ export interface TranslationSchema {
 		comprehensionSubtitle: string;
 		comprehensionCorrect: string;
 		comprehensionIncorrect: string;
+		storiesTab: string;
+		roleplayTab: string;
+		roleplaySubtitle: string;
+		roleplayReplay: string;
+		roleplayChooseReply: string;
+		roleplayNatural: string;
+		roleplayOffTopic: string;
+		roleplayComplete: string;
+		roleplayRestart: string;
+		roleplayNextScene: string;
 	};
 	course: {
 		navLabel: string;
