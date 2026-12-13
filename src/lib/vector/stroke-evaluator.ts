@@ -3,9 +3,26 @@ export interface VectorPoint {
 	y: number;
 }
 
+export const HANZI_Y_OFFSET = 900;
+
+export function svgToHanziPoint(point: VectorPoint): VectorPoint {
+	return {
+		x: point.x,
+		y: HANZI_Y_OFFSET - point.y,
+	};
+}
+
+export function hanziToSvgPoint(point: VectorPoint): VectorPoint {
+	return {
+		x: point.x,
+		y: HANZI_Y_OFFSET - point.y,
+	};
+}
+
 export const STROKE_EVALUATION = {
 	averageDeviationTolerance: 85,
 	endpointTolerance: 220,
+	sampleCount: 24,
 } as const;
 
 export type StrokeEvaluationReason = "valid" | "start" | "end" | "deviation";
@@ -59,6 +76,72 @@ function pointToPolylineDistance(
 	return minimum;
 }
 
+function polylineLength(points: VectorPoint[]): number {
+	let length = 0;
+	for (let index = 0; index < points.length - 1; index += 1) {
+		const a = points[index];
+		const b = points[index + 1];
+		if (!a || !b) continue;
+		length += Math.hypot(b.x - a.x, b.y - a.y);
+	}
+	return length;
+}
+
+function resamplePolyline(points: VectorPoint[], count: number): VectorPoint[] {
+	if (points.length === 0 || count <= 0) return [];
+	if (points.length === 1 || count === 1) {
+		return new Array<VectorPoint>(count).fill(points[0] as VectorPoint);
+	}
+	const total = polylineLength(points);
+	if (total === 0) {
+		return new Array<VectorPoint>(count).fill(points[0] as VectorPoint);
+	}
+
+	const cumulative: number[] = [0];
+	for (let index = 0; index < points.length - 1; index += 1) {
+		const a = points[index] as VectorPoint;
+		const b = points[index + 1] as VectorPoint;
+		cumulative.push(
+			(cumulative[index] ?? 0) + Math.hypot(b.x - a.x, b.y - a.y),
+		);
+	}
+
+	const sampled: VectorPoint[] = [];
+	let segIndex = 0;
+	for (let step = 0; step < count; step += 1) {
+		const targetDist = (step / (count - 1)) * total;
+		while (
+			segIndex < points.length - 2 &&
+			(cumulative[segIndex + 1] ?? 0) < targetDist
+		) {
+			segIndex += 1;
+		}
+		const segStart = points[segIndex] as VectorPoint;
+		const segEnd = points[segIndex + 1] as VectorPoint;
+		const d0 = cumulative[segIndex] ?? 0;
+		const d1 = cumulative[segIndex + 1] ?? d0;
+		const segLen = d1 - d0;
+		const ratio = segLen > 0 ? (targetDist - d0) / segLen : 0;
+		sampled.push({
+			x: segStart.x + (segEnd.x - segStart.x) * ratio,
+			y: segStart.y + (segEnd.y - segStart.y) * ratio,
+		});
+	}
+	return sampled;
+}
+
+function averageDistanceToPolyline(
+	samples: VectorPoint[],
+	polyline: VectorPoint[],
+): number {
+	if (samples.length === 0) return Number.POSITIVE_INFINITY;
+	const total = samples.reduce(
+		(sum, point) => sum + pointToPolylineDistance(point, polyline),
+		0,
+	);
+	return total / samples.length;
+}
+
 function toPoints(median: number[][]): VectorPoint[] {
 	return median.flatMap((pair) => {
 		const x = pair[0];
@@ -85,18 +168,41 @@ export function validateStrokePath(
 			endDistance: Number.POSITIVE_INFINITY,
 		};
 	}
+
 	const startDistance = Math.hypot(first.x - start.x, first.y - start.y);
 	const endDistance = Math.hypot(last.x - end.x, last.y - end.y);
-	const totalDeviation = path.reduce(
-		(sum, point) => sum + pointToPolylineDistance(point, target),
-		0,
+	const targetLength = polylineLength(target);
+	const effectiveEndpointTolerance = Math.min(
+		STROKE_EVALUATION.endpointTolerance,
+		Math.max(60, targetLength * 0.45),
 	);
-	const averageDeviation = totalDeviation / path.length;
+
+	const resampledPath = resamplePolyline(path, STROKE_EVALUATION.sampleCount);
+	const resampledTarget = resamplePolyline(
+		target,
+		STROKE_EVALUATION.sampleCount,
+	);
+	const forwardDeviation = averageDistanceToPolyline(resampledPath, target);
+	const reverseDeviation = averageDistanceToPolyline(resampledTarget, path);
+	const averageDeviation = Math.max(forwardDeviation, reverseDeviation);
 	const evaluation = { averageDeviation, startDistance, endDistance };
-	if (startDistance > STROKE_EVALUATION.endpointTolerance) {
+
+	const directVectorX = end.x - start.x;
+	const directVectorY = end.y - start.y;
+	const directSpan = Math.hypot(directVectorX, directVectorY);
+	if (directSpan > 40) {
+		const userVectorX = last.x - first.x;
+		const userVectorY = last.y - first.y;
+		const dot = directVectorX * userVectorX + directVectorY * userVectorY;
+		if (dot <= 0) {
+			return { valid: false, reason: "start", ...evaluation };
+		}
+	}
+
+	if (startDistance > effectiveEndpointTolerance) {
 		return { valid: false, reason: "start", ...evaluation };
 	}
-	if (endDistance > STROKE_EVALUATION.endpointTolerance) {
+	if (endDistance > effectiveEndpointTolerance) {
 		return { valid: false, reason: "end", ...evaluation };
 	}
 	if (averageDeviation > STROKE_EVALUATION.averageDeviationTolerance) {

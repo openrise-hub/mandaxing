@@ -1,8 +1,11 @@
 import "fake-indexeddb/auto";
 import { Rating, State } from "ts-fsrs";
 import { beforeEach, describe, expect, it } from "vitest";
+import { getCategoryItemIds } from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
+import { formatReviewInterval } from "#lib/srs/format-interval";
 import {
+	DAILY_NEW_CARD_LIMIT,
 	ensureCard,
 	getDueCards,
 	initializeWordCards,
@@ -133,12 +136,12 @@ describe("review queue", () => {
 		expect(due.map((card) => card.itemId)).toEqual(["wb1_ta_he", "wb1_wo"]);
 	});
 
-	it("initializes one card per word bank item and stays idempotent", async () => {
+	it("initializes one card per word bank item across all 8 banks and stays idempotent", async () => {
 		const created = await initializeWordCards(NOW);
-		expect(created).toBe(35);
+		expect(created).toBe(76);
 		const second = await initializeWordCards(NOW);
 		expect(second).toBe(0);
-		expect(await db.cards.count()).toBe(35);
+		expect(await db.cards.count()).toBe(76);
 	});
 
 	it("creates a card on demand and reuses the existing one", async () => {
@@ -172,5 +175,49 @@ describe("review queue", () => {
 		expect(review?.rating).toBe(Rating.Good);
 		const stored = await db.cards.get(card.id ?? 0);
 		expect(stored?.reps).toBe(1);
+	});
+
+	it("caps daily new cards while keeping due review cards uncapped", async () => {
+		await initializeWordCards(NOW);
+		const due = await getDueCards(NOW, { newCardLimit: DAILY_NEW_CARD_LIMIT });
+		expect(due.length).toBe(DAILY_NEW_CARD_LIMIT);
+
+		const firstCard = due[0];
+		expect(firstCard).toBeDefined();
+		if (firstCard) {
+			await submitReview(firstCard, Rating.Good, NOW);
+		}
+		const afterOneReview = await getDueCards(NOW, {
+			newCardLimit: DAILY_NEW_CARD_LIMIT,
+		});
+		expect(afterOneReview.length).toBe(DAILY_NEW_CARD_LIMIT - 1);
+	});
+
+	it("filters due cards by category item IDs", async () => {
+		await initializeWordCards(NOW);
+		const nouns = getCategoryItemIds("nouns");
+		const due = await getDueCards(NOW, { categoryItemIds: nouns });
+		expect(due.length).toBe(6);
+		expect(due.every((card) => nouns.has(card.itemId))).toBe(true);
+	});
+});
+
+describe("interval formatting", () => {
+	const enUnits = {
+		lessThanAMinute: "under a minute",
+		minutesUnit: "min",
+		hourUnit: "hr",
+		hoursUnit: "hrs",
+		dayUnit: "day",
+		daysUnit: "days",
+	};
+
+	it("formats sub-day intervals in hours and uses singular day", () => {
+		expect(formatReviewInterval(0.5, enUnits)).toBe("under a minute");
+		expect(formatReviewInterval(10, enUnits)).toBe("10 min");
+		expect(formatReviewInterval(60, enUnits)).toBe("1 hr");
+		expect(formatReviewInterval(300, enUnits)).toBe("5 hrs");
+		expect(formatReviewInterval(1440, enUnits)).toBe("1 day");
+		expect(formatReviewInterval(4320, enUnits)).toBe("3 days");
 	});
 });

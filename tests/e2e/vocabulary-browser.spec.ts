@@ -51,6 +51,7 @@ test.describe("Vocabulary browser workspace", () => {
 	});
 
 	test("launches targeted review for active category", async ({ page }) => {
+		await page.getByRole("button", { name: /Survival Nouns/i }).click();
 		const reviewBtn = page.getByRole("button", {
 			name: /Practice Category/i,
 		});
@@ -60,5 +61,6 @@ test.describe("Vocabulary browser workspace", () => {
 		await expect(
 			page.getByRole("heading", { name: "Daily Review" }),
 		).toBeVisible();
+		await expect(page.getByText("Due now: 6")).toBeVisible();
 	});
 });

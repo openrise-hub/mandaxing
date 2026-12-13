@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Rating, type Grade } from "ts-fsrs";
 	import { t } from "#lib/i18n/index.svelte";
+	import { formatReviewInterval } from "#lib/srs/format-interval";
 	import type { RatingPreview } from "#lib/srs/scheduler";
 
 	interface Props {
@@ -26,10 +27,7 @@
 	};
 
 	function formatInterval(minutes: number): string {
-		if (minutes < 1) return t().srs.lessThanAMinute;
-		if (minutes < 60) return `${minutes} ${t().srs.minutesUnit}`;
-		const days = Math.round(minutes / 1440);
-		return `${days} ${t().srs.daysUnit}`;
+		return formatReviewInterval(minutes, t().srs);
 	}
 </script>
 

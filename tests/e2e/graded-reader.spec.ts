@@ -1,9 +1,24 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { expect, test } from "@playwright/test";
 import { interceptAudioCdn } from "./helpers";
+
+const hanziFixture = readFileSync(
+	path.join(process.cwd(), "tests", "fixtures", "hanzi", "stroke-fixture.json"),
+);
 
 test.describe("Graded reader workspace", () => {
 	test.beforeEach(async ({ page }) => {
 		await interceptAudioCdn(page);
+		await page.route(
+			"https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/**",
+			(route) =>
+				route.fulfill({
+					status: 200,
+					contentType: "application/json",
+					body: hanziFixture,
+				}),
+		);
 		await page.goto("/");
 		await page.getByRole("button", { name: /Graded Reader/i }).click();
 		await expect(
@@ -42,17 +57,21 @@ test.describe("Graded reader workspace", () => {
 	test("opens character popover dictionary on character click", async ({
 		page,
 	}) => {
-		// Click character '我'
-		const charBtn = page.getByRole("button", { name: /我/ }).first();
+		const charBtn = page.getByRole("button", { name: /叫/ }).first();
 		await charBtn.click();
 
-		await expect(page.getByText("I, me")).toBeVisible();
-		await expect(page.getByText("wǒ").first()).toBeVisible();
+		await expect(page.getByText("To be called")).toBeVisible();
+		await expect(page.getByText("jiào").first()).toBeVisible();
+		const traceBtn = page.getByRole("button", {
+			name: /Trace in Hanzi Studio|Practicar Trazo/i,
+		});
+		await expect(traceBtn).toBeVisible();
+		await traceBtn.click();
+
 		await expect(
-			page.getByRole("button", {
-				name: /Trace in Hanzi Studio|Practicar Trazo/i,
-			}),
+			page.getByRole("heading", { name: /Hanzi Blueprint Studio/i }),
 		).toBeVisible();
+		await expect(page.getByRole("img", { name: "叫" })).toBeVisible();
 	});
 
 	test("advances to next reading passage", async ({ page }) => {

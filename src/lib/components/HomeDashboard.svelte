@@ -17,7 +17,13 @@
 	import { appView } from "#lib/state/app-view.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
 
+	function openDailyReview() {
+		review.setCategoryFilter(null);
+		appView.set("review");
+	}
+
 	onMount(() => {
+		review.setCategoryFilter(null);
 		void review.init();
 	});
 
@@ -27,7 +33,7 @@
 			title: t().dashboard.reviewTitle,
 			subtitle: t().dashboard.reviewSubtitle,
 			visual: ReviewVisual,
-			action: () => appView.set("review"),
+			action: openDailyReview,
 			badge: review.dueCount > 0 ? `${review.dueCount} ${t().dashboard.dueBadge}` : null,
 		},
 		{
@@ -73,7 +79,6 @@
 	]);
 </script>
 
-<!-- Mobile phone view: Clean vertical list of tactile rectangular cards with icon on left and text on right -->
 <div class="w-full flex flex-col gap-3 md:hidden py-2">
 	{#each mobileCards as card (card.key)}
 		<button
@@ -107,7 +112,6 @@
 	{/each}
 </div>
 
-<!-- PC / Desktop view: Retro perspective background with Daily Review on top and 5 modules at bottom -->
 <div class="hidden md:flex fixed inset-0 pointer-events-none -z-10 overflow-hidden items-center justify-center select-none">
 	<PerspectiveStripes class="w-full h-full min-w-full min-h-full opacity-70" />
 </div>
@@ -117,7 +121,7 @@
 		<div class="w-full max-w-[170px] sm:max-w-[185px]">
 			<ReviewEmblem
 				title={t().dashboard.reviewTitle}
-				onclick={() => appView.set("review")}
+				onclick={openDailyReview}
 			/>
 		</div>
 	</div>

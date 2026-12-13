@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { i18n } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
+	import { review } from "#lib/state/daily-review.svelte";
 	import { wordMatrix } from "#lib/state/word-matrix.svelte";
 
 	function launchPractice() {
+		review.setCategoryFilter(wordMatrix.selectedCategory);
 		appView.set("review");
 	}
 </script>

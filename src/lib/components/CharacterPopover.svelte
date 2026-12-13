@@ -14,8 +14,9 @@
 	let { lookup }: Props = $props();
 
 	function practiceCharacter() {
+		const target = { ...lookup };
 		gradedReader.closePopover();
-		void studio.selectCharacter(lookup.character);
+		void studio.selectCharacter(target.character, target);
 		appView.set("studio");
 	}
 </script>

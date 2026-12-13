@@ -22,7 +22,7 @@
 	);
 
 	onMount(() => {
-		void studio.load();
+		void studio.ensureLoaded();
 	});
 </script>
 
@@ -57,7 +57,7 @@
 					<button
 						type="button"
 						class="mech-btn px-3 py-1.5 text-sm font-display font-bold disabled:opacity-40 cursor-pointer"
-						disabled={studio.playing || studio.audioUnavailable}
+						disabled={studio.playing || studio.audioUnavailable || !current?.syllable}
 						onclick={() => void studio.playAudio()}
 					>
 						{t().common.playAudio}
@@ -112,6 +112,9 @@
 					character={current.character}
 					breakdown={current.breakdown}
 					source={current.source}
+					pinyin={current.pinyin}
+					en={current.en}
+					es={current.es}
 				/>
 			{/if}
 			{#if studio.compoundWords.length > 0}

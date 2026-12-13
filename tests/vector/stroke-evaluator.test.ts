@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+	hanziToSvgPoint,
 	STROKE_EVALUATION,
+	svgToHanziPoint,
 	type VectorPoint,
 	validateStrokePath,
 } from "#lib/vector/stroke-evaluator";
@@ -55,5 +57,41 @@ describe("stroke path evaluation", () => {
 	it("rejects an empty path", () => {
 		const result = validateStrokePath([], HORIZONTAL_MEDIAN);
 		expect(result.valid).toBe(false);
+	});
+
+	it("rejects a 2-point straight shortcut on a bent stroke", () => {
+		const hookMedian: number[][] = [
+			[100, 800],
+			[800, 800],
+			[800, 200],
+		];
+		const shortcut: VectorPoint[] = [
+			{ x: 100, y: 800 },
+			{ x: 800, y: 200 },
+		];
+		const result = validateStrokePath(shortcut, hookMedian);
+		expect(result.valid).toBe(false);
+		expect(result.reason).toBe("deviation");
+	});
+
+	it("rejects a reversed short stroke shorter than endpointTolerance", () => {
+		const shortMedian: number[][] = [
+			[400, 500],
+			[580, 500],
+		];
+		const reversedShort: VectorPoint[] = [
+			{ x: 580, y: 500 },
+			{ x: 490, y: 500 },
+			{ x: 400, y: 500 },
+		];
+		const result = validateStrokePath(reversedShort, shortMedian);
+		expect(result.valid).toBe(false);
+	});
+
+	it("flips MakeMeAHanzi Y-up coordinates into upright SVG space and back", () => {
+		const dataTop = { x: 200, y: 800 };
+		const svgTop = hanziToSvgPoint(dataTop);
+		expect(svgTop).toEqual({ x: 200, y: 100 });
+		expect(svgToHanziPoint(svgTop)).toEqual(dataTop);
 	});
 });

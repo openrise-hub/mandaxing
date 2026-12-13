@@ -1,9 +1,13 @@
 import { AudioPlayer } from "#lib/audio/reference-audio";
-import bank02 from "#lib/data/bank-02-questions.json";
-import bank03 from "#lib/data/bank-03-verbs.json";
+import {
+	ALL_STUDIO_CHARACTERS,
+	ALL_WORD_BANK_ITEMS,
+	type AnyWordBankItem,
+	CHARACTER_DETAILS_MAP,
+	type StudioCharacterEntry,
+} from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
 import { ensureCard } from "#lib/srs/queue";
-import type { ComponentBreakdown, WordBankEntry } from "#lib/types/catalogs";
 import {
 	fetchHanziData,
 	HanziDataUnavailableError,
@@ -15,78 +19,56 @@ import {
 	validateStrokePath,
 } from "#lib/vector/stroke-evaluator";
 
-export interface StudioCharacter {
-	character: string;
-	syllable: string;
-	tone: number;
-	source: WordBankEntry;
-	breakdown: ComponentBreakdown;
-}
+export type StudioCharacter = StudioCharacterEntry;
 
 export type StudioStatus = "idle" | "loading" | "unavailable" | "offline";
 
 export type StrokeFeedback = "idle" | "accepted" | "rejected";
 
-function buildCharacters(): StudioCharacter[] {
-	const words: WordBankEntry[] = [
-		...(bank02 as WordBankEntry[]),
-		...(bank03 as WordBankEntry[]),
-	];
-	const characters: StudioCharacter[] = [];
-	for (const source of words) {
-		source.breakdown.forEach((breakdown, index) => {
-			const syllable = source.syllables[index];
-			const tone = source.tones[index];
-			if (syllable === undefined || tone === undefined) return;
-			characters.push({
-				character: breakdown.character,
-				syllable,
-				tone,
-				source,
-				breakdown,
-			});
-		});
-	}
-	return characters;
+export interface AdHocCharacterLookup {
+	character: string;
+	pinyin?: string | undefined;
+	en?: string | undefined;
+	es?: string | undefined;
 }
 
-export const STUDIO_CHARACTERS = buildCharacters();
-
-const STUDIO_WORDS: WordBankEntry[] = [
-	...(bank02 as WordBankEntry[]),
-	...(bank03 as WordBankEntry[]),
-];
+export const STUDIO_CHARACTERS = ALL_STUDIO_CHARACTERS;
 
 class HanziStudio {
 	index = $state(0);
+	adHocCharacter = $state<StudioCharacter | null>(null);
 	status = $state<StudioStatus>("idle");
 	strokeData = $state<HanziStrokeData | null>(null);
 	completedStrokes = $state(0);
 	feedback = $state<StrokeFeedback>("idle");
 	rejectionReason = $state<"start" | "end" | "deviation" | null>(null);
+	hadMistake = $state(false);
 	mastered = $state(false);
 	playing = $state(false);
 	audioUnavailable = $state(false);
 	private player = new AudioPlayer();
+	private loadToken = 0;
+	private loadController: AbortController | null = null;
+	private loadedCharacter: string | null = null;
 
 	get characters(): StudioCharacter[] {
 		return STUDIO_CHARACTERS;
 	}
 
 	get current(): StudioCharacter | undefined {
-		return STUDIO_CHARACTERS[this.index];
+		return this.adHocCharacter ?? STUDIO_CHARACTERS[this.index];
 	}
 
 	get totalStrokes(): number {
 		return this.strokeData?.strokes.length ?? 0;
 	}
 
-	get compoundWords(): WordBankEntry[] {
+	get compoundWords(): AnyWordBankItem[] {
 		const current = this.current;
 		if (!current) return [];
-		return STUDIO_WORDS.filter(
+		return ALL_WORD_BANK_ITEMS.filter(
 			(item) =>
-				item.id !== current.source.id &&
+				item.id !== current.source?.id &&
 				item.characters.includes(current.character),
 		);
 	}
@@ -96,6 +78,7 @@ class HanziStudio {
 		this.completedStrokes = 0;
 		this.feedback = "idle";
 		this.rejectionReason = null;
+		this.hadMistake = false;
 		this.mastered = false;
 		this.audioUnavailable = false;
 	}
@@ -117,52 +100,99 @@ class HanziStudio {
 		}
 	}
 
+	async ensureLoaded(): Promise<void> {
+		const current = this.current;
+		if (!current) return;
+		if (
+			this.loadedCharacter === current.character &&
+			(this.status === "loading" || this.strokeData !== null)
+		) {
+			return;
+		}
+		await this.load();
+	}
+
 	async load(): Promise<void> {
 		const current = this.current;
+		this.loadController?.abort();
+		this.loadController = null;
+		const token = ++this.loadToken;
 		this.resetAttempt();
-		if (!current) return;
+		if (!current) {
+			this.loadedCharacter = null;
+			return;
+		}
+		this.loadedCharacter = current.character;
 		this.status = "loading";
+		const controller = new AbortController();
+		this.loadController = controller;
 		try {
-			const data = await fetchHanziData(current.character);
+			const data = await fetchHanziData(current.character, controller.signal);
+			if (token !== this.loadToken) return;
 			const mastery = await db.characterMastery
 				.where("character")
 				.equals(current.character)
 				.first();
+			if (token !== this.loadToken) return;
 			this.strokeData = data;
 			this.mastered = mastery?.completedCleanly ?? false;
 			this.status = "idle";
 		} catch (error) {
+			if (token !== this.loadToken) return;
 			this.status =
 				error instanceof HanziDataUnavailableError ? "unavailable" : "offline";
+		} finally {
+			if (this.loadController === controller) {
+				this.loadController = null;
+			}
 		}
 	}
 
 	async select(delta: number): Promise<void> {
 		const total = STUDIO_CHARACTERS.length;
 		if (total === 0) return;
+		this.adHocCharacter = null;
 		this.index = (this.index + delta + total) % total;
 		await this.load();
 	}
 
-	async selectCharacter(char: string): Promise<void> {
+	async selectCharacter(
+		char: string,
+		lookup?: AdHocCharacterLookup,
+	): Promise<void> {
 		const targetIndex = STUDIO_CHARACTERS.findIndex(
-			(c) => c.character === char,
+			(entry) => entry.character === char,
 		);
 		if (targetIndex !== -1) {
+			this.adHocCharacter = null;
 			this.index = targetIndex;
 			await this.load();
+			return;
 		}
+		const known = CHARACTER_DETAILS_MAP.get(char);
+		this.adHocCharacter = known ?? {
+			character: char,
+			syllable: "",
+			tone: 0,
+			pinyin: lookup?.pinyin ?? "",
+			en: lookup?.en ?? "",
+			es: lookup?.es ?? "",
+			source: null,
+			breakdown: null,
+		};
+		await this.load();
 	}
 
 	clear(): void {
 		this.completedStrokes = 0;
 		this.feedback = "idle";
 		this.rejectionReason = null;
+		this.hadMistake = false;
 	}
 
 	async playAudio(): Promise<void> {
 		const current = this.current;
-		if (!current) return;
+		if (!current?.syllable) return;
 		this.audioUnavailable = false;
 		this.playing = true;
 		try {
@@ -186,9 +216,10 @@ class HanziStudio {
 			this.rejectionReason = null;
 			this.completedStrokes += 1;
 			if (this.completedStrokes >= data.strokes.length) {
-				void this.completeCharacter();
+				void this.completeCharacter(!this.hadMistake);
 			}
 		} else {
+			this.hadMistake = true;
 			this.feedback = "rejected";
 			this.rejectionReason =
 				evaluation.reason === "valid" ? "deviation" : evaluation.reason;
@@ -196,34 +227,48 @@ class HanziStudio {
 		return evaluation;
 	}
 
-	private async completeCharacter(): Promise<void> {
+	private async completeCharacter(clean: boolean): Promise<void> {
 		const current = this.current;
 		if (!current) return;
+		const targetCharacter = current.character;
+		const token = this.loadToken;
 		try {
 			const timestamp = new Date();
+			let persistedClean = clean;
 			await db.transaction("rw", [db.characterMastery], async () => {
 				const existing = await db.characterMastery
 					.where("character")
-					.equals(current.character)
+					.equals(targetCharacter)
 					.first();
 				if (existing?.id !== undefined) {
+					persistedClean = existing.completedCleanly || clean;
 					await db.characterMastery.put({
 						...existing,
-						completedCleanly: true,
+						completedCleanly: persistedClean,
 						lastPracticed: timestamp,
 					});
 				} else {
 					await db.characterMastery.add({
-						character: current.character,
-						completedCleanly: true,
+						character: targetCharacter,
+						completedCleanly: clean,
 						lastPracticed: timestamp,
 					});
 				}
 			});
-			await ensureCard("character", current.character);
-			this.mastered = true;
+			await ensureCard("character", targetCharacter);
+			if (
+				token === this.loadToken &&
+				this.current?.character === targetCharacter
+			) {
+				this.mastered = persistedClean;
+			}
 		} catch {
-			this.mastered = false;
+			if (
+				token === this.loadToken &&
+				this.current?.character === targetCharacter
+			) {
+				this.mastered = false;
+			}
 		}
 	}
 }

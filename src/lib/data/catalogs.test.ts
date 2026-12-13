@@ -6,27 +6,21 @@ import type {
 	WordBankEntry,
 	WordBankItem,
 } from "#lib/types/catalogs";
-import bank01 from "./bank-01-pronouns.json";
-import bank02 from "./bank-02-questions.json";
-import bank03 from "./bank-03-verbs.json";
-import bank04 from "./bank-04-logical.json";
-import bank05 from "./bank-05-space-time.json";
-import bank06 from "./bank-06-numbers-classifiers.json";
 import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
 import tonePairs from "./tone-pairs.json";
+import {
+	ALL_STUDIO_CHARACTERS,
+	ALL_WORD_BANK_ITEMS,
+	hasBreakdown,
+	WORD_BANKS,
+} from "./word-banks";
 
 const SYLLABLE_PATTERN = /^[a-z]+$/;
 
 const isolated = isolatedTones as IsolatedToneItem[];
 const pairs = tonePairs as TonePairItem[];
 const minimal = minimalPairs as MinimalPairItem[];
-const bank = bank01 as WordBankItem[];
-const questions = bank02 as WordBankEntry[];
-const verbs = bank03 as WordBankEntry[];
-const logical = bank04 as WordBankEntry[];
-const spaceTime = bank05 as WordBankEntry[];
-const numbersClassifiers = bank06 as WordBankEntry[];
 
 function expectUniqueIds(items: Array<{ id: string }>): void {
 	const ids = items.map((item) => item.id);
@@ -222,67 +216,32 @@ describe("minimal pairs catalog", () => {
 	});
 });
 
-describe("word bank 1", () => {
-	it("has unique ids and audio-ready entries", () => {
-		expectAudioReadyEntries(bank);
+describe("word banks registry", () => {
+	it("registers all 8 word banks with unique ids and audio-ready entries", () => {
+		expect(WORD_BANKS.length).toBe(8);
+		expectAudioReadyEntries(ALL_WORD_BANK_ITEMS);
+		for (const bank of WORD_BANKS) {
+			expect(bank.items.length).toBeGreaterThan(0);
+			if (bank.key !== "pronouns") {
+				expectPhonosemanticBreakdown(bank.items.filter(hasBreakdown));
+				expect(bank.items.every(hasBreakdown)).toBe(true);
+			}
+		}
 	});
 
 	it("has no legacy lv syllables in audio catalogs", () => {
 		const used = new Set(
-			[...pairs, ...bank, ...questions, ...verbs].flatMap(
-				(item) => item.syllables,
-			),
+			[...pairs, ...ALL_WORD_BANK_ITEMS].flatMap((item) => item.syllables),
 		);
 		expect(used.has("lv")).toBe(false);
 	});
-});
 
-describe("word bank 2", () => {
-	it("has unique ids and audio-ready question words", () => {
-		expectAudioReadyEntries(questions);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(questions);
-	});
-});
-
-describe("word bank 3", () => {
-	it("has unique ids and audio-ready core verbs", () => {
-		expectAudioReadyEntries(verbs);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(verbs);
-	});
-});
-
-describe("word bank 4", () => {
-	it("has unique ids and audio-ready logical operators and negation", () => {
-		expectAudioReadyEntries(logical);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(logical);
-	});
-});
-
-describe("word bank 5", () => {
-	it("has unique ids and audio-ready space and time coordinates", () => {
-		expectAudioReadyEntries(spaceTime);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(spaceTime);
-	});
-});
-
-describe("word bank 6", () => {
-	it("has unique ids and audio-ready numbers and measure words", () => {
-		expectAudioReadyEntries(numbersClassifiers);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(numbersClassifiers);
+	it("deduplicates studio characters across all 8 banks and includes 儿", () => {
+		const chars = ALL_STUDIO_CHARACTERS.map((entry) => entry.character);
+		expect(new Set(chars).size).toBe(chars.length);
+		expect(chars).toContain("儿");
+		expect(chars).toContain("我");
+		expect(chars).toContain("水");
+		expect(chars).toContain("大");
 	});
 });

@@ -1,82 +1,15 @@
 import { AudioPlayer } from "#lib/audio/reference-audio";
-import bank01 from "#lib/data/bank-01-pronouns.json";
-import bank02 from "#lib/data/bank-02-questions.json";
-import bank03 from "#lib/data/bank-03-verbs.json";
-import bank04 from "#lib/data/bank-04-logical.json";
-import bank05 from "#lib/data/bank-05-space-time.json";
-import bank06 from "#lib/data/bank-06-numbers-classifiers.json";
-import bank07 from "#lib/data/bank-07-survival-nouns.json";
-import bank08 from "#lib/data/bank-08-polar-adjectives.json";
+import {
+	type AnyWordBankItem,
+	WORD_BANKS,
+	type WordBankDefinition,
+	type WordCategory,
+} from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
-import type { WordBankEntry, WordBankItem } from "#lib/types/catalogs";
 
-export type WordCategory =
-	| "pronouns"
-	| "questions"
-	| "verbs"
-	| "logical"
-	| "spacetime"
-	| "numbers"
-	| "nouns"
-	| "adjectives";
-
-export interface CategoryMeta {
-	key: WordCategory;
-	labelEn: string;
-	labelEs: string;
-	items: Array<WordBankItem | WordBankEntry>;
-}
-
-export const CATEGORIES: CategoryMeta[] = [
-	{
-		key: "pronouns",
-		labelEn: "Pronouns",
-		labelEs: "Pronombres",
-		items: bank01 as WordBankItem[],
-	},
-	{
-		key: "questions",
-		labelEn: "Questions",
-		labelEs: "Preguntas",
-		items: bank02 as WordBankEntry[],
-	},
-	{
-		key: "verbs",
-		labelEn: "Core Verbs",
-		labelEs: "Verbos Clave",
-		items: bank03 as WordBankEntry[],
-	},
-	{
-		key: "logical",
-		labelEn: "Connectors",
-		labelEs: "Conectores",
-		items: bank04 as WordBankEntry[],
-	},
-	{
-		key: "spacetime",
-		labelEn: "Space and Time",
-		labelEs: "Espacio y Tiempo",
-		items: bank05 as WordBankEntry[],
-	},
-	{
-		key: "numbers",
-		labelEn: "Numbers",
-		labelEs: "Números",
-		items: bank06 as WordBankEntry[],
-	},
-	{
-		key: "nouns",
-		labelEn: "Survival Nouns",
-		labelEs: "Sustantivos",
-		items: bank07 as WordBankEntry[],
-	},
-	{
-		key: "adjectives",
-		labelEn: "Adjectives",
-		labelEs: "Adjetivos",
-		items: bank08 as WordBankEntry[],
-	},
-];
+export type { WordCategory };
+export type CategoryMeta = WordBankDefinition;
+export const CATEGORIES: readonly CategoryMeta[] = WORD_BANKS;
 
 class WordMatrixState {
 	selectedCategory = $state<WordCategory>("pronouns");
@@ -90,7 +23,7 @@ class WordMatrixState {
 		return found ?? (CATEGORIES[0] as CategoryMeta);
 	}
 
-	get filteredWords(): Array<WordBankItem | WordBankEntry> {
+	get filteredWords(): AnyWordBankItem[] {
 		const query = this.searchQuery.trim().toLowerCase();
 		const items = this.activeCategory.items;
 		if (!query) return items;
@@ -116,7 +49,7 @@ class WordMatrixState {
 		}
 	}
 
-	async playAudio(item: WordBankItem | WordBankEntry): Promise<void> {
+	async playAudio(item: AnyWordBankItem): Promise<void> {
 		if (item.syllables.length === 0) return;
 		this.playingId = item.id;
 		try {

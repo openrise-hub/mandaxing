@@ -146,10 +146,14 @@ export const es: TranslationSchema = {
 			easy: "Fácil",
 		},
 		minutesUnit: "min",
+		hourUnit: "h",
+		hoursUnit: "h",
+		dayUnit: "día",
 		daysUnit: "días",
 		lessThanAMinute: "menos de un minuto",
 		shortcutsHint:
 			"Pulsa 1 a 4 para calificar, Espacio para mostrar la respuesta",
+		allCategories: "Todas las categorías",
 	},
 	backup: {
 		title: "Respaldo de datos",
