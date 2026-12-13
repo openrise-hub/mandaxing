@@ -78,6 +78,10 @@ export class MandaxingDatabase extends Dexie {
 			reviews: "++id, cardId, reviewTime, rating",
 			characterMastery: "++id, character, completedCleanly, lastPracticed",
 		});
+		this.version(3).stores({
+			cards: "++id, &[itemType+itemId], itemType, itemId, due, state",
+			characterMastery: "++id, &character, completedCleanly, lastPracticed",
+		});
 	}
 }
 

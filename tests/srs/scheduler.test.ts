@@ -149,6 +149,18 @@ describe("review queue", () => {
 		expect(await db.cards.count()).toBe(1);
 	});
 
+	it("deduplicates concurrent ensureCard calls atomically", async () => {
+		const [first, second, third] = await Promise.all([
+			ensureCard("word", "wb1_wo", NOW),
+			ensureCard("word", "wb1_wo", NOW),
+			ensureCard("word", "wb1_wo", NOW),
+		]);
+		expect(first.id).toBeDefined();
+		expect(second.id).toBe(first.id);
+		expect(third.id).toBe(first.id);
+		expect(await db.cards.count()).toBe(1);
+	});
+
 	it("commits a review and removes the card from the due queue", async () => {
 		const card = await ensureCard("word", "wb1_wo", NOW);
 		expect((await getDueCards(NOW)).length).toBe(1);

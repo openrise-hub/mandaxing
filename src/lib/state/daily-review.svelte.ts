@@ -118,6 +118,17 @@ class DailyReview {
 		}
 	}
 
+	async rehydrate(): Promise<void> {
+		try {
+			await this.refresh();
+			this.revealed = false;
+			this.audioUnavailable = false;
+			this.status = "idle";
+		} catch {
+			this.status = "offline";
+		}
+	}
+
 	reveal(): void {
 		if (this.current) {
 			this.revealed = true;

@@ -101,6 +101,23 @@ class HanziStudio {
 		this.audioUnavailable = false;
 	}
 
+	async refreshMastery(): Promise<void> {
+		const current = this.current;
+		if (!current) {
+			this.mastered = false;
+			return;
+		}
+		try {
+			const mastery = await db.characterMastery
+				.where("character")
+				.equals(current.character)
+				.first();
+			this.mastered = mastery?.completedCleanly ?? false;
+		} catch {
+			this.mastered = false;
+		}
+	}
+
 	async load(): Promise<void> {
 		const current = this.current;
 		this.resetAttempt();
@@ -190,23 +207,25 @@ class HanziStudio {
 		if (!current) return;
 		try {
 			const timestamp = new Date();
-			const existing = await db.characterMastery
-				.where("character")
-				.equals(current.character)
-				.first();
-			if (existing?.id !== undefined) {
-				await db.characterMastery.put({
-					...existing,
-					completedCleanly: true,
-					lastPracticed: timestamp,
-				});
-			} else {
-				await db.characterMastery.add({
-					character: current.character,
-					completedCleanly: true,
-					lastPracticed: timestamp,
-				});
-			}
+			await db.transaction("rw", [db.characterMastery], async () => {
+				const existing = await db.characterMastery
+					.where("character")
+					.equals(current.character)
+					.first();
+				if (existing?.id !== undefined) {
+					await db.characterMastery.put({
+						...existing,
+						completedCleanly: true,
+						lastPracticed: timestamp,
+					});
+				} else {
+					await db.characterMastery.add({
+						character: current.character,
+						completedCleanly: true,
+						lastPracticed: timestamp,
+					});
+				}
+			});
 			await ensureCard("character", current.character);
 			this.mastered = true;
 		} catch {
