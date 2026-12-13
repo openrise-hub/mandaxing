@@ -5,7 +5,8 @@
 	import RatingControlBar from "#lib/components/RatingControlBar.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import SRSCard from "#lib/components/SRSCard.svelte";
-	import { t } from "#lib/i18n/index.svelte";
+	import { WORD_BANKS } from "#lib/data/word-banks";
+	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
 
 	const keyRatings: Record<string, Grade> = {
@@ -17,6 +18,12 @@
 
 	let current = $derived(review.current);
 	let previews = $derived(review.previews);
+	let activeCategoryLabel = $derived.by(() => {
+		if (!review.categoryFilter) return null;
+		const found = WORD_BANKS.find((bank) => bank.key === review.categoryFilter);
+		if (!found) return null;
+		return i18n.locale === "es" ? found.labelEs : found.labelEn;
+	});
 
 	function handleKeydown(event: KeyboardEvent): void {
 		if (event.target instanceof HTMLInputElement) return;
@@ -40,6 +47,15 @@
 
 <div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
 	<SectionHeader title={t().srs.title} subtitle={t().srs.subtitle}>
+		{#if activeCategoryLabel}
+			<button
+				type="button"
+				class="data-pill px-2.5 py-1 text-xs font-mono font-bold cursor-pointer hover:bg-card"
+				onclick={() => void review.clearCategoryFilter()}
+			>
+				{activeCategoryLabel} × ({t().srs.allCategories})
+			</button>
+		{/if}
 		<span class="data-pill px-2.5 py-1 text-xs font-mono tabular-nums font-bold">
 			{t().srs.dueCount}: {review.dueCount}
 		</span>

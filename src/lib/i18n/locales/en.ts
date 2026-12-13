@@ -145,9 +145,13 @@ export const en: TranslationSchema = {
 			easy: "Easy",
 		},
 		minutesUnit: "min",
+		hourUnit: "hr",
+		hoursUnit: "hrs",
+		dayUnit: "day",
 		daysUnit: "days",
 		lessThanAMinute: "under a minute",
 		shortcutsHint: "Press 1 to 4 to grade, Space to show the answer",
+		allCategories: "All categories",
 	},
 	backup: {
 		title: "Data backup",

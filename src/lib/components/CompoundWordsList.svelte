@@ -1,9 +1,9 @@
 <script lang="ts">
+	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
-	import type { WordBankEntry } from "#lib/types/catalogs";
 
 	interface Props {
-		items: WordBankEntry[];
+		items: AnyWordBankItem[];
 	}
 
 	let { items }: Props = $props();

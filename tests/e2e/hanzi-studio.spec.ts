@@ -32,8 +32,8 @@ test("accepts a trace along the guide and marks the character mastered", async (
 		x: box.x + (x / 1024) * box.width,
 		y: box.y + (y / 1024) * box.height,
 	});
-	const start = toScreen(100, 500);
-	const end = toScreen(900, 500);
+	const start = toScreen(200, 100);
+	const end = toScreen(800, 700);
 	await page.mouse.move(start.x, start.y);
 	await page.mouse.down();
 	await page.mouse.move(end.x, end.y, { steps: 20 });
@@ -54,8 +54,8 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 		x: box.x + (x / 1024) * box.width,
 		y: box.y + (y / 1024) * box.height,
 	});
-	const start = toScreen(900, 100);
-	const end = toScreen(900, 900);
+	const start = toScreen(200, 800);
+	const end = toScreen(800, 200);
 	await page.mouse.move(start.x, start.y);
 	await page.mouse.down();
 	await page.mouse.move(end.x, end.y, { steps: 20 });

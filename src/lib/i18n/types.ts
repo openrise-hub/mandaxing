@@ -135,9 +135,13 @@ export interface TranslationSchema {
 			easy: string;
 		};
 		minutesUnit: string;
+		hourUnit: string;
+		hoursUnit: string;
+		dayUnit: string;
 		daysUnit: string;
 		lessThanAMinute: string;
 		shortcutsHint: string;
+		allCategories: string;
 	};
 	backup: {
 		title: string;

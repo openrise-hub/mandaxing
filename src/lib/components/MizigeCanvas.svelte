@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { studio } from "#lib/state/hanzi-studio.svelte";
-	import type { VectorPoint } from "#lib/vector/stroke-evaluator";
+	import {
+		HANZI_Y_OFFSET,
+		svgToHanziPoint,
+		type VectorPoint,
+	} from "#lib/vector/stroke-evaluator";
 
 	interface Props {
 		disabled?: boolean | undefined;
@@ -19,10 +23,10 @@
 		if (!element) return { x: 0, y: 0 };
 		const rect = element.getBoundingClientRect();
 		if (rect.width === 0 || rect.height === 0) return { x: 0, y: 0 };
-		return {
+		return svgToHanziPoint({
 			x: ((event.clientX - rect.left) / rect.width) * VIEW_SIZE,
 			y: ((event.clientY - rect.top) / rect.height) * VIEW_SIZE,
-		};
+		});
 	}
 
 	function startTrace(event: PointerEvent): void {
@@ -129,46 +133,48 @@
 			<line x1="8" y1="8" x2="1016" y2="1016" />
 			<line x1="1016" y1="8" x2="8" y2="1016" />
 		</g>
-		{#each studio.strokeData?.strokes ?? [] as path, index (index)}
-			<path
-				d={path}
-				class="fill-ink"
-				opacity={index < studio.completedStrokes ? 1 : 0.12}
-			/>
-		{/each}
-		{#if activeGuide}
-			<g class="pointer-events-none select-none">
-				<line
-					x1={activeGuide.x0}
-					y1={activeGuide.y0}
-					x2={activeGuide.tipX}
-					y2={activeGuide.tipY}
+		<g transform="scale(1, -1) translate(0, -{HANZI_Y_OFFSET})">
+			{#each studio.strokeData?.strokes ?? [] as path, index (index)}
+				<path
+					d={path}
+					class="fill-ink"
+					opacity={index < studio.completedStrokes ? 1 : 0.12}
+				/>
+			{/each}
+			{#if activeGuide}
+				<g class="pointer-events-none select-none">
+					<line
+						x1={activeGuide.x0}
+						y1={activeGuide.y0}
+						x2={activeGuide.tipX}
+						y2={activeGuide.tipY}
+						class="stroke-action"
+						stroke-width="8"
+						stroke-linecap="round"
+					/>
+					<polygon
+						points={activeGuide.headPoints}
+						class="fill-action"
+					/>
+					<circle
+						cx={activeGuide.x0}
+						cy={activeGuide.y0}
+						r="16"
+						class="fill-action stroke-card"
+						stroke-width="4"
+					/>
+				</g>
+			{/if}
+			{#if trail.length > 1}
+				<polyline
+					points={trail.map((point) => `${point.x},${point.y}`).join(" ")}
+					fill="none"
 					class="stroke-action"
-					stroke-width="8"
+					stroke-width="10"
 					stroke-linecap="round"
+					stroke-linejoin="round"
 				/>
-				<polygon
-					points={activeGuide.headPoints}
-					class="fill-action"
-				/>
-				<circle
-					cx={activeGuide.x0}
-					cy={activeGuide.y0}
-					r="16"
-					class="fill-action stroke-card"
-					stroke-width="4"
-				/>
-			</g>
-		{/if}
-		{#if trail.length > 1}
-			<polyline
-				points={trail.map((point) => `${point.x},${point.y}`).join(" ")}
-				fill="none"
-				class="stroke-action"
-				stroke-width="10"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			/>
-		{/if}
+			{/if}
+		</g>
 	</svg>
 </div>
