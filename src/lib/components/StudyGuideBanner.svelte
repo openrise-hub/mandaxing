@@ -58,7 +58,7 @@
 
 <div class="flex flex-col gap-2.5">
 	{#if activeUnit && stepKind}
-		<div class="mech-card p-3 bg-paper border-l-6 border-l-tone-2-strong flex flex-wrap items-center justify-between gap-3">
+		<div class="mech-card p-3 bg-paper flex flex-wrap items-center justify-between gap-3">
 			<div class="flex flex-wrap items-center gap-2 min-w-0">
 				<button
 					type="button"

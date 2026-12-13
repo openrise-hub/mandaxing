@@ -159,18 +159,12 @@ export interface TranslationSchema {
 	};
 	dashboard: {
 		tonesTitle: string;
-		tonesSubtitle: string;
 		hanziTitle: string;
-		hanziSubtitle: string;
 		sentencesTitle: string;
-		sentencesSubtitle: string;
 		vocabularyTitle: string;
-		vocabularySubtitle: string;
 		reviewTitle: string;
-		reviewSubtitle: string;
 		dueBadge: string;
 		readerTitle: string;
-		readerSubtitle: string;
 	};
 	matrix: {
 		title: string;

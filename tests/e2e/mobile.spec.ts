@@ -21,7 +21,6 @@ test.describe("Mobile viewport accessibility and layout", () => {
 			exact: true,
 		});
 		await expect(reviewBtn).toBeVisible();
-		await expect(reviewBtn).toHaveAccessibleDescription(/Spaced Repetition/);
 		await expect(reviewBtn).toHaveAccessibleDescription(/20 Due/);
 
 		const overflow = await page.evaluate(
