@@ -91,3 +91,19 @@ export function toneCssVar(tone: number): string {
 	}
 	return "var(--color-tone-neutral)";
 }
+
+export function toneBadgeStyle(tone: number): string {
+	if (tone === 1) {
+		return "background-color: var(--color-tone-1); color: var(--color-ink);";
+	}
+	if (tone === 2) {
+		return "background-color: var(--color-tone-2-strong); color: var(--color-card);";
+	}
+	if (tone === 3) {
+		return "background-color: var(--color-tone-3); color: var(--color-card);";
+	}
+	if (tone === 4) {
+		return "background-color: var(--color-tone-4); color: var(--color-card);";
+	}
+	return "background-color: var(--color-tone-neutral-strong); color: var(--color-card);";
+}

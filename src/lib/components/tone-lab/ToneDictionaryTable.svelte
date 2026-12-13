@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ToneContourIcon from "#lib/components/tone-lab/ToneContourIcon.svelte";
 	import isolatedTones from "#lib/data/isolated-tones.json";
-	import { normalizePinyinSearch, toneCssVar } from "#lib/data/pinyin";
+	import { normalizePinyinSearch, toneBadgeStyle, toneCssVar } from "#lib/data/pinyin";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { lab, type Stimulus } from "#lib/state/tone-lab.svelte";
 	import type { IsolatedToneItem } from "#lib/types/catalogs";
@@ -308,8 +308,8 @@
 					{:else}
 						<th scope="col" class="py-3 px-4 w-24">{t().toneLab.syllableColumn}</th>
 						{#each [
-							{ tone: 1, key: "tone1" as const, dot: "bg-tone-1", icon: "w-5 h-3 text-tone-1 inline-block" },
-							{ tone: 2, key: "tone2" as const, dot: "bg-tone-2", icon: "w-5 h-3 text-tone-2 inline-block" },
+							{ tone: 1, key: "tone1" as const, dot: "bg-tone-1", icon: "w-5 h-3 text-tone-1-text inline-block" },
+							{ tone: 2, key: "tone2" as const, dot: "bg-tone-2-strong", icon: "w-5 h-3 text-tone-2-strong inline-block" },
 							{ tone: 3, key: "tone3" as const, dot: "bg-tone-3", icon: "w-5 h-3 text-tone-3 inline-block" },
 							{ tone: 4, key: "tone4" as const, dot: "bg-tone-4", icon: "w-5 h-3 text-tone-4 inline-block" },
 							{ tone: 0, key: "neutral" as const, dot: "bg-ink-muted", icon: "w-5 h-3 text-ink-muted inline-block" },
@@ -448,15 +448,15 @@
 								<td class="py-3 px-4">
 									<div class="flex items-center gap-1.5 flex-wrap">
 										<span
-											class="data-pill px-2 py-0.5 text-xs text-card font-bold"
-											style="background-color: {toneCssVar(item.tones[0] ?? 0)};"
+											class="data-pill px-2 py-0.5 text-xs font-bold"
+											style={toneBadgeStyle(item.tones[0] ?? 0)}
 										>
 											T{item.tones[0] ?? 0}
 										</span>
 										<span class="text-ink-muted text-xs font-bold">+</span>
 										<span
-											class="data-pill px-2 py-0.5 text-xs text-card font-bold"
-											style="background-color: {toneCssVar(item.tones[1] ?? 0)};"
+											class="data-pill px-2 py-0.5 text-xs font-bold"
+											style={toneBadgeStyle(item.tones[1] ?? 0)}
 										>
 											T{item.tones[1] ?? 0}
 										</span>

@@ -125,9 +125,14 @@
 	});
 </script>
 
-<div class="mech-card bg-[var(--color-paper)] p-2">
+<div
+	class="mech-card bg-[var(--color-paper)] p-2"
+	role="img"
+	aria-label={t().toneLab.pitchCanvasLabel}
+	data-samples={user.length}
+>
 	<div bind:this={container} class="relative h-64 w-full md:h-72">
-		<canvas bind:this={canvas} class="h-full w-full"></canvas>
+		<canvas bind:this={canvas} aria-hidden="true" class="h-full w-full"></canvas>
 		<span class="data-pill absolute top-2 left-2 px-2 py-0.5 text-xs">
 			{t().toneLab.pitchAnchors.high}
 		</span>

@@ -21,7 +21,7 @@
 
 	const colors: Record<Grade, string> = {
 		[Rating.Again]: "bg-alert",
-		[Rating.Hard]: "bg-tone-2",
+		[Rating.Hard]: "bg-tone-2-strong",
 		[Rating.Good]: "bg-action",
 		[Rating.Easy]: "bg-success",
 	};
@@ -43,14 +43,14 @@
 			aria-label="{i + 1}: {t().srs.ratings[labels[preview.rating]]} ({formatInterval(preview.intervalMinutes)})"
 		>
 			<div class="flex items-center gap-1.5">
-				<span class="inline-flex items-center justify-center w-4 h-4 bg-black/25 text-white font-mono text-[10px] font-bold rounded-xs">
+				<span class="inline-flex items-center justify-center w-4 h-4 bg-ink/35 text-card font-mono text-[10px] font-bold rounded-xs">
 					{i + 1}
 				</span>
 				<span class="font-display text-sm font-bold">
 					{t().srs.ratings[labels[preview.rating]]}
 				</span>
 			</div>
-			<span class="font-mono text-xs tabular-nums opacity-90">{formatInterval(preview.intervalMinutes)}</span>
+			<span class="font-mono text-xs tabular-nums">{formatInterval(preview.intervalMinutes)}</span>
 		</button>
 	{/each}
 </section>

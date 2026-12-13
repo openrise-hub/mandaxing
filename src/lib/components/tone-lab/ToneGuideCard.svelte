@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ToneContourIcon from "#lib/components/tone-lab/ToneContourIcon.svelte";
+	import { toneBadgeStyle } from "#lib/data/pinyin";
 	import { t } from "#lib/i18n/index.svelte";
 	import type { LabMode } from "#lib/state/tone-lab.svelte";
 
@@ -16,7 +17,7 @@
 			tone: 1,
 			badge: "T1",
 			colorVar: "var(--color-tone-1)",
-			iconClass: "w-8 h-5 text-tone-1",
+			iconClass: "w-8 h-5 text-tone-1-text",
 			key: "tone1" as const,
 			cueKey: "tone1Cue" as const,
 		},
@@ -24,7 +25,7 @@
 			tone: 2,
 			badge: "T2",
 			colorVar: "var(--color-tone-2)",
-			iconClass: "w-8 h-5 text-tone-2",
+			iconClass: "w-8 h-5 text-tone-2-strong",
 			key: "tone2" as const,
 			cueKey: "tone2Cue" as const,
 		},
@@ -78,14 +79,15 @@
 			{#each toneCards as card (card.tone)}
 				<button
 					type="button"
-					class="mech-btn p-3 flex flex-col gap-1.5 text-left cursor-pointer transition-all border-l-4"
+					class="mech-btn p-3 flex flex-col gap-1.5 text-left cursor-pointer border-l-4"
 					style="border-left-color: {card.colorVar};"
 					class:ring-2={selectedToneFilter === card.tone}
 					class:ring-action={selectedToneFilter === card.tone}
+					aria-pressed={selectedToneFilter === card.tone}
 					onclick={() => onToggleTone(card.tone)}
 				>
 					<div class="flex items-center justify-between">
-						<span class="data-pill px-2 py-0.5 text-xs text-card font-bold" style="background-color: {card.colorVar};">
+						<span class="data-pill px-2 py-0.5 text-xs font-bold" style={toneBadgeStyle(card.tone)}>
 							{card.badge}
 						</span>
 						<ToneContourIcon tone={card.tone} class={card.iconClass} />

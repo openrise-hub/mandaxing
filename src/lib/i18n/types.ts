@@ -35,6 +35,7 @@ export interface TranslationSchema {
 		micDenied: string;
 		micUnavailable: string;
 		listeningPadTitle: string;
+		pitchCanvasLabel: string;
 		pitchAnchors: {
 			high: string;
 			low: string;
@@ -146,6 +147,10 @@ export interface TranslationSchema {
 		importSuccess: string;
 		importError: string;
 		exportError: string;
+		confirmTitle: string;
+		confirmDescription: string;
+		confirmAction: string;
+		cancelAction: string;
 	};
 	dashboard: {
 		tonesTitle: string;

@@ -1,3 +1,4 @@
+import { render } from "svelte/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import VocabularyBrowser from "#lib/components/VocabularyBrowser.svelte";
 import { CATEGORIES, wordMatrix } from "#lib/state/word-matrix.svelte";
@@ -8,8 +9,18 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		wordMatrix.searchQuery = "";
 	});
 
-	it("exports VocabularyBrowser component", () => {
-		expect(VocabularyBrowser).toBeDefined();
+	it("renders VocabularyBrowser with ui-sdk Tabs, category ToggleGroup, and word table", () => {
+		const { body } = render(VocabularyBrowser);
+
+		expect(body).toContain("Vocabulary Matrix");
+		expect(body).toContain('data-slot="tabs-list"');
+		expect(body).toContain('role="tablist"');
+		expect(body).toContain('role="tab"');
+		expect(body).toContain('role="tabpanel"');
+		expect(body).toContain('data-slot="toggle-group"');
+		expect(body).toContain("Pronouns");
+		expect(body).toContain("我");
+		expect(body).toContain("wǒ");
 	});
 
 	it("has 8 populated grammatical categories", () => {

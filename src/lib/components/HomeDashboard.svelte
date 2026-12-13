@@ -12,7 +12,9 @@
 	import { appView } from "#lib/state/app-view.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
 
-	function openDailyReview() {
+	const uid = $props.id();
+
+	function openDailyReview(): void {
 		review.setCategoryFilter(null);
 		appView.set("review");
 	}
@@ -22,18 +24,19 @@
 		void review.init();
 	});
 
-	let mobileCards = $derived([
-		{
-			key: "review",
-			title: t().dashboard.reviewTitle,
-			subtitle: t().dashboard.reviewSubtitle,
-			visual: ReviewVisual,
-			action: openDailyReview,
-			badge:
-				review.dueCount > 0
-					? `${review.dueCount} ${t().dashboard.dueBadge}`
-					: null,
-		},
+	let reviewModule = $derived({
+		key: "review",
+		title: t().dashboard.reviewTitle,
+		subtitle: t().dashboard.reviewSubtitle,
+		visual: ReviewVisual,
+		action: openDailyReview,
+		badge:
+			review.dueCount > 0
+				? `${review.dueCount} ${t().dashboard.dueBadge}`
+				: null,
+	});
+
+	let studyModules = $derived([
 		{
 			key: "tones",
 			title: t().dashboard.tonesTitle,
@@ -76,66 +79,39 @@
 		},
 	]);
 
-	let desktopModules = $derived([
-		{
-			key: "tones",
-			title: t().dashboard.tonesTitle,
-			visual: TonesVisual,
-			action: () => appView.set("lab"),
-		},
-		{
-			key: "hanzi",
-			title: t().dashboard.hanziTitle,
-			visual: MizigeVisual,
-			action: () => appView.set("studio"),
-		},
-		{
-			key: "sentences",
-			title: t().dashboard.sentencesTitle,
-			visual: SentenceVisual,
-			action: () => appView.set("sentences"),
-		},
-		{
-			key: "vocabulary",
-			title: t().dashboard.vocabularyTitle,
-			visual: VocabularyVisual,
-			action: () => appView.set("matrix"),
-		},
-		{
-			key: "reader",
-			title: t().dashboard.readerTitle,
-			visual: ReaderVisual,
-			action: () => appView.set("reader"),
-		},
-	]);
+	let allModules = $derived([reviewModule, ...studyModules]);
 </script>
 
 <div class="w-full flex flex-col gap-3 md:hidden py-2">
-	{#each mobileCards as card (card.key)}
+	{#each allModules as card (card.key)}
+		{@const titleId = `${uid}-mob-${card.key}-title`}
+		{@const subtitleId = `${uid}-mob-${card.key}-sub`}
+		{@const badgeId = `${uid}-mob-${card.key}-badge`}
 		<button
 			type="button"
 			onclick={card.action}
 			class="mech-btn w-full flex items-center p-0 text-left cursor-pointer overflow-hidden group"
-			aria-label={card.title}
+			aria-labelledby={titleId}
+			aria-describedby={card.badge ? `${subtitleId} ${badgeId}` : subtitleId}
 		>
 			<div class="w-14 h-14 bg-ink border-r-[1.5px] border-ink flex items-center justify-center p-2.5 flex-shrink-0">
 				<card.visual class="w-full h-full" />
 			</div>
 			<div class="flex-1 min-w-0 px-3.5 py-2">
-				<h2 class="font-display font-bold text-sm text-ink tracking-tight truncate">
+				<h2 id={titleId} class="font-display font-bold text-sm text-ink tracking-tight truncate">
 					{card.title}
 				</h2>
-				<p class="font-sans text-xs text-ink-muted truncate">
+				<p id={subtitleId} class="font-sans text-xs text-ink-muted truncate">
 					{card.subtitle}
 				</p>
 			</div>
 			<div class="pr-3 pl-1 flex items-center gap-1.5 flex-shrink-0">
 				{#if card.badge}
-					<span class="data-pill px-2 py-0.5 text-xs text-card bg-tone-2 font-bold">
+					<span id={badgeId} class="data-pill px-2 py-0.5 text-xs text-card bg-tone-2-strong font-bold tabular-nums">
 						{card.badge}
 					</span>
 				{/if}
-				<span class="text-ink font-bold text-sm opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true">
+				<span class="text-ink font-bold text-sm opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-[opacity,transform]" aria-hidden="true">
 					→
 				</span>
 			</div>
@@ -149,20 +125,23 @@
 
 <div class="hidden md:flex w-full max-w-6xl mx-auto px-4 min-h-[calc(100dvh-140px)] flex-col justify-between items-center py-2 md:py-6">
 	<div class="w-full flex justify-center pt-1 sm:pt-3">
-		<div class="w-full max-w-[170px] sm:max-w-[185px]">
+		<div class="w-full max-w-[178px] sm:max-w-[192px]">
 			<StudyEmblem
-				title={t().dashboard.reviewTitle}
-				visual={ReviewVisual}
-				onclick={openDailyReview}
+				title={reviewModule.title}
+				subtitle={reviewModule.subtitle}
+				badge={reviewModule.badge}
+				visual={reviewModule.visual}
+				onclick={reviewModule.action}
 			/>
 		</div>
 	</div>
 
 	<div class="w-full max-w-5xl grid grid-cols-5 gap-3.5 sm:gap-4 md:gap-5 justify-items-center items-stretch pb-2 md:pb-6">
-		{#each desktopModules as mod (mod.key)}
-			<div class="w-full max-w-[170px]">
+		{#each studyModules as mod (mod.key)}
+			<div class="w-full max-w-[178px]">
 				<StudyEmblem
 					title={mod.title}
+					subtitle={mod.subtitle}
 					visual={mod.visual}
 					onclick={mod.action}
 				/>
