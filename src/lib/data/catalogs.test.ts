@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type {
+	DialogueScene,
 	IsolatedToneItem,
 	MinimalPairItem,
 	TonePairItem,
@@ -7,6 +8,7 @@ import type {
 	WordBankItem,
 } from "#lib/types/catalogs";
 import { COURSE_UNITS } from "./course-units";
+import dialoguesData from "./dialogues.json";
 import gradedPassages from "./graded-passages.json";
 import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
@@ -149,6 +151,27 @@ describe("isolated tones catalog", () => {
 			}
 		}
 	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(8);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
 });
 
 describe("tone pairs catalog", () => {
@@ -190,6 +213,27 @@ describe("tone pairs catalog", () => {
 			expect(item.es.trim(), `${item.pair}: es must not be empty`).not.toBe("");
 		}
 	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(8);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
 });
 
 describe("minimal pairs catalog", () => {
@@ -216,6 +260,27 @@ describe("minimal pairs catalog", () => {
 				expect(variant.es.trim(), `${item.id}: es must not be empty`).not.toBe(
 					"",
 				);
+			}
+		}
+	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(8);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
 			}
 		}
 	});
@@ -287,6 +352,27 @@ describe("graded reader passages", () => {
 			}
 		}
 	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(8);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
 });
 
 describe("guided course units and syntax drills", () => {
@@ -312,6 +398,27 @@ describe("guided course units and syntax drills", () => {
 					studioChars.has(character),
 					`${unit.id}: target character ${character} must exist in studio catalog`,
 				).toBe(true);
+			}
+		}
+	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(8);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
 			}
 		}
 	});

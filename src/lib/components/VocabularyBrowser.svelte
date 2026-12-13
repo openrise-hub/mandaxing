@@ -4,6 +4,7 @@
 	import { onMount } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
+	import VocabDictation from "#lib/components/vocab/VocabDictation.svelte";
 	import VocabFlashcards from "#lib/components/vocab/VocabFlashcards.svelte";
 	import VocabLearnQuiz from "#lib/components/vocab/VocabLearnQuiz.svelte";
 	import VocabMatchGame from "#lib/components/vocab/VocabMatchGame.svelte";
@@ -11,7 +12,12 @@
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { CATEGORIES, wordMatrix } from "#lib/state/word-matrix.svelte";
 
-	type MatrixMode = "word-list" | "flashcards" | "learn" | "match";
+	type MatrixMode =
+		| "word-list"
+		| "flashcards"
+		| "learn"
+		| "match"
+		| "dictation";
 
 	let currentMode = $state<MatrixMode>("word-list");
 
@@ -20,6 +26,7 @@
 		{ key: "flashcards", labelKey: "flashcards" },
 		{ key: "learn", labelKey: "learn" },
 		{ key: "match", labelKey: "match" },
+		{ key: "dictation", labelKey: "dictation" },
 	] as const;
 
 	function handleModeChange(value: string | null): void {
@@ -27,7 +34,8 @@
 			value === "word-list" ||
 			value === "flashcards" ||
 			value === "learn" ||
-			value === "match"
+			value === "match" ||
+			value === "dictation"
 		) {
 			currentMode = value;
 		}
@@ -129,6 +137,13 @@
 
 		<TabsPanel value="match">
 			<VocabMatchGame
+				items={wordMatrix.activeCategory.items}
+				categoryKey={wordMatrix.selectedCategory}
+			/>
+		</TabsPanel>
+
+		<TabsPanel value="dictation">
+			<VocabDictation
 				items={wordMatrix.activeCategory.items}
 				categoryKey={wordMatrix.selectedCategory}
 			/>

@@ -76,3 +76,43 @@ export interface ToneSandhiItem {
 	en: string;
 	es: string;
 }
+
+export interface DialogueOption {
+	id: string;
+	hanzi: string;
+	pinyin: string;
+	syllables: string[];
+	tones: number[];
+	en: string;
+	es: string;
+	appropriate: boolean;
+}
+
+export interface DialogueTurn {
+	id: string;
+	speaker: "A" | "B";
+	hanzi?: string;
+	pinyin?: string;
+	syllables?: string[];
+	tones?: number[];
+	en?: string;
+	es?: string;
+	promptEn?: string;
+	promptEs?: string;
+	options?: DialogueOption[];
+}
+
+export interface DialogueScene {
+	id: string;
+	unitId: string;
+	level: "HSK 1" | "HSK 1+" | "HSK 2";
+	titleHanzi: string;
+	titlePinyin: string;
+	titleEn: string;
+	titleEs: string;
+	speakerAEn: string;
+	speakerAEs: string;
+	speakerBEn: string;
+	speakerBEs: string;
+	turns: DialogueTurn[];
+}
