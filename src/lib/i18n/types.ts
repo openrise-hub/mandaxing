@@ -243,6 +243,9 @@ export interface TranslationSchema {
 		dictationWrongTones: string;
 		dictationMismatch: string;
 		dictationPromptHanzi: string;
+		levelAll: string;
+		levelHsk1: string;
+		levelHsk2: string;
 	};
 	sentenceBuilder: {
 		title: string;
@@ -336,6 +339,9 @@ export interface TranslationSchema {
 			sentences: string;
 			reader: string;
 		};
+		levelAll: string;
+		levelHsk1: string;
+		levelHsk2: string;
 		howItWorks: string;
 		guides: {
 			lab: { summary: string; steps: [string, string, string] };

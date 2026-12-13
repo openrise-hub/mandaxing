@@ -32,6 +32,8 @@ const NEUTRAL_FALLBACK_TONE = {
 	jie: 3,
 	di: 4,
 	mei: 4,
+	kuai: 4,
+	huo: 2,
 };
 
 function resolveSlug(syllable, tone) {
@@ -83,6 +85,14 @@ const banks = [
 	"bank-10-family-people.json",
 	"bank-11-food-drink.json",
 	"bank-12-places-daily-life.json",
+	"bank-13-weather-seasons.json",
+	"bank-14-shopping-money.json",
+	"bank-15-transport-directions.json",
+	"bank-16-health-body.json",
+	"bank-17-work-study.json",
+	"bank-18-hobbies-media.json",
+	"bank-19-grammar-particles.json",
+	"bank-20-daily-actions.json",
 ].flatMap((fileName) =>
 	JSON.parse(readFileSync(join(dataDir, fileName), "utf8")),
 );

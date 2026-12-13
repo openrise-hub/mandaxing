@@ -20,6 +20,12 @@
 		| "dictation";
 
 	let currentMode = $state<MatrixMode>("word-list");
+	let selectedLevel = $state<"all" | "HSK 1" | "HSK 2">("all");
+	let visibleCategories = $derived(
+		selectedLevel === "all"
+			? CATEGORIES
+			: CATEGORIES.filter((cat) => cat.level === selectedLevel),
+	);
 
 	const modes = [
 		{ key: "word-list", labelKey: "wordList" },
@@ -38,6 +44,24 @@
 			value === "dictation"
 		) {
 			currentMode = value;
+		}
+	}
+
+	function handleLevelChange(values: string[]): void {
+		const next = values[0];
+		if (next === "all" || next === "HSK 1" || next === "HSK 2") {
+			selectedLevel = next;
+			const filtered =
+				next === "all"
+					? CATEGORIES
+					: CATEGORIES.filter((cat) => cat.level === next);
+			const firstCategory = filtered[0];
+			if (
+				firstCategory &&
+				!filtered.some((cat) => cat.key === wordMatrix.selectedCategory)
+			) {
+				wordMatrix.selectedCategory = firstCategory.key;
+			}
 		}
 	}
 
@@ -99,23 +123,52 @@
 			</div>
 		</div>
 
-		<ToggleGroup
-			deselectable={false}
-			value={[wordMatrix.selectedCategory]}
-			onValueChange={handleCategoryChange}
-			aria-label={t().matrix.title}
-			class="flex flex-wrap items-center gap-2"
-		>
-			{#each CATEGORIES as cat (cat.key)}
+		<div class="flex flex-col gap-3">
+			<ToggleGroup
+				deselectable={false}
+				value={[selectedLevel]}
+				onValueChange={handleLevelChange}
+				aria-label={t().matrix.levelAll}
+				class="flex flex-wrap items-center gap-2"
+			>
 				<Toggle
-					value={cat.key}
-					class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+					value="all"
+					class="data-pill px-3 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
 				>
-					{i18n.current === "es" ? cat.labelEs : cat.labelEn}
-					<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
+					{t().matrix.levelAll}
 				</Toggle>
-			{/each}
-		</ToggleGroup>
+				<Toggle
+					value="HSK 1"
+					class="data-pill px-3 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
+				>
+					{t().matrix.levelHsk1}
+				</Toggle>
+				<Toggle
+					value="HSK 2"
+					class="data-pill px-3 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
+				>
+					{t().matrix.levelHsk2}
+				</Toggle>
+			</ToggleGroup>
+
+			<ToggleGroup
+				deselectable={false}
+				value={[wordMatrix.selectedCategory]}
+				onValueChange={handleCategoryChange}
+				aria-label={t().matrix.title}
+				class="flex flex-wrap items-center gap-2"
+			>
+				{#each visibleCategories as cat (cat.key)}
+					<Toggle
+						value={cat.key}
+						class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+					>
+						{i18n.current === "es" ? cat.labelEs : cat.labelEn}
+						<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
+					</Toggle>
+				{/each}
+			</ToggleGroup>
+		</div>
 
 		<TabsPanel value="word-list" class="flex flex-col gap-6">
 			<VocabWordList />

@@ -18,7 +18,9 @@ describe("Guided Course and contextual study guides", () => {
 		expect(body).toContain("Unit 01");
 		expect(body).toContain("Sounds, Tones, and First Greetings");
 		expect(body).toContain("Unit Grammar Note");
-		expect(body).toContain("U8");
+		expect(body).toContain("All Units");
+		expect(body).toContain("HSK 2");
+		expect(body).toContain("U16");
 		expect(body).toContain("Grammar");
 		expect(body).toContain("Vocabulary");
 		expect(body).toContain("Story");
@@ -51,7 +53,7 @@ describe("Guided Course and contextual study guides", () => {
 	it("renders SentenceBuilder with unit filters, grammar tip, and syntax role legend", () => {
 		const { body } = render(SentenceBuilder);
 
-		expect(body).toContain("All units (24)");
+		expect(body).toContain("All units (48)");
 		expect(body).toContain("Grammar tip:");
 		expect(body).toContain("Subject");
 		expect(body).toContain("Location");

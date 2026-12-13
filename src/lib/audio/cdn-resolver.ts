@@ -29,6 +29,8 @@ const NEUTRAL_FALLBACK_TONE: Record<string, number> = {
 	jie: 3,
 	di: 4,
 	mei: 4,
+	kuai: 4,
+	huo: 2,
 };
 
 export class AudioUnavailableError extends Error {

@@ -14,6 +14,7 @@
 	import SentenceVisual from "#lib/components/shapes/SentenceVisual.svelte";
 	import TonesVisual from "#lib/components/shapes/TonesVisual.svelte";
 	import VocabularyVisual from "#lib/components/shapes/VocabularyVisual.svelte";
+	import { COURSE_UNITS } from "#lib/data/course-units";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
 	import { course } from "#lib/state/course.svelte";
@@ -91,7 +92,7 @@
 	<section class="mech-card p-3.5 bg-card flex flex-col gap-2.5">
 		<div class="flex items-center justify-between gap-2">
 			<span class="data-pill px-2 py-0.5 text-[11px] font-mono font-bold bg-ink text-card">
-				{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/8
+				{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/{COURSE_UNITS.length}
 			</span>
 			<span class="font-mono text-xs text-ink-muted tabular-nums">
 				{course.completedCount}/{course.totalSteps}
@@ -182,7 +183,7 @@
 		<div class="flex flex-col gap-1.5 min-w-0 flex-1">
 			<div class="flex items-center gap-2">
 				<span class="data-pill px-2 py-0.5 text-[11px] font-mono font-bold bg-ink text-card shrink-0">
-					{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/8
+					{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/{COURSE_UNITS.length}
 				</span>
 				<span class="font-display text-sm font-black text-ink truncate">
 					{i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}

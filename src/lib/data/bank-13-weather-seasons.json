@@ -1,0 +1,660 @@
+[
+	{
+		"id": "wb13_chuntian",
+		"characters": "春天",
+		"pinyin": "chūntiān",
+		"syllables": ["chun", "tian"],
+		"tones": [1, 1],
+		"en": "Spring",
+		"es": "Primavera",
+		"breakdown": [
+			{
+				"character": "春",
+				"radical": "日",
+				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_xiatian",
+		"characters": "夏天",
+		"pinyin": "xiàtiān",
+		"syllables": ["xia", "tian"],
+		"tones": [4, 1],
+		"en": "Summer",
+		"es": "Verano",
+		"breakdown": [
+			{
+				"character": "夏",
+				"radical": "夂",
+				"radicalMeaning": { "en": "go slowly", "es": "caminar lento" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_qiutian",
+		"characters": "秋天",
+		"pinyin": "qiūtiān",
+		"syllables": ["qiu", "tian"],
+		"tones": [1, 1],
+		"en": "Autumn, fall",
+		"es": "Otoño",
+		"breakdown": [
+			{
+				"character": "秋",
+				"radical": "禾",
+				"radicalMeaning": { "en": "grain", "es": "cereal" },
+				"phonetic": "火",
+				"phoneticHint": "huǒ"
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_dongtian",
+		"characters": "冬天",
+		"pinyin": "dōngtiān",
+		"syllables": ["dong", "tian"],
+		"tones": [1, 1],
+		"en": "Winter",
+		"es": "Invierno",
+		"breakdown": [
+			{
+				"character": "冬",
+				"radical": "冫",
+				"radicalMeaning": { "en": "ice", "es": "hielo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_guafeng",
+		"characters": "刮风",
+		"pinyin": "guā fēng",
+		"syllables": ["gua", "feng"],
+		"tones": [1, 1],
+		"en": "To be windy",
+		"es": "Hacer viento",
+		"breakdown": [
+			{
+				"character": "刮",
+				"radical": "刂",
+				"radicalMeaning": { "en": "knife", "es": "cuchillo" },
+				"phonetic": "舌",
+				"phoneticHint": "shé"
+			},
+			{
+				"character": "风",
+				"radical": "风",
+				"radicalMeaning": { "en": "wind", "es": "viento" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_xiaxue",
+		"characters": "下雪",
+		"pinyin": "xià xuě",
+		"syllables": ["xia", "xue"],
+		"tones": [4, 3],
+		"en": "To snow",
+		"es": "Nevar",
+		"breakdown": [
+			{
+				"character": "下",
+				"radical": "一",
+				"radicalMeaning": { "en": "down", "es": "abajo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "雪",
+				"radical": "雨",
+				"radicalMeaning": { "en": "rain", "es": "lluvia" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_yintian",
+		"characters": "阴天",
+		"pinyin": "yīntiān",
+		"syllables": ["yin", "tian"],
+		"tones": [1, 1],
+		"en": "Overcast day",
+		"es": "Día nublado",
+		"breakdown": [
+			{
+				"character": "阴",
+				"radical": "阝",
+				"radicalMeaning": { "en": "mound/shade", "es": "sombra" },
+				"phonetic": "月",
+				"phoneticHint": "yuè"
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_qingtian",
+		"characters": "晴天",
+		"pinyin": "qíngtiān",
+		"syllables": ["qing", "tian"],
+		"tones": [2, 1],
+		"en": "Sunny day",
+		"es": "Día soleado",
+		"breakdown": [
+			{
+				"character": "晴",
+				"radical": "日",
+				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			},
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky/day", "es": "cielo/día" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_nuanhuo",
+		"characters": "暖和",
+		"pinyin": "nuǎnhuo",
+		"syllables": ["nuan", "huo"],
+		"tones": [3, 0],
+		"en": "Warm",
+		"es": "Cálido, templado",
+		"breakdown": [
+			{
+				"character": "暖",
+				"radical": "日",
+				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"phonetic": "爰",
+				"phoneticHint": "yuán"
+			},
+			{
+				"character": "和",
+				"radical": "口",
+				"radicalMeaning": { "en": "mouth/harmony", "es": "armonía" },
+				"phonetic": "禾",
+				"phoneticHint": "hé"
+			}
+		]
+	},
+	{
+		"id": "wb13_liangkuai",
+		"characters": "凉快",
+		"pinyin": "liángkuai",
+		"syllables": ["liang", "kuai"],
+		"tones": [2, 0],
+		"en": "Pleasantly cool",
+		"es": "Fresco",
+		"breakdown": [
+			{
+				"character": "凉",
+				"radical": "冫",
+				"radicalMeaning": { "en": "ice", "es": "hielo" },
+				"phonetic": "京",
+				"phoneticHint": "jīng"
+			},
+			{
+				"character": "快",
+				"radical": "忄",
+				"radicalMeaning": { "en": "heart", "es": "corazón" },
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			}
+		]
+	},
+	{
+		"id": "wb13_wendu",
+		"characters": "温度",
+		"pinyin": "wēndù",
+		"syllables": ["wen", "du"],
+		"tones": [1, 4],
+		"en": "Temperature",
+		"es": "Temperatura",
+		"breakdown": [
+			{
+				"character": "温",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water", "es": "agua" },
+				"phonetic": "昷",
+				"phoneticHint": "wēn"
+			},
+			{
+				"character": "度",
+				"radical": "广",
+				"radicalMeaning": { "en": "measure/degree", "es": "medida/grado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_du",
+		"characters": "度",
+		"pinyin": "dù",
+		"syllables": ["du"],
+		"tones": [4],
+		"en": "Degree (temperature)",
+		"es": "Grado (temperatura)",
+		"breakdown": [
+			{
+				"character": "度",
+				"radical": "广",
+				"radicalMeaning": { "en": "measure/degree", "es": "grado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_feng",
+		"characters": "风",
+		"pinyin": "fēng",
+		"syllables": ["feng"],
+		"tones": [1],
+		"en": "Wind",
+		"es": "Viento",
+		"breakdown": [
+			{
+				"character": "风",
+				"radical": "风",
+				"radicalMeaning": { "en": "wind", "es": "viento" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_yun",
+		"characters": "云",
+		"pinyin": "yún",
+		"syllables": ["yun"],
+		"tones": [2],
+		"en": "Cloud",
+		"es": "Nube",
+		"breakdown": [
+			{
+				"character": "云",
+				"radical": "二",
+				"radicalMeaning": { "en": "cloud", "es": "nube" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_xue",
+		"characters": "雪",
+		"pinyin": "xuě",
+		"syllables": ["xue"],
+		"tones": [3],
+		"en": "Snow",
+		"es": "Nieve",
+		"breakdown": [
+			{
+				"character": "雪",
+				"radical": "雨",
+				"radicalMeaning": { "en": "rain", "es": "lluvia" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_taiyang",
+		"characters": "太阳",
+		"pinyin": "tàiyáng",
+		"syllables": ["tai", "yang"],
+		"tones": [4, 2],
+		"en": "Sun",
+		"es": "Sol",
+		"breakdown": [
+			{
+				"character": "太",
+				"radical": "大",
+				"radicalMeaning": { "en": "great", "es": "grande" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "阳",
+				"radical": "阝",
+				"radicalMeaning": { "en": "sun/bright", "es": "sol/luz" },
+				"phonetic": "日",
+				"phoneticHint": "rì"
+			}
+		]
+	},
+	{
+		"id": "wb13_yueliang",
+		"characters": "月亮",
+		"pinyin": "yuèliang",
+		"syllables": ["yue", "liang"],
+		"tones": [4, 0],
+		"en": "Moon",
+		"es": "Luna",
+		"breakdown": [
+			{
+				"character": "月",
+				"radical": "月",
+				"radicalMeaning": { "en": "moon", "es": "luna" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "亮",
+				"radical": "亠",
+				"radicalMeaning": { "en": "bright", "es": "brillante" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_jijie",
+		"characters": "季节",
+		"pinyin": "jìjié",
+		"syllables": ["ji", "jie"],
+		"tones": [4, 2],
+		"en": "Season",
+		"es": "Estación del año",
+		"breakdown": [
+			{
+				"character": "季",
+				"radical": "子",
+				"radicalMeaning": { "en": "season/young", "es": "estación" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "节",
+				"radical": "艹",
+				"radicalMeaning": { "en": "joint/segment", "es": "segmento" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_qihou",
+		"characters": "气候",
+		"pinyin": "qìhòu",
+		"syllables": ["qi", "hou"],
+		"tones": [4, 4],
+		"en": "Climate",
+		"es": "Clima",
+		"breakdown": [
+			{
+				"character": "气",
+				"radical": "气",
+				"radicalMeaning": { "en": "air/vapor", "es": "aire" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "候",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/time", "es": "tiempo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_yubao",
+		"characters": "天气预报",
+		"pinyin": "tiānqì yùbào",
+		"syllables": ["tian", "qi", "yu", "bao"],
+		"tones": [1, 4, 4, 4],
+		"en": "Weather forecast",
+		"es": "Pronóstico del tiempo",
+		"breakdown": [
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": { "en": "sky", "es": "cielo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "气",
+				"radical": "气",
+				"radicalMeaning": { "en": "air", "es": "aire" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "预",
+				"radical": "页",
+				"radicalMeaning": { "en": "head/advance", "es": "anticipar" },
+				"phonetic": "予",
+				"phoneticHint": "yǔ"
+			},
+			{
+				"character": "报",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_san",
+		"characters": "伞",
+		"pinyin": "sǎn",
+		"syllables": ["san"],
+		"tones": [3],
+		"en": "Umbrella",
+		"es": "Paraguas",
+		"breakdown": [
+			{
+				"character": "伞",
+				"radical": "人",
+				"radicalMeaning": { "en": "umbrella", "es": "paraguas" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_yuyi",
+		"characters": "雨衣",
+		"pinyin": "yǔyī",
+		"syllables": ["yu", "yi"],
+		"tones": [3, 1],
+		"en": "Raincoat",
+		"es": "Impermeable",
+		"breakdown": [
+			{
+				"character": "雨",
+				"radical": "雨",
+				"radicalMeaning": { "en": "rain", "es": "lluvia" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "衣",
+				"radical": "衣",
+				"radicalMeaning": { "en": "clothing", "es": "ropa" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_wu",
+		"characters": "雾",
+		"pinyin": "wù",
+		"syllables": ["wu"],
+		"tones": [4],
+		"en": "Fog",
+		"es": "Niebla",
+		"breakdown": [
+			{
+				"character": "雾",
+				"radical": "雨",
+				"radicalMeaning": { "en": "rain/weather", "es": "clima" },
+				"phonetic": "务",
+				"phoneticHint": "wù"
+			}
+		]
+	},
+	{
+		"id": "wb13_gan",
+		"characters": "干",
+		"pinyin": "gān",
+		"syllables": ["gan"],
+		"tones": [1],
+		"en": "Dry",
+		"es": "Seco",
+		"breakdown": [
+			{
+				"character": "干",
+				"radical": "干",
+				"radicalMeaning": { "en": "dry", "es": "seco" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_shi",
+		"characters": "湿",
+		"pinyin": "shī",
+		"syllables": ["shi"],
+		"tones": [1],
+		"en": "Wet, humid",
+		"es": "Húmedo",
+		"breakdown": [
+			{
+				"character": "湿",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water", "es": "agua" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_kongqi",
+		"characters": "空气",
+		"pinyin": "kōngqì",
+		"syllables": ["kong", "qi"],
+		"tones": [1, 4],
+		"en": "Air",
+		"es": "Aire",
+		"breakdown": [
+			{
+				"character": "空",
+				"radical": "穴",
+				"radicalMeaning": { "en": "hollow/sky", "es": "vacío/cielo" },
+				"phonetic": "工",
+				"phoneticHint": "gōng"
+			},
+			{
+				"character": "气",
+				"radical": "气",
+				"radicalMeaning": { "en": "air", "es": "aire" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb13_huanjing",
+		"characters": "环境",
+		"pinyin": "huánjìng",
+		"syllables": ["huan", "jing"],
+		"tones": [2, 4],
+		"en": "Environment",
+		"es": "Ambiente, entorno",
+		"breakdown": [
+			{
+				"character": "环",
+				"radical": "王",
+				"radicalMeaning": { "en": "ring/jade", "es": "anillo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "境",
+				"radical": "土",
+				"radicalMeaning": { "en": "earth", "es": "tierra" },
+				"phonetic": "竟",
+				"phoneticHint": "jìng"
+			}
+		]
+	},
+	{
+		"id": "wb13_bijiao",
+		"characters": "比较",
+		"pinyin": "bǐjiào",
+		"syllables": ["bi", "jiao"],
+		"tones": [3, 4],
+		"en": "Comparatively, quite",
+		"es": "Bastante, relativamente",
+		"breakdown": [
+			{
+				"character": "比",
+				"radical": "比",
+				"radicalMeaning": { "en": "compare", "es": "comparar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "较",
+				"radical": "车",
+				"radicalMeaning": { "en": "vehicle", "es": "vehículo" },
+				"phonetic": "交",
+				"phoneticHint": "jiāo"
+			}
+		]
+	}
+]

@@ -36,7 +36,7 @@ export interface UnitGrammarLesson {
 export interface CourseUnit {
 	id: string;
 	order: number;
-	level: "HSK 1" | "HSK 1+";
+	level: "HSK 1" | "HSK 1+" | "HSK 2";
 	titleEn: string;
 	titleEs: string;
 	goalEn: string;
@@ -360,6 +360,310 @@ export const COURSE_UNITS: readonly CourseUnit[] = [
 		targetCharacters: ["和", "也", "都", "很", "太", "起"],
 		sentenceIds: ["sent_22", "sent_23", "sent_24"],
 		passageId: "passage_08",
+	},
+	{
+		id: "unit_09",
+		order: 9,
+		level: "HSK 2",
+		titleEn: "Seasons, Weather, and Temperatures",
+		titleEs: "Estaciones, Clima y Temperaturas",
+		goalEn:
+			"Describe seasonal weather changes using 的 modifiers, 已经...了, and 凉快.",
+		goalEs:
+			"Describe cambios estacionales con modificadores 的, 已经...了 y 凉快.",
+		grammar: {
+			titleEn: "Weather Modifiers and Change of State (已经...了)",
+			titleEs: "Modificadores Climáticos y Cambio de Estado (已经...了)",
+			summaryEn:
+				"Modify season nouns with places via 的 (北京的夏天) and use 已经...了 when weather transitions into a new state like snowing.",
+			summaryEs:
+				"Modifica estaciones con lugares mediante 的 (北京的夏天) y usa 已经...了 cuando el clima cambia a un nuevo estado.",
+			examples: [
+				{
+					hanzi: "北京的夏天很热。",
+					pinyin: "Běijīng de xiàtiān hěn rè.",
+					en: "Summer in Beijing is very hot.",
+					es: "El verano en Pekín es muy caluroso.",
+				},
+				{
+					hanzi: "今天外面已经下雪了。",
+					pinyin: "Jīntiān wàimiàn yǐjīng xià xuě le.",
+					en: "Outside it is already snowing today.",
+					es: "Hoy ya está nevando afuera.",
+				},
+			],
+		},
+		toneMode: "pairs",
+		wordBank: "weather",
+		targetCharacters: ["春", "夏", "秋", "冬", "风", "雪"],
+		sentenceIds: ["sent_25", "sent_26", "sent_27"],
+		passageId: "passage_09",
+	},
+	{
+		id: "unit_10",
+		order: 10,
+		level: "HSK 2",
+		titleEn: "Shopping, Colors, and Payment",
+		titleEs: "Compras, Colores y Pagos",
+		goalEn:
+			"Pair clothing classifiers like 件 with colors and ask payment options using 用.",
+		goalEs:
+			"Usa clasificadores como 件 con colores y pregunta métodos de pago con 用.",
+		grammar: {
+			titleEn: "Color Modifiers (的) and Payment Methods (用)",
+			titleEs: "Modificadores de Color (的) y Formas de Pago (用)",
+			summaryEn:
+				"Describe clothing with Classifier + Color + 的 + Noun (这件白色的衬衫). Use 用 + tool before a verb to express means of payment.",
+			summaryEs:
+				"Describe prendas con Clasificador + Color + 的 + Sustantivo y usa 用 + medio antes del verbo para expresar cómo pagas.",
+			examples: [
+				{
+					hanzi: "这件白色的衬衫不贵。",
+					pinyin: "Zhè jiàn báisè de chènshān bù guì.",
+					en: "This white shirt is not expensive.",
+					es: "Esta camisa blanca no es cara.",
+				},
+				{
+					hanzi: "这里可以用银行卡付钱吗？",
+					pinyin: "Zhèlǐ kěyǐ yòng yínhángkǎ fù qián ma?",
+					en: "Can I pay with a bank card here?",
+					es: "¿Puedo pagar con tarjeta bancaria aquí?",
+				},
+			],
+		},
+		toneMode: "pairs",
+		wordBank: "shopping",
+		targetCharacters: ["超", "市", "块", "元", "找", "用"],
+		sentenceIds: ["sent_28", "sent_29", "sent_30"],
+		passageId: "passage_10",
+	},
+	{
+		id: "unit_11",
+		order: 11,
+		level: "HSK 2",
+		titleEn: "Transport and Asking Directions",
+		titleEs: "Transporte y Direcciones",
+		goalEn:
+			"Give street directions with 往 + direction and specify rides using 坐 + vehicle.",
+		goalEs:
+			"Indica direcciones con 往 + dirección y especifica transportes con 坐 + vehículo.",
+		grammar: {
+			titleEn: "Direction Prepositions (在/往) and Transport (坐)",
+			titleEs: "Preposiciones de Dirección (在/往) y Transporte (坐)",
+			summaryEn:
+				"Locate places with Reference + 旁边/附近. Give turn-by-turn directions with 一直往前走 (go straight) and 在路口左转/右转.",
+			summaryEs:
+				"Ubica lugares con Referencia + 旁边/附近 y da indicaciones con 一直往前走 y 在路口左转/右转.",
+			examples: [
+				{
+					hanzi: "地铁站在医院旁边。",
+					pinyin: "Dìtiězhàn zài yīyuàn pángbiān.",
+					en: "The subway station is next to the hospital.",
+					es: "La estación de metro está al lado del hospital.",
+				},
+				{
+					hanzi: "我明天早上坐火车去上海。",
+					pinyin: "Wǒ míngtiān zǎoshang zuò huǒchē qù Shànghǎi.",
+					en: "I take the train to Shanghai tomorrow morning.",
+					es: "Mañana por la mañana tomo el tren a Shanghái.",
+				},
+			],
+		},
+		toneMode: "pairs",
+		wordBank: "transport",
+		targetCharacters: ["左", "右", "旁", "近", "路", "车"],
+		sentenceIds: ["sent_31", "sent_32", "sent_33"],
+		passageId: "passage_11",
+	},
+	{
+		id: "unit_12",
+		order: 12,
+		level: "HSK 2",
+		titleEn: "Body, Health, and Doctor Visits",
+		titleEs: "Cuerpo, Salud y Visita Médica",
+		goalEn:
+			"Describe symptoms, doctor instructions with 让, and healthy habits.",
+		goalEs:
+			"Describe síntomas, indicaciones médicas con 让 y hábitos saludables.",
+		grammar: {
+			titleEn: "Pivotal Instructions (让) and Symptom Clauses",
+			titleEs: "Instrucciones Pivote (让) y Síntomas",
+			summaryEn:
+				"Report medical advice using Subject + 让 + Person + Verb (医生让我按时吃药) and stack symptoms naturally.",
+			summaryEs:
+				"Expresa indicaciones usando Sujeto + 让 + Persona + Verbo (医生让我按时吃药) y encadena síntomas.",
+			examples: [
+				{
+					hanzi: "医生让我按时吃药。",
+					pinyin: "Yīshēng ràng wǒ ànshí chī yào.",
+					en: "The doctor told me to take medicine on time.",
+					es: "El médico me pidió tomar la medicina a tiempo.",
+				},
+				{
+					hanzi: "每天锻炼身体很健康。",
+					pinyin: "Měitiān duànliàn shēntǐ hěn jiànkāng.",
+					en: "Exercising every day keeps the body healthy.",
+					es: "Hacer ejercicio cada día mantiene el cuerpo sano.",
+				},
+			],
+		},
+		toneMode: "minimal",
+		wordBank: "health",
+		targetCharacters: ["身", "体", "头", "手", "脚", "病"],
+		sentenceIds: ["sent_34", "sent_35", "sent_36"],
+		passageId: "passage_12",
+	},
+	{
+		id: "unit_13",
+		order: 13,
+		level: "HSK 2",
+		titleEn: "Work, Meetings, and Study Habits",
+		titleEs: "Trabajo, Reuniones y Estudio",
+		goalEn:
+			"Coordinate office tasks with 帮, talk about meetings, and discuss exam results.",
+		goalEs:
+			"Coordina tareas de oficina con 帮, habla de reuniones y notas de examen.",
+		grammar: {
+			titleEn: "Multi-Noun Modifiers and Helping Actions (帮)",
+			titleEs: "Modificadores Encadenados y Ayuda (帮)",
+			summaryEn:
+				"Link workplace and academic modifiers smoothly (汉语考试成绩) and express assistance with Subject + 帮 + Person + Verb.",
+			summaryEs:
+				"Encadena modificadores laborales y académicos (汉语考试成绩) y expresa ayuda con Sujeto + 帮 + Persona + Verbo.",
+			examples: [
+				{
+					hanzi: "同事在办公室帮我准备资料。",
+					pinyin: "Tóngshì zài bàngōngshì bāng wǒ zhǔnbèi zīliào.",
+					en: "The colleague helps me prepare materials at the office.",
+					es: "El colega me ayuda a preparar materiales en la oficina.",
+				},
+				{
+					hanzi: "我的汉语考试成绩很好。",
+					pinyin: "Wǒ de Hànyǔ kǎoshì chéngjì hěn hǎo.",
+					en: "My Chinese exam score was very good.",
+					es: "Mi calificación en el examen de chino fue muy buena.",
+				},
+			],
+		},
+		toneMode: "pairs",
+		wordBank: "work",
+		targetCharacters: ["班", "会", "同", "帮", "准", "备"],
+		sentenceIds: ["sent_37", "sent_38", "sent_39"],
+		passageId: "passage_13",
+	},
+	{
+		id: "unit_14",
+		order: 14,
+		level: "HSK 2",
+		titleEn: "Hobbies, Sports, and Everyday Media",
+		titleEs: "Pasatiempos, Deportes y Medios",
+		goalEn:
+			"Talk about favorite hobbies, frequency with 经常, and media activities.",
+		goalEs:
+			"Habla de aficiones favoritas, frecuencia con 经常 y medios digitales.",
+		grammar: {
+			titleEn: "Frequency Adverbs (经常) and Joined Activities (和)",
+			titleEs: "Adverbios de Frecuencia (经常) y Actividades (和)",
+			summaryEn:
+				"Place frequency adverbs like 经常 before the main verb and link parallel activities under 爱好 with 和.",
+			summaryEs:
+				"Coloca adverbios de frecuencia como 经常 antes del verbo y une actividades con 和.",
+			examples: [
+				{
+					hanzi: "我的爱好是听音乐和游泳。",
+					pinyin: "Wǒ de àihào shì tīng yīnyuè hé yóuyǒng.",
+					en: "My hobbies are listening to music and swimming.",
+					es: "Mis pasatiempos son escuchar música y nadar.",
+				},
+				{
+					hanzi: "周末我们经常看足球比赛。",
+					pinyin: "Zhōumò wǒmen jīngcháng kàn zúqiú bǐsài.",
+					en: "On weekends we often watch soccer matches.",
+					es: "Los fines de semana solemos ver partidos de fútbol.",
+				},
+			],
+		},
+		toneMode: "minimal",
+		wordBank: "hobbies",
+		targetCharacters: ["音", "乐", "唱", "跳", "画", "照"],
+		sentenceIds: ["sent_40", "sent_41", "sent_42"],
+		passageId: "passage_14",
+	},
+	{
+		id: "unit_15",
+		order: 15,
+		level: "HSK 2",
+		titleEn: "Aspect Particles and Comparisons",
+		titleEs: "Partículas de Aspecto y Comparaciones",
+		goalEn:
+			"Compare with 比 + 更, mark ongoing actions with 正在, and past experience with 过.",
+		goalEs:
+			"Compara con 比 + 更, expresa acciones en curso con 正在 y experiencia con 过.",
+		grammar: {
+			titleEn: "Aspect Markers (正在, 过, 得) and Comparisons (比)",
+			titleEs: "Marcadores de Aspecto (正在, 过, 得) y Comparación (比)",
+			summaryEn:
+				"Form comparisons with A 比 B (更) Adj, mark actions in progress with 正在 + Verb, and attach 过 after verbs for life experience.",
+			summaryEs:
+				"Compara con A 比 B (更) Adj, expresa acciones en curso con 正在 y añade 过 tras el verbo para experiencias pasadas.",
+			examples: [
+				{
+					hanzi: "今天比昨天更暖和。",
+					pinyin: "Jīntiān bǐ zuótiān gèng nuǎnhuo.",
+					en: "Today is even warmer than yesterday.",
+					es: "Hoy hace aún más calor que ayer.",
+				},
+				{
+					hanzi: "你以前去过北京吗？",
+					pinyin: "Nǐ yǐqián qù guò Běijīng ma?",
+					en: "Have you ever been to Beijing before?",
+					es: "¿Alguna vez has ido a Pekín?",
+				},
+			],
+		},
+		toneMode: "minimal",
+		wordBank: "particles",
+		targetCharacters: ["比", "过", "着", "已", "经", "更"],
+		sentenceIds: ["sent_43", "sent_44", "sent_45"],
+		passageId: "passage_15",
+	},
+	{
+		id: "unit_16",
+		order: 16,
+		level: "HSK 2",
+		titleEn: "Sequential Actions and Contrast",
+		titleEs: "Secuencias y Contraste de Ideas",
+		goalEn:
+			"Master 先...再... sequences, 虽然...但是... contrast, and 还是 choice questions.",
+		goalEs:
+			"Domina secuencias 先...再..., contrastes 虽然...但是... y preguntas con 还是.",
+		grammar: {
+			titleEn: "Correlative Connectors (先...再..., 虽然...但是..., 还是)",
+			titleEs: "Conectores Correlativos (先...再..., 虽然...但是..., 还是)",
+			summaryEn:
+				"Order routines cleanly with 先 + Action 1 + 再 + Action 2, contrast concessions with 虽然...但是..., and present question options with 还是.",
+			summaryEs:
+				"Ordena rutinas con 先 + Acción 1 + 再 + Acción 2, contrasta con 虽然...但是... y ofrece opciones con 还是.",
+			examples: [
+				{
+					hanzi: "先洗手再吃晚饭。",
+					pinyin: "Xiān xǐ shǒu zài chī wǎnfàn.",
+					en: "Wash your hands first, then eat dinner.",
+					es: "Lávate las manos primero y luego cena.",
+				},
+				{
+					hanzi: "你想喝咖啡还是喝热茶？",
+					pinyin: "Nǐ xiǎng hē kāfēi háishi hē rè chá?",
+					en: "Do you want to drink coffee or hot tea?",
+					es: "¿Quieres beber café o té caliente?",
+				},
+			],
+		},
+		toneMode: "pairs",
+		wordBank: "actions",
+		targetCharacters: ["洗", "穿", "关", "开", "拿", "放"],
+		sentenceIds: ["sent_46", "sent_47", "sent_48"],
+		passageId: "passage_16",
 	},
 ];
 

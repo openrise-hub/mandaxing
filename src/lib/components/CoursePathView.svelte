@@ -11,6 +11,7 @@
 		ProgressTrack,
 	} from "@ui-sdk/svelte/progress";
 	import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/svelte/tabs";
+	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import { onMount } from "svelte";
 	import CourseInsightsPanel from "#lib/components/course/CourseInsightsPanel.svelte";
 	import UnitCheckpointPanel from "#lib/components/course/UnitCheckpointPanel.svelte";
@@ -28,14 +29,25 @@
 	import { gradedReader } from "#lib/state/graded-reader.svelte";
 
 	let activeTab = $state<"curriculum" | "insights">("curriculum");
+	let levelFilter = $state<"all" | "hsk1" | "hsk2">("all");
 	let checkpointUnitId = $state<string | null>(null);
 	let selectedUnitId = $state<string>(
 		course.activeStep?.unitId ?? course.nextRecommendedStep.unit.id,
 	);
 
+	let filteredUnits = $derived(
+		levelFilter === "all"
+			? COURSE_UNITS
+			: levelFilter === "hsk1"
+				? COURSE_UNITS.filter(
+						(unit) => unit.level === "HSK 1" || unit.level === "HSK 1+",
+					)
+				: COURSE_UNITS.filter((unit) => unit.level === "HSK 2"),
+	);
+
 	let activeUnit = $derived(
-		COURSE_UNITS.find((unit) => unit.id === selectedUnitId) ??
-			(COURSE_UNITS[0] as CourseUnit),
+		filteredUnits.find((unit) => unit.id === selectedUnitId) ??
+			(filteredUnits[0] as CourseUnit),
 	);
 	let activeCheckpoint = $derived(course.getCheckpointResult(activeUnit.id));
 
@@ -61,7 +73,7 @@
 			return i18n.locale === "es" ? unit.grammar.titleEs : unit.grammar.titleEn;
 		}
 		if (step === "tones") {
-			const modeMap = {
+			const modeMap: Record<"single" | "pairs" | "minimal", string> = {
 				single: t().navigation.singleTones,
 				pairs: t().navigation.tonePairs,
 				minimal: t().navigation.minimalPairs,
@@ -78,6 +90,29 @@
 			return `${unit.sentenceIds.length} ${t().sentenceBuilder.title}`;
 		}
 		return passageTitle(unit.passageId);
+	}
+
+	function handleLevelFilterChange(values: string[]): void {
+		const next = values[0];
+		if (next === "all" || next === "hsk1" || next === "hsk2") {
+			levelFilter = next;
+			checkpointUnitId = null;
+			const visible =
+				next === "all"
+					? COURSE_UNITS
+					: next === "hsk1"
+						? COURSE_UNITS.filter(
+								(unit) => unit.level === "HSK 1" || unit.level === "HSK 1+",
+							)
+						: COURSE_UNITS.filter((unit) => unit.level === "HSK 2");
+			const firstVisible = visible[0];
+			if (
+				firstVisible &&
+				!visible.some((unit) => unit.id === selectedUnitId)
+			) {
+				selectedUnitId = firstVisible.id;
+			}
+		}
 	}
 
 	function handleTabChange(value: string | null): void {
@@ -166,8 +201,35 @@
 					</ProgressTrack>
 				</Progress>
 
+				<ToggleGroup
+					deselectable={false}
+					value={[levelFilter]}
+					onValueChange={handleLevelFilterChange}
+					aria-label={t().course.levelAll}
+					class="flex flex-wrap items-center gap-1.5 pt-1"
+				>
+					<Toggle
+						value="all"
+						class="data-pill px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
+					>
+						{t().course.levelAll}
+					</Toggle>
+					<Toggle
+						value="hsk1"
+						class="data-pill px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
+					>
+						{t().course.levelHsk1}
+					</Toggle>
+					<Toggle
+						value="hsk2"
+						class="data-pill px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-ink data-pressed:text-card"
+					>
+						{t().course.levelHsk2}
+					</Toggle>
+				</ToggleGroup>
+
 				<fieldset class="flex flex-wrap items-center gap-1.5 pt-1 border-0 p-0 m-0" aria-label={t().course.title}>
-					{#each COURSE_UNITS as unit (unit.id)}
+					{#each filteredUnits as unit (unit.id)}
 						{@const done = course.getUnitCompletedCount(unit.id)}
 						{@const isDone = done === COURSE_STEP_KINDS.length}
 						{@const isSelected = unit.id === activeUnit.id}

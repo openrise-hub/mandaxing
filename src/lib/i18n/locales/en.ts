@@ -220,7 +220,7 @@ export const en: TranslationSchema = {
 	},
 	matrix: {
 		title: "Vocabulary Matrix",
-		subtitle: "Core high-yield vocabulary across 12 grammatical categories",
+		subtitle: "Core high-yield vocabulary across 20 grammatical categories",
 		searchPlaceholder: "Search by character, pinyin, or meaning…",
 		practiceCategory: "Practice Category",
 		wordsCount: "words in category",
@@ -258,6 +258,9 @@ export const en: TranslationSchema = {
 		dictationWrongTones: "Right syllables, check your tones",
 		dictationMismatch: "Expected",
 		dictationPromptHanzi: "Listen and pick the matching Mandarin word:",
+		levelAll: "All Levels",
+		levelHsk1: "HSK 1",
+		levelHsk2: "HSK 2",
 	},
 	sentenceBuilder: {
 		title: "Sentence Builder",
@@ -335,11 +338,11 @@ export const en: TranslationSchema = {
 		navLabel: "Course",
 		title: "Guided Mandarin Path",
 		subtitle:
-			"Follow 8 step-by-step HSK 1+ units combining grammar, tones, vocabulary, writing, syntax, and stories.",
+			"Follow 16 step-by-step HSK 1-2 units combining grammar, tones, vocabulary, writing, syntax, and stories.",
 		bannerLabel: "Guided Path",
 		startCourse: "Start Unit 1",
 		continueStep: "Continue",
-		viewCourse: "All 8 Units",
+		viewCourse: "All 16 Units",
 		unitLabel: "Unit",
 		stepsCompleted: "steps",
 		overallProgress: "Course progress",
@@ -357,6 +360,9 @@ export const en: TranslationSchema = {
 			sentences: "Sentences",
 			reader: "Story",
 		},
+		levelAll: "All Units",
+		levelHsk1: "HSK 1",
+		levelHsk2: "HSK 2",
 		howItWorks: "How to use this workspace",
 		guides: {
 			lab: {
@@ -388,7 +394,7 @@ export const en: TranslationSchema = {
 			},
 			matrix: {
 				summary:
-					"Explore 220 core HSK 1+ words across 12 categories with four active study modes.",
+					"Explore 444 core HSK 1-2 words across 20 categories with five active study modes.",
 				steps: [
 					"Choose a category bank and listen to pronunciation in Word List mode.",
 					"Switch tabs to Flashcards, Learn quiz, or Speed Match to drill active recall.",

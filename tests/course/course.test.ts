@@ -68,6 +68,12 @@ describe("guided course progress and backup integration", () => {
 		});
 
 		course.setActiveStep("unit_08", "reader");
+		expect(course.nextStepAfterActive).toMatchObject({
+			unit: { id: "unit_09" },
+			step: "grammar",
+		});
+
+		course.setActiveStep("unit_16", "reader");
 		expect(course.nextStepAfterActive).toBeNull();
 	});
 

@@ -1,0 +1,674 @@
+[
+	{
+		"id": "wb14_chaoshi",
+		"characters": "超市",
+		"pinyin": "chāoshì",
+		"syllables": ["chao", "shi"],
+		"tones": [1, 4],
+		"en": "Supermarket",
+		"es": "Supermercado",
+		"breakdown": [
+			{
+				"character": "超",
+				"radical": "走",
+				"radicalMeaning": { "en": "walk/exceed", "es": "superar" },
+				"phonetic": "召",
+				"phoneticHint": "zhào"
+			},
+			{
+				"character": "市",
+				"radical": "巾",
+				"radicalMeaning": { "en": "market", "es": "mercado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_shichang",
+		"characters": "市场",
+		"pinyin": "shìchǎng",
+		"syllables": ["shi", "chang"],
+		"tones": [4, 3],
+		"en": "Market",
+		"es": "Mercado",
+		"breakdown": [
+			{
+				"character": "市",
+				"radical": "巾",
+				"radicalMeaning": { "en": "market", "es": "mercado" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "场",
+				"radical": "土",
+				"radicalMeaning": { "en": "field/place", "es": "lugar" },
+				"phonetic": "汤",
+				"phoneticHint": "tāng"
+			}
+		]
+	},
+	{
+		"id": "wb14_pianyi",
+		"characters": "便宜",
+		"pinyin": "piányi",
+		"syllables": ["pian", "yi"],
+		"tones": [2, 0],
+		"en": "Cheap, inexpensive",
+		"es": "Barato",
+		"breakdown": [
+			{
+				"character": "便",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person", "es": "persona" },
+				"phonetic": "更",
+				"phoneticHint": "gēng"
+			},
+			{
+				"character": "宜",
+				"radical": "宀",
+				"radicalMeaning": { "en": "roof/fitting", "es": "adecuado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_kuai",
+		"characters": "块",
+		"pinyin": "kuài",
+		"syllables": ["kuai"],
+		"tones": [4],
+		"en": "Yuan (spoken currency unit), piece",
+		"es": "Yuan (coloquial), pieza",
+		"breakdown": [
+			{
+				"character": "块",
+				"radical": "土",
+				"radicalMeaning": { "en": "earth/lump", "es": "tierra/trozo" },
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			}
+		]
+	},
+	{
+		"id": "wb14_yuan",
+		"characters": "元",
+		"pinyin": "yuán",
+		"syllables": ["yuan"],
+		"tones": [2],
+		"en": "Yuan (Chinese currency)",
+		"es": "Yuan (moneda)",
+		"breakdown": [
+			{
+				"character": "元",
+				"radical": "儿",
+				"radicalMeaning": { "en": "first/unit", "es": "unidad" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_mao",
+		"characters": "毛",
+		"pinyin": "máo",
+		"syllables": ["mao"],
+		"tones": [2],
+		"en": "Dime (0.1 yuan), hair",
+		"es": "Décima de yuan",
+		"breakdown": [
+			{
+				"character": "毛",
+				"radical": "毛",
+				"radicalMeaning": { "en": "hair/feather", "es": "pelo/pluma" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_jiao",
+		"characters": "角",
+		"pinyin": "jiǎo",
+		"syllables": ["jiao"],
+		"tones": [3],
+		"en": "Dime (formal 0.1 yuan), corner",
+		"es": "Décima de yuan, esquina",
+		"breakdown": [
+			{
+				"character": "角",
+				"radical": "角",
+				"radicalMeaning": { "en": "horn/corner", "es": "cuerno/esquina" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_lingqian",
+		"characters": "零钱",
+		"pinyin": "língqián",
+		"syllables": ["ling", "qian"],
+		"tones": [2, 2],
+		"en": "Small change",
+		"es": "Cambio, monedas sueltas",
+		"breakdown": [
+			{
+				"character": "零",
+				"radical": "雨",
+				"radicalMeaning": { "en": "zero/drop", "es": "cero" },
+				"phonetic": "令",
+				"phoneticHint": "lìng"
+			},
+			{
+				"character": "钱",
+				"radical": "钅",
+				"radicalMeaning": { "en": "metal/money", "es": "dinero" },
+				"phonetic": "戋",
+				"phoneticHint": "jiān"
+			}
+		]
+	},
+	{
+		"id": "wb14_zhaoqian",
+		"characters": "找钱",
+		"pinyin": "zhǎo qián",
+		"syllables": ["zhao", "qian"],
+		"tones": [3, 2],
+		"en": "To give change",
+		"es": "Dar cambio",
+		"breakdown": [
+			{
+				"character": "找",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": "戈",
+				"phoneticHint": "gē"
+			},
+			{
+				"character": "钱",
+				"radical": "钅",
+				"radicalMeaning": { "en": "metal", "es": "metal" },
+				"phonetic": "戋",
+				"phoneticHint": "jiān"
+			}
+		]
+	},
+	{
+		"id": "wb14_xinyongka",
+		"characters": "信用卡",
+		"pinyin": "xìnyòngkǎ",
+		"syllables": ["xin", "yong", "ka"],
+		"tones": [4, 4, 3],
+		"en": "Credit card",
+		"es": "Tarjeta de crédito",
+		"breakdown": [
+			{
+				"character": "信",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/trust", "es": "confianza" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "用",
+				"radical": "用",
+				"radicalMeaning": { "en": "use", "es": "usar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "卡",
+				"radical": "卜",
+				"radicalMeaning": { "en": "card/block", "es": "tarjeta" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_xianjin",
+		"characters": "现金",
+		"pinyin": "xiànjīn",
+		"syllables": ["xian", "jin"],
+		"tones": [4, 1],
+		"en": "Cash",
+		"es": "Efectivo",
+		"breakdown": [
+			{
+				"character": "现",
+				"radical": "王",
+				"radicalMeaning": { "en": "present/now", "es": "ahora" },
+				"phonetic": "见",
+				"phoneticHint": "jiàn"
+			},
+			{
+				"character": "金",
+				"radical": "金",
+				"radicalMeaning": { "en": "gold/metal", "es": "oro/metal" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_dazhe",
+		"characters": "打折",
+		"pinyin": "dǎ zhé",
+		"syllables": ["da", "zhe"],
+		"tones": [3, 2],
+		"en": "To give a discount",
+		"es": "Hacer descuento",
+		"breakdown": [
+			{
+				"character": "打",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": "丁",
+				"phoneticHint": "dīng"
+			},
+			{
+				"character": "折",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand/fold", "es": "doblar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_fapiao",
+		"characters": "发票",
+		"pinyin": "fāpiào",
+		"syllables": ["fa", "piao"],
+		"tones": [1, 4],
+		"en": "Receipt, invoice",
+		"es": "Factura, recibo",
+		"breakdown": [
+			{
+				"character": "发",
+				"radical": "又",
+				"radicalMeaning": { "en": "send/issue", "es": "emitir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "票",
+				"radical": "示",
+				"radicalMeaning": { "en": "ticket/slip", "es": "boleto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_yanse",
+		"characters": "颜色",
+		"pinyin": "yánsè",
+		"syllables": ["yan", "se"],
+		"tones": [2, 4],
+		"en": "Color",
+		"es": "Color",
+		"breakdown": [
+			{
+				"character": "颜",
+				"radical": "页",
+				"radicalMeaning": { "en": "face/color", "es": "rostro/color" },
+				"phonetic": "彦",
+				"phoneticHint": "yàn"
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_baise",
+		"characters": "白色",
+		"pinyin": "báisè",
+		"syllables": ["bai", "se"],
+		"tones": [2, 4],
+		"en": "White",
+		"es": "Blanco",
+		"breakdown": [
+			{
+				"character": "白",
+				"radical": "白",
+				"radicalMeaning": { "en": "white", "es": "blanco" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_heise",
+		"characters": "黑色",
+		"pinyin": "hēisè",
+		"syllables": ["hei", "se"],
+		"tones": [1, 4],
+		"en": "Black",
+		"es": "Negro",
+		"breakdown": [
+			{
+				"character": "黑",
+				"radical": "黑",
+				"radicalMeaning": { "en": "black", "es": "negro" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_hongse",
+		"characters": "红色",
+		"pinyin": "hóngsè",
+		"syllables": ["hong", "se"],
+		"tones": [2, 4],
+		"en": "Red",
+		"es": "Rojo",
+		"breakdown": [
+			{
+				"character": "红",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk", "es": "seda" },
+				"phonetic": "工",
+				"phoneticHint": "gōng"
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_lanse",
+		"characters": "蓝色",
+		"pinyin": "lánsè",
+		"syllables": ["lan", "se"],
+		"tones": [2, 4],
+		"en": "Blue",
+		"es": "Azul",
+		"breakdown": [
+			{
+				"character": "蓝",
+				"radical": "艹",
+				"radicalMeaning": { "en": "plant/indigo", "es": "planta" },
+				"phonetic": "监",
+				"phoneticHint": "jiān"
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_huangse",
+		"characters": "黄色",
+		"pinyin": "huángsè",
+		"syllables": ["huang", "se"],
+		"tones": [2, 4],
+		"en": "Yellow",
+		"es": "Amarillo",
+		"breakdown": [
+			{
+				"character": "黄",
+				"radical": "黄",
+				"radicalMeaning": { "en": "yellow", "es": "amarillo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_luuse",
+		"characters": "绿色",
+		"pinyin": "lǜsè",
+		"syllables": ["luu", "se"],
+		"tones": [4, 4],
+		"en": "Green",
+		"es": "Verde",
+		"breakdown": [
+			{
+				"character": "绿",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk", "es": "seda" },
+				"phonetic": "录",
+				"phoneticHint": "lù"
+			},
+			{
+				"character": "色",
+				"radical": "色",
+				"radicalMeaning": { "en": "color", "es": "color" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_yigong",
+		"characters": "一共",
+		"pinyin": "yígòng",
+		"syllables": ["yi", "gong"],
+		"tones": [2, 4],
+		"en": "Altogether, in total",
+		"es": "En total",
+		"breakdown": [
+			{
+				"character": "一",
+				"radical": "一",
+				"radicalMeaning": { "en": "one", "es": "uno" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "共",
+				"radical": "八",
+				"radicalMeaning": { "en": "together", "es": "juntos" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_heshi",
+		"characters": "合适",
+		"pinyin": "héshì",
+		"syllables": ["he", "shi"],
+		"tones": [2, 4],
+		"en": "Suitable, fits well",
+		"es": "Adecuado, que queda bien",
+		"breakdown": [
+			{
+				"character": "合",
+				"radical": "口",
+				"radicalMeaning": { "en": "fit/join", "es": "unir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "适",
+				"radical": "辶",
+				"radicalMeaning": { "en": "walk", "es": "caminar" },
+				"phonetic": "舌",
+				"phoneticHint": "shé"
+			}
+		]
+	},
+	{
+		"id": "wb14_shichuan",
+		"characters": "试穿",
+		"pinyin": "shìchuān",
+		"syllables": ["shi", "chuan"],
+		"tones": [4, 1],
+		"en": "To try on (clothes)",
+		"es": "Probarse (ropa)",
+		"breakdown": [
+			{
+				"character": "试",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/try", "es": "probar" },
+				"phonetic": "式",
+				"phoneticHint": "shì"
+			},
+			{
+				"character": "穿",
+				"radical": "穴",
+				"radicalMeaning": { "en": "hole/wear", "es": "ponerse" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_haoma",
+		"characters": "号码",
+		"pinyin": "hàomǎ",
+		"syllables": ["hao", "ma"],
+		"tones": [4, 3],
+		"en": "Size, number",
+		"es": "Talla, número",
+		"breakdown": [
+			{
+				"character": "号",
+				"radical": "口",
+				"radicalMeaning": { "en": "mark/number", "es": "número" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "码",
+				"radical": "石",
+				"radicalMeaning": { "en": "stone/code", "es": "código" },
+				"phonetic": "马",
+				"phoneticHint": "mǎ"
+			}
+		]
+	},
+	{
+		"id": "wb14_maimai",
+		"characters": "买卖",
+		"pinyin": "mǎimài",
+		"syllables": ["mai", "mai"],
+		"tones": [3, 4],
+		"en": "Business, trade",
+		"es": "Negocio, compraventa",
+		"breakdown": [
+			{
+				"character": "买",
+				"radical": "乛",
+				"radicalMeaning": { "en": "buy", "es": "comprar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "卖",
+				"radical": "十",
+				"radicalMeaning": { "en": "sell", "es": "vender" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_mai",
+		"characters": "卖",
+		"pinyin": "mài",
+		"syllables": ["mai"],
+		"tones": [4],
+		"en": "To sell",
+		"es": "Vender",
+		"breakdown": [
+			{
+				"character": "卖",
+				"radical": "十",
+				"radicalMeaning": { "en": "sell", "es": "vender" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb14_liwu",
+		"characters": "礼物",
+		"pinyin": "lǐwù",
+		"syllables": ["li", "wu"],
+		"tones": [3, 4],
+		"en": "Gift, present",
+		"es": "Regalo",
+		"breakdown": [
+			{
+				"character": "礼",
+				"radical": "礻",
+				"radicalMeaning": { "en": "ceremony", "es": "ceremonia" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "物",
+				"radical": "牜",
+				"radicalMeaning": { "en": "ox/object", "es": "objeto" },
+				"phonetic": "勿",
+				"phoneticHint": "wù"
+			}
+		]
+	},
+	{
+		"id": "wb14_shouyin",
+		"characters": "付钱",
+		"pinyin": "fù qián",
+		"syllables": ["fu", "qian"],
+		"tones": [4, 2],
+		"en": "To pay money",
+		"es": "Pagar dinero",
+		"breakdown": [
+			{
+				"character": "付",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/pay", "es": "pagar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "钱",
+				"radical": "钅",
+				"radicalMeaning": { "en": "metal", "es": "metal" },
+				"phonetic": "戋",
+				"phoneticHint": "jiān"
+			}
+		]
+	}
+]
