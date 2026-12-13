@@ -46,6 +46,8 @@ class HanziStudio {
 	hadMistake = $state(false);
 	mastered = $state(false);
 	masteredCharacters = $state<Set<string>>(new Set());
+	blindMode = $state(false);
+	hintActive = $state(false);
 	playing = $state(false);
 	audioUnavailable = $state(false);
 	private player = new AudioPlayer();
@@ -82,7 +84,19 @@ class HanziStudio {
 		this.rejectionReason = null;
 		this.hadMistake = false;
 		this.mastered = false;
+		this.hintActive = false;
 		this.audioUnavailable = false;
+	}
+
+	setBlindMode(enabled: boolean): void {
+		this.blindMode = enabled;
+		this.hintActive = false;
+		this.clear();
+	}
+
+	revealHint(): void {
+		this.hintActive = true;
+		this.hadMistake = true;
 	}
 
 	async refreshMastery(): Promise<void> {
@@ -188,6 +202,7 @@ class HanziStudio {
 		this.feedback = "idle";
 		this.rejectionReason = null;
 		this.hadMistake = false;
+		this.hintActive = false;
 	}
 
 	async playAudio(): Promise<void> {
@@ -214,6 +229,7 @@ class HanziStudio {
 		if (evaluation.valid) {
 			this.feedback = "accepted";
 			this.rejectionReason = null;
+			this.hintActive = false;
 			this.completedStrokes += 1;
 			if (this.completedStrokes >= data.strokes.length) {
 				void this.completeCharacter(!this.hadMistake);

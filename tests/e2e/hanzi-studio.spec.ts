@@ -67,3 +67,21 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 	).toBeVisible();
 	await expect(page.getByText("Strokes 0/1")).toBeVisible();
 });
+
+test("plays stroke demo, toggles blind recall with hint, and filters by radical", async ({
+	page,
+}) => {
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
+
+	await page.getByRole("button", { name: "Watch demo" }).click();
+	await expect(page.getByRole("button", { name: "Stop demo" })).toBeVisible();
+	await page.getByRole("button", { name: "Stop demo" }).click();
+
+	await page.getByRole("button", { name: "Blind recall" }).click();
+	const hintButton = page.getByRole("button", { name: "Show hint" });
+	await expect(hintButton).toBeVisible();
+	await hintButton.click();
+
+	await page.getByRole("button", { name: /By radical/i }).click();
+	await expect(page.getByRole("button", { name: /亻/ })).toBeVisible();
+});

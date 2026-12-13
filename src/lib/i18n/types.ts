@@ -153,6 +153,12 @@ export interface TranslationSchema {
 		masteryProgress: string;
 		allCharacters: string;
 		unitCharacters: string;
+		byRadical: string;
+		watchDemo: string;
+		stopDemo: string;
+		blindRecall: string;
+		showHint: string;
+		practiceBlind: string;
 	};
 	srs: {
 		title: string;

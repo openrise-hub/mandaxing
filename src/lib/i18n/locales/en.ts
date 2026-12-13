@@ -167,6 +167,12 @@ export const en: TranslationSchema = {
 		masteryProgress: "Mastered",
 		allCharacters: "All characters",
 		unitCharacters: "Unit focus",
+		byRadical: "By radical",
+		watchDemo: "Watch demo",
+		stopDemo: "Stop demo",
+		blindRecall: "Blind recall",
+		showHint: "Show hint",
+		practiceBlind: "Practice blind recall",
 	},
 	srs: {
 		title: "Daily Review",
