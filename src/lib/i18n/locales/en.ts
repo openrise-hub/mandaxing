@@ -128,6 +128,10 @@ export const en: TranslationSchema = {
 		strokeHintEnd: "Finish at the end of the stroke",
 		strokeHintDeviation: "Stay closer to the guide line",
 		unavailable: "Character data unavailable",
+		characterPicker: "Character index",
+		masteryProgress: "Mastered",
+		allCharacters: "All characters",
+		unitCharacters: "Unit focus",
 	},
 	srs: {
 		title: "Daily Review",
@@ -149,6 +153,7 @@ export const en: TranslationSchema = {
 		lessThanAMinute: "under a minute",
 		shortcutsHint: "Press 1 to 4 to grade, Space to show the answer",
 		allCategories: "All categories",
+		openCourseCta: "Continue Guided Course",
 	},
 	backup: {
 		title: "Data backup",
@@ -221,6 +226,17 @@ export const en: TranslationSchema = {
 		slotNext: "Next",
 		wordsPlaced: "words placed",
 		tapToPlace: "Tap a word below to snap into slot",
+		listenSentence: "Listen to sentence",
+		grammarTip: "Grammar tip",
+		allUnits: "All units",
+		roles: {
+			subject: "Subject",
+			time: "Time",
+			location: "Location",
+			negation: "Negation / Adv",
+			verb: "Verb",
+			object: "Object",
+		},
 		validation: {
 			empty: "Assemble words onto the slot track",
 			correct: "Correct sentence structure!",
@@ -250,6 +266,95 @@ export const en: TranslationSchema = {
 		playSentence: "Play sentence audio",
 		characterLookup: "Click to view character details",
 		characterFallback: "Character",
+		storyPicker: "Select story",
+		comprehensionTitle: "Comprehension Check",
+		comprehensionSubtitle: "Test your understanding of this story.",
+		comprehensionCorrect: "Correct answer!",
+		comprehensionIncorrect: "Try another option.",
+	},
+	course: {
+		navLabel: "Course",
+		title: "Guided Mandarin Path",
+		subtitle:
+			"Follow 8 step-by-step HSK 1+ units combining grammar, tones, vocabulary, writing, syntax, and stories.",
+		bannerLabel: "Guided Path",
+		startCourse: "Start Unit 1",
+		continueStep: "Continue",
+		viewCourse: "All 8 Units",
+		unitLabel: "Unit",
+		stepsCompleted: "steps",
+		overallProgress: "Course progress",
+		grammarTitle: "Unit Grammar Note",
+		markComplete: "Mark done",
+		completed: "Done",
+		openStep: "Practice",
+		nextStep: "Next step",
+		backToCourse: "Course Path",
+		stepLabels: {
+			grammar: "Grammar",
+			tones: "Tones",
+			vocabulary: "Vocabulary",
+			hanzi: "Hanzi",
+			sentences: "Sentences",
+			reader: "Story",
+		},
+		howItWorks: "How to use this workspace",
+		guides: {
+			lab: {
+				summary:
+					"Train your ear and voice on Mandarin tones before memorizing words.",
+				steps: [
+					"Tap any tone card (T1-T4, T0) to filter syllables and listen to native audio.",
+					"Switch to Tone Pairs or Minimal Pairs to practice real two-syllable rhythms.",
+					"Use Listen and Pick for ear training, then Speak and Match to compare your pitch curve.",
+				],
+			},
+			studio: {
+				summary:
+					"Learn character structure and build motor memory on a traditional mǐzìgé grid.",
+				steps: [
+					"Pick any character from the index below or jump straight from a course unit.",
+					"Trace each highlighted stroke from start to end following the stroke order.",
+					"Review the radical (meaning) and phonetic (sound) card on the right to retain characters faster.",
+				],
+			},
+			sentences: {
+				summary:
+					"Master Mandarin word order without conjugation: Subject + Time + Location + Verb + Object.",
+				steps: [
+					"Read the target meaning and grammar tip, then tap chips in the word pool to place them.",
+					"Tap any placed chip to remove it, or listen to the Mandarin audio for rhythm.",
+					"Click Check Order to verify your sentence and unlock the next drill.",
+				],
+			},
+			matrix: {
+				summary:
+					"Explore 220 core HSK 1+ words across 12 categories with four active study modes.",
+				steps: [
+					"Choose a category bank and listen to pronunciation in Word List mode.",
+					"Switch tabs to Flashcards, Learn quiz, or Speed Match to drill active recall.",
+					"Click Practice Category at the bottom to send that exact word bank into Daily Review.",
+				],
+			},
+			reader: {
+				summary:
+					"Read short Mandarin stories with aligned pinyin, audio speed controls, and instant lookup.",
+				steps: [
+					"Press play on any sentence at 0.75x or 1.0x speed, and toggle Pinyin only when needed.",
+					"Click any character to open its dictionary popover and jump straight into Hanzi Studio.",
+					"Answer the Comprehension Check questions below each story to confirm understanding.",
+				],
+			},
+			review: {
+				summary:
+					"Daily spaced repetition (FSRS) schedules words and characters right before you forget them.",
+				steps: [
+					"Recall the pronunciation and meaning before clicking Show answer (or pressing Space).",
+					"Grade yourself honestly from 1 (Again) to 4 (Easy) so the scheduler sets the optimal interval.",
+					"Come back daily or filter by a specific Vocabulary category whenever you want focused review.",
+				],
+			},
+		},
 	},
 	settings: {
 		title: "Settings and Data",

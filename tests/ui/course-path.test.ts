@@ -1,0 +1,54 @@
+import { render } from "svelte/server";
+import { describe, expect, it } from "vitest";
+import CoursePathView from "#lib/components/CoursePathView.svelte";
+import HanziStudioView from "#lib/components/HanziStudioView.svelte";
+import SentenceBuilder from "#lib/components/SentenceBuilder.svelte";
+import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
+import { course } from "#lib/state/course.svelte";
+
+describe("Guided Course and contextual study guides", () => {
+	it("renders CoursePathView with progress bar, all 8 units, grammar lesson, and 6-step checklist", () => {
+		const { body } = render(CoursePathView);
+
+		expect(body).toContain("Guided Mandarin Path");
+		expect(body).toContain('role="progressbar"');
+		expect(body).toContain("Unit 01");
+		expect(body).toContain("Sounds, Tones, and First Greetings");
+		expect(body).toContain("Unit Grammar Note");
+		expect(body).toContain("U8");
+		expect(body).toContain("Grammar");
+		expect(body).toContain("Vocabulary");
+		expect(body).toContain("Story");
+	});
+
+	it("renders StudyGuideBanner with how-it-works guide and active Next Step handoff", () => {
+		course.setActiveStep("unit_01", "vocabulary");
+		const { body } = render(StudyGuideBanner, {
+			props: { module: "matrix", stepKind: "vocabulary" },
+		});
+
+		expect(body).toContain("How to use this workspace");
+		expect(body).toContain("Unit 01");
+		expect(body).toContain("Next step: Hanzi");
+		expect(body).toContain("Course Path");
+		course.clearActiveStep();
+	});
+
+	it("renders HanziStudioView with mastery progress bar and character index picker", () => {
+		const { body } = render(HanziStudioView);
+
+		expect(body).toContain("Character index");
+		expect(body).toContain('role="progressbar"');
+		expect(body).toContain("How to use this workspace");
+	});
+
+	it("renders SentenceBuilder with unit filters, grammar tip, and syntax role legend", () => {
+		const { body } = render(SentenceBuilder);
+
+		expect(body).toContain("All units (24)");
+		expect(body).toContain("Grammar tip:");
+		expect(body).toContain("Subject");
+		expect(body).toContain("Location");
+		expect(body).toContain("How to use this workspace");
+	});
+});

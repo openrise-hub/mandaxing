@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CoursePathView from "#lib/components/CoursePathView.svelte";
 	import DailyReviewView from "#lib/components/DailyReviewView.svelte";
 	import GradedReaderView from "#lib/components/GradedReaderView.svelte";
 	import HanziStudioView from "#lib/components/HanziStudioView.svelte";
@@ -12,6 +13,8 @@
 
 {#if appView.current === "dashboard"}
 	<HomeDashboard />
+{:else if appView.current === "course"}
+	<CoursePathView />
 {:else if appView.current === "settings"}
 	<SettingsView />
 {:else if appView.current === "lab"}

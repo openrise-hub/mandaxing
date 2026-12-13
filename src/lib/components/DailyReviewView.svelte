@@ -4,8 +4,10 @@
 	import RatingControlBar from "#lib/components/RatingControlBar.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import SRSCard from "#lib/components/SRSCard.svelte";
+	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import { WORD_BANKS } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { appView } from "#lib/state/app-view.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
 
 	const keyRatings: Record<string, Grade> = {
@@ -73,6 +75,8 @@
 		</span>
 	</SectionHeader>
 
+	<StudyGuideBanner module="review" />
+
 	{#if review.status === "loading"}
 		<p class="mech-card p-4 text-sm font-sans">{t().common.loading}</p>
 	{:else if review.status === "offline"}
@@ -99,6 +103,14 @@
 	{:else}
 		<div class="mech-card p-6 text-center flex flex-col items-center gap-3 max-w-md mx-auto">
 			<p class="text-sm text-ink-muted">{t().srs.emptyState}</p>
+			<button
+				type="button"
+				onclick={() => appView.set("course")}
+				class="mech-btn bg-action text-card px-4 py-2 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+			>
+				<span>{t().srs.openCourseCta}</span>
+				<span aria-hidden="true">→</span>
+			</button>
 		</div>
 	{/if}
 </div>

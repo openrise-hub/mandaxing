@@ -34,6 +34,9 @@ describe("Home Dashboard and View Navigation", () => {
 		expect(body).toContain("aria-labelledby=");
 		expect(body).toContain("aria-describedby=");
 		expect(body).not.toContain('aria-label="Daily Review"');
+		expect(body).toContain("Guided Path");
+		expect(body).toContain("All 8 Units");
+		expect(body).toContain('role="progressbar"');
 	});
 
 	it("renders SettingsView with language toggles and keyboard-reachable backup import", () => {

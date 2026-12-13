@@ -129,6 +129,10 @@ export const es: TranslationSchema = {
 		strokeHintEnd: "Termina al final del trazo",
 		strokeHintDeviation: "Mantente más cerca de la línea guía",
 		unavailable: "Datos del carácter no disponibles",
+		characterPicker: "Índice de caracteres",
+		masteryProgress: "Dominados",
+		allCharacters: "Todos los caracteres",
+		unitCharacters: "Enfoque de unidad",
 	},
 	srs: {
 		title: "Repaso diario",
@@ -152,6 +156,7 @@ export const es: TranslationSchema = {
 		shortcutsHint:
 			"Pulsa 1 a 4 para calificar, Espacio para mostrar la respuesta",
 		allCategories: "Todas las categorías",
+		openCourseCta: "Continuar Ruta Guiada",
 	},
 	backup: {
 		title: "Respaldo de datos",
@@ -224,6 +229,17 @@ export const es: TranslationSchema = {
 		slotNext: "Siguiente",
 		wordsPlaced: "palabras colocadas",
 		tapToPlace: "Toque una palabra abajo para colocarla en la ranura",
+		listenSentence: "Escuchar oración",
+		grammarTip: "Nota de gramática",
+		allUnits: "Todas las unidades",
+		roles: {
+			subject: "Sujeto",
+			time: "Tiempo",
+			location: "Lugar",
+			negation: "Negación / Adv",
+			verb: "Verbo",
+			object: "Objeto",
+		},
 		validation: {
 			empty: "Arrastre o toque palabras para ubicarlas en la ranura",
 			correct: "¡Estructura de oración correcta!",
@@ -254,6 +270,95 @@ export const es: TranslationSchema = {
 		playSentence: "Reproducir audio de la oración",
 		characterLookup: "Clic para ver detalles del carácter",
 		characterFallback: "Carácter",
+		storyPicker: "Elegir lectura",
+		comprehensionTitle: "Comprensión lectora",
+		comprehensionSubtitle: "Comprueba lo que entendiste de esta historia.",
+		comprehensionCorrect: "¡Respuesta correcta!",
+		comprehensionIncorrect: "Prueba con otra opción.",
+	},
+	course: {
+		navLabel: "Curso",
+		title: "Ruta Guiada de Mandarín",
+		subtitle:
+			"Sigue 8 unidades paso a paso (HSK 1+) que combinan gramática, tonos, vocabulario, escritura, sintaxis y lecturas.",
+		bannerLabel: "Ruta Guiada",
+		startCourse: "Empezar Unidad 1",
+		continueStep: "Continuar",
+		viewCourse: "Ver 8 Unidades",
+		unitLabel: "Unidad",
+		stepsCompleted: "pasos",
+		overallProgress: "Progreso del curso",
+		grammarTitle: "Nota Gramatical de la Unidad",
+		markComplete: "Marcar listo",
+		completed: "Listo",
+		openStep: "Practicar",
+		nextStep: "Siguiente paso",
+		backToCourse: "Ruta del Curso",
+		stepLabels: {
+			grammar: "Gramática",
+			tones: "Tonos",
+			vocabulary: "Vocabulario",
+			hanzi: "Hanzi",
+			sentences: "Oraciones",
+			reader: "Lectura",
+		},
+		howItWorks: "Cómo usar este espacio",
+		guides: {
+			lab: {
+				summary:
+					"Entrena tu oído y tu voz con los tonos del mandarín antes de memorizar palabras.",
+				steps: [
+					"Toca cualquier tarjeta de tono (T1-T4, T0) para filtrar sílabas y escuchar audio nativo.",
+					"Cambia a Combinaciones de tonos o Pares mínimos para practicar ritmos reales de dos sílabas.",
+					"Usa Escuchar y Elegir para entrenar el oído, y Hablar y Ajustar para comparar tu curva tonal.",
+				],
+			},
+			studio: {
+				summary:
+					"Aprende la estructura de cada carácter y crea memoria motriz sobre la cuadrícula mǐzìgé.",
+				steps: [
+					"Elige cualquier carácter en el índice de abajo o entra directamente desde una unidad del curso.",
+					"Traza cada línea resaltada de inicio a fin respetando el orden de trazos.",
+					"Revisa el radical (significado) y componente fonético (sonido) para recordar más rápido.",
+				],
+			},
+			sentences: {
+				summary:
+					"Domina el orden del mandarín sin conjugaciones: Sujeto + Tiempo + Lugar + Verbo + Objeto.",
+				steps: [
+					"Lee la oración objetivo y la nota gramatical, luego toca las fichas para ubicarlas.",
+					"Toca una ficha colocada para retirarla o escucha el audio en mandarín.",
+					"Pulsa Verificar Orden para validar tu oración y pasar al siguiente ejercicio.",
+				],
+			},
+			matrix: {
+				summary:
+					"Explora 220 palabras clave de HSK 1+ en 12 categorías con cuatro modos de práctica.",
+				steps: [
+					"Elige una categoría y escucha la pronunciación nativa en Lista de Palabras.",
+					"Cambia de pestaña a Tarjetas, Aprender o Emparejar para practicar recuerdo activo.",
+					"Pulsa Practicar Categoría abajo para repasar ese banco en Repaso Diario.",
+				],
+			},
+			reader: {
+				summary:
+					"Lee historias cortas en mandarín con pinyin alineado, control de velocidad y diccionario al instante.",
+				steps: [
+					"Reproduce cada oración a velocidad 0.75x o 1.0x y muestra el pinyin solo cuando lo necesites.",
+					"Haz clic en cualquier carácter para ver su significado y abrirlo directo en Estudio Hanzi.",
+					"Responde las preguntas de Comprensión lectora al final de cada texto.",
+				],
+			},
+			review: {
+				summary:
+					"La repetición espaciada (FSRS) programa palabras y caracteres justo antes de que los olvides.",
+				steps: [
+					"Intenta recordar pronunciación y significado antes de pulsar Mostrar respuesta (o Espacio).",
+					"Califícate con honestidad del 1 (Otra vez) al 4 (Fácil) para ajustar el intervalo ideal.",
+					"Vuelve cada día o filtra por una categoría específica desde Vocabulario.",
+				],
+			},
+		},
 	},
 	settings: {
 		title: "Ajustes y Datos",

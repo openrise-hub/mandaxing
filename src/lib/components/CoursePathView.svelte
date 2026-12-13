@@ -1,0 +1,304 @@
+<script lang="ts">
+	import {
+		Collapsible,
+		CollapsiblePanel,
+		CollapsibleTrigger,
+	} from "@ui-sdk/svelte/collapsible";
+	import {
+		Progress,
+		ProgressIndicator,
+		ProgressLabel,
+		ProgressTrack,
+	} from "@ui-sdk/svelte/progress";
+	import { onMount } from "svelte";
+	import SectionHeader from "#lib/components/SectionHeader.svelte";
+	import {
+		COURSE_STEP_KINDS,
+		COURSE_UNITS,
+		type CourseStepKind,
+		type CourseUnit,
+	} from "#lib/data/course-units";
+	import { WORD_BANKS } from "#lib/data/word-banks";
+	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { course } from "#lib/state/course.svelte";
+	import { launchCourseStep } from "#lib/state/course-navigation";
+	import { gradedReader } from "#lib/state/graded-reader.svelte";
+
+	const toneAccents = [
+		"var(--color-tone-1)",
+		"var(--color-tone-2-strong)",
+		"var(--color-tone-3)",
+		"var(--color-tone-4)",
+	] as const;
+
+	let selectedUnitId = $state<string>(
+		course.activeStep?.unitId ?? course.nextRecommendedStep.unit.id,
+	);
+
+	let activeUnit = $derived(
+		COURSE_UNITS.find((unit) => unit.id === selectedUnitId) ??
+			(COURSE_UNITS[0] as CourseUnit),
+	);
+
+	onMount(() => {
+		void course.init();
+	});
+
+	function bankLabel(bankKey: string): string {
+		const bank = WORD_BANKS.find((entry) => entry.key === bankKey);
+		if (!bank) return bankKey;
+		const name = i18n.locale === "es" ? bank.labelEs : bank.labelEn;
+		return `${name} (${bank.items.length})`;
+	}
+
+	function passageTitle(passageId: string): string {
+		const passage = gradedReader.passages.find((entry) => entry.id === passageId);
+		if (!passage) return passageId;
+		return `${passage.titleHanzi} (${i18n.locale === "es" ? passage.titleEs : passage.titleEn})`;
+	}
+
+	function stepSummary(unit: CourseUnit, step: CourseStepKind): string {
+		if (step === "grammar") {
+			return i18n.locale === "es" ? unit.grammar.titleEs : unit.grammar.titleEn;
+		}
+		if (step === "tones") {
+			const modeMap = {
+				single: t().navigation.singleTones,
+				pairs: t().navigation.tonePairs,
+				minimal: t().navigation.minimalPairs,
+			};
+			return modeMap[unit.toneMode];
+		}
+		if (step === "vocabulary") {
+			return bankLabel(unit.wordBank);
+		}
+		if (step === "hanzi") {
+			return unit.targetCharacters.join(" ");
+		}
+		if (step === "sentences") {
+			return `${unit.sentenceIds.length} ${t().sentenceBuilder.title}`;
+		}
+		return passageTitle(unit.passageId);
+	}
+
+	function handleOpenStep(unit: CourseUnit, step: CourseStepKind): void {
+		if (step === "grammar") {
+			selectedUnitId = unit.id;
+			void course.markStepComplete(unit.id, "grammar");
+			return;
+		}
+		launchCourseStep(unit, step);
+	}
+</script>
+
+<div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
+	<SectionHeader title={t().course.title} subtitle={t().course.subtitle}>
+		<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold tabular-nums">
+			{course.completedCount} / {course.totalSteps} {t().course.stepsCompleted}
+		</span>
+		<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold bg-card tabular-nums">
+			{course.completionPercent}%
+		</span>
+	</SectionHeader>
+
+	<section class="mech-card p-4 bg-card flex flex-col gap-3">
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<span class="font-display text-xs font-black uppercase tracking-wider text-ink">
+				{t().course.overallProgress}
+			</span>
+			<button
+				type="button"
+				onclick={() =>
+					launchCourseStep(
+						course.nextRecommendedStep.unit,
+						course.nextRecommendedStep.step,
+					)}
+				class="mech-btn bg-action text-card px-3 py-1 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+			>
+				<span>
+					{course.completedCount === 0
+						? t().course.startCourse
+						: `${t().course.continueStep}: ${t().course.unitLabel} ${course.nextRecommendedStep.unit.order}`}
+				</span>
+				<span aria-hidden="true">→</span>
+			</button>
+		</div>
+
+		<Progress
+			value={course.completedCount}
+			max={course.totalSteps}
+			class="flex flex-col gap-1.5"
+		>
+			<ProgressLabel class="sr-only">{t().course.overallProgress}</ProgressLabel>
+			<ProgressTrack class="h-3 w-full bg-panel border border-ink overflow-hidden">
+				<ProgressIndicator
+					class="h-full bg-tone-2-strong transition-[width] duration-200"
+				/>
+			</ProgressTrack>
+		</Progress>
+
+		<fieldset class="flex flex-wrap items-center gap-1.5 pt-1 border-0 p-0 m-0" aria-label={t().course.title}>
+			{#each COURSE_UNITS as unit (unit.id)}
+				{@const done = course.getUnitCompletedCount(unit.id)}
+				{@const isDone = done === COURSE_STEP_KINDS.length}
+				{@const isSelected = unit.id === activeUnit.id}
+				<button
+					type="button"
+					onclick={() => {
+						selectedUnitId = unit.id;
+					}}
+					aria-pressed={isSelected}
+					class="data-pill px-2.5 py-1 text-xs font-mono font-bold cursor-pointer transition-colors tabular-nums {isSelected
+						? 'bg-card text-ink shadow-[2px_2px_0_0_var(--color-ink)]'
+						: isDone
+							? 'bg-success text-card'
+							: 'bg-panel text-ink hover:bg-card'}"
+				>
+					U{unit.order}
+					<span class="ml-1 opacity-80">{done}/6</span>
+				</button>
+			{/each}
+		</fieldset>
+	</section>
+
+	<article
+		class="mech-card p-5 md:p-6 bg-card flex flex-col gap-5 border-l-6"
+		style="border-left-color: {toneAccents[(activeUnit.order - 1) % 4]};"
+	>
+		<div class="flex flex-wrap items-start justify-between gap-3 border-b border-ink/15 pb-4">
+			<div class="flex flex-col gap-1.5">
+				<div class="flex flex-wrap items-center gap-2">
+					<span class="data-pill px-2 py-0.5 text-xs font-mono font-bold bg-ink text-card">
+						{t().course.unitLabel} {String(activeUnit.order).padStart(2, "0")}
+					</span>
+					<span class="data-pill px-2 py-0.5 text-xs font-mono font-bold bg-paper text-ink">
+						{activeUnit.level}
+					</span>
+					<span class="font-mono text-xs text-ink-muted tabular-nums">
+						{course.getUnitCompletedCount(activeUnit.id)} / {COURSE_STEP_KINDS.length} {t().course.stepsCompleted}
+					</span>
+				</div>
+				<h2 class="font-display text-xl md:text-2xl font-black text-ink">
+					{i18n.locale === "es" ? activeUnit.titleEs : activeUnit.titleEn}
+				</h2>
+				<p class="font-sans text-sm text-ink-muted">
+					{i18n.locale === "es" ? activeUnit.goalEs : activeUnit.goalEn}
+				</p>
+			</div>
+		</div>
+
+		<Collapsible defaultOpen class="mech-card bg-paper/70 p-4 flex flex-col gap-3">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<CollapsibleTrigger class="font-display text-sm font-black uppercase tracking-wide text-ink cursor-pointer inline-flex items-center gap-2 text-left">
+					<span class="data-pill px-1.5 py-0.5 text-[11px] bg-tone-1 text-ink font-mono font-bold">
+						01
+					</span>
+					<span>{t().course.grammarTitle}: {i18n.locale === "es" ? activeUnit.grammar.titleEs : activeUnit.grammar.titleEn}</span>
+				</CollapsibleTrigger>
+				<button
+					type="button"
+					onclick={() => void course.toggleStepComplete(activeUnit.id, "grammar")}
+					aria-pressed={course.isStepComplete(activeUnit.id, "grammar")}
+					class="mech-btn px-2.5 py-1 text-xs font-display font-bold cursor-pointer {course.isStepComplete(activeUnit.id, 'grammar')
+						? 'bg-success text-card'
+						: 'bg-card text-ink'}"
+				>
+					{course.isStepComplete(activeUnit.id, "grammar")
+						? `${t().course.completed} ✓`
+						: t().course.markComplete}
+				</button>
+			</div>
+
+			<CollapsiblePanel class="flex flex-col gap-3 pt-2 border-t border-ink/15">
+				<p class="font-sans text-sm text-ink leading-relaxed">
+					{i18n.locale === "es"
+						? activeUnit.grammar.summaryEs
+						: activeUnit.grammar.summaryEn}
+				</p>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+					{#each activeUnit.grammar.examples as example (example.hanzi)}
+						<div class="bg-card border border-ink/25 p-3 flex flex-col gap-1">
+							<p class="font-hanzi text-xl font-bold text-ink">{example.hanzi}</p>
+							<p class="font-mono text-xs font-bold text-tone-2-strong">{example.pinyin}</p>
+							<p class="font-sans text-xs text-ink-muted">
+								{i18n.locale === "es" ? example.es : example.en}
+							</p>
+						</div>
+					{/each}
+				</div>
+			</CollapsiblePanel>
+		</Collapsible>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+			{#each COURSE_STEP_KINDS as step, idx (step)}
+				{@const done = course.isStepComplete(activeUnit.id, step)}
+				<div
+					class="border-[1.5px] border-ink p-3.5 flex items-center justify-between gap-3 {done
+						? 'bg-paper/60'
+						: 'bg-card'}"
+				>
+					<div class="flex items-start gap-3 min-w-0">
+						<button
+							type="button"
+							onclick={() => void course.toggleStepComplete(activeUnit.id, step)}
+							aria-pressed={done}
+							aria-label="{t().course.stepLabels[step]}: {done ? t().course.completed : t().course.markComplete}"
+							class="w-7 h-7 shrink-0 border-[1.5px] border-ink font-mono text-xs font-bold flex items-center justify-center cursor-pointer transition-colors {done
+								? 'bg-success text-card'
+								: 'bg-panel text-ink hover:bg-card'}"
+						>
+							{done ? "✓" : String(idx + 1).padStart(2, "0")}
+						</button>
+						<div class="min-w-0">
+							<h3 class="font-display text-sm font-black text-ink leading-tight">
+								{t().course.stepLabels[step]}
+							</h3>
+							<p class="font-sans text-xs text-ink-muted truncate mt-0.5">
+								{stepSummary(activeUnit, step)}
+							</p>
+						</div>
+					</div>
+					<button
+						type="button"
+						onclick={() => handleOpenStep(activeUnit, step)}
+						class="mech-btn shrink-0 px-3 py-1.5 font-display text-xs font-bold cursor-pointer bg-panel hover:bg-card text-ink inline-flex items-center gap-1"
+					>
+						<span>{step === "grammar" ? t().course.markComplete : t().course.openStep}</span>
+						{#if step !== "grammar"}
+							<span aria-hidden="true">→</span>
+						{/if}
+					</button>
+				</div>
+			{/each}
+		</div>
+	</article>
+
+	<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+		{#each COURSE_UNITS as unit (unit.id)}
+			{@const done = course.getUnitCompletedCount(unit.id)}
+			{@const isSelected = unit.id === activeUnit.id}
+			<button
+				type="button"
+				onclick={() => {
+					selectedUnitId = unit.id;
+				}}
+				class="mech-btn p-3.5 text-left flex flex-col gap-1.5 cursor-pointer border-l-4 {isSelected
+					? 'bg-paper ring-2 ring-action'
+					: 'bg-card'}"
+				style="border-left-color: {toneAccents[(unit.order - 1) % 4]};"
+			>
+				<div class="flex items-center justify-between gap-2">
+					<span class="font-mono text-[11px] font-bold uppercase text-ink-muted">
+						{t().course.unitLabel} {String(unit.order).padStart(2, "0")} · {unit.level}
+					</span>
+					<span class="font-mono text-[11px] font-bold tabular-nums {done === 6 ? 'text-success' : 'text-ink'}">
+						{done}/6
+					</span>
+				</div>
+				<span class="font-display text-sm font-black text-ink leading-snug">
+					{i18n.locale === "es" ? unit.titleEs : unit.titleEn}
+				</span>
+			</button>
+		{/each}
+	</section>
+</div>

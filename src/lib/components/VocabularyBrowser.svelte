@@ -3,6 +3,7 @@
 	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import { onMount } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
+	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import VocabFlashcards from "#lib/components/vocab/VocabFlashcards.svelte";
 	import VocabLearnQuiz from "#lib/components/vocab/VocabLearnQuiz.svelte";
 	import VocabMatchGame from "#lib/components/vocab/VocabMatchGame.svelte";
@@ -53,6 +54,8 @@
 			{wordMatrix.filteredWords.length} {t().matrix.wordsCount}
 		</span>
 	</SectionHeader>
+
+	<StudyGuideBanner module="matrix" stepKind="vocabulary" />
 
 	<Tabs
 		value={currentMode}

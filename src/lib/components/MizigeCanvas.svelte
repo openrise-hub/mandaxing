@@ -102,7 +102,7 @@
 </script>
 
 <div
-	class="mech-card relative aspect-square w-full overflow-hidden bg-card"
+	class="mech-card relative aspect-square w-full max-w-[380px] mx-auto overflow-hidden bg-card"
 	class:border-alert={studio.feedback === "rejected"}
 >
 	<svg

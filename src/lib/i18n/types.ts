@@ -118,6 +118,10 @@ export interface TranslationSchema {
 		strokeHintEnd: string;
 		strokeHintDeviation: string;
 		unavailable: string;
+		characterPicker: string;
+		masteryProgress: string;
+		allCharacters: string;
+		unitCharacters: string;
 	};
 	srs: {
 		title: string;
@@ -139,6 +143,7 @@ export interface TranslationSchema {
 		lessThanAMinute: string;
 		shortcutsHint: string;
 		allCategories: string;
+		openCourseCta: string;
 	};
 	backup: {
 		title: string;
@@ -210,6 +215,17 @@ export interface TranslationSchema {
 		slotNext: string;
 		wordsPlaced: string;
 		tapToPlace: string;
+		listenSentence: string;
+		grammarTip: string;
+		allUnits: string;
+		roles: {
+			subject: string;
+			time: string;
+			location: string;
+			negation: string;
+			verb: string;
+			object: string;
+		};
 		validation: {
 			empty: string;
 			correct: string;
@@ -236,6 +252,46 @@ export interface TranslationSchema {
 		playSentence: string;
 		characterLookup: string;
 		characterFallback: string;
+		storyPicker: string;
+		comprehensionTitle: string;
+		comprehensionSubtitle: string;
+		comprehensionCorrect: string;
+		comprehensionIncorrect: string;
+	};
+	course: {
+		navLabel: string;
+		title: string;
+		subtitle: string;
+		bannerLabel: string;
+		startCourse: string;
+		continueStep: string;
+		viewCourse: string;
+		unitLabel: string;
+		stepsCompleted: string;
+		overallProgress: string;
+		grammarTitle: string;
+		markComplete: string;
+		completed: string;
+		openStep: string;
+		nextStep: string;
+		backToCourse: string;
+		stepLabels: {
+			grammar: string;
+			tones: string;
+			vocabulary: string;
+			hanzi: string;
+			sentences: string;
+			reader: string;
+		};
+		howItWorks: string;
+		guides: {
+			lab: { summary: string; steps: [string, string, string] };
+			studio: { summary: string; steps: [string, string, string] };
+			sentences: { summary: string; steps: [string, string, string] };
+			matrix: { summary: string; steps: [string, string, string] };
+			reader: { summary: string; steps: [string, string, string] };
+			review: { summary: string; steps: [string, string, string] };
+		};
 	};
 	settings: {
 		title: string;

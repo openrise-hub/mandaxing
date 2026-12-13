@@ -2,6 +2,7 @@
 	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import { onDestroy } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
+	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import ToneDictionaryTable from "#lib/components/tone-lab/ToneDictionaryTable.svelte";
 	import ToneGuideCard from "#lib/components/tone-lab/ToneGuideCard.svelte";
 	import ToneListenPickView from "#lib/components/tone-lab/ToneListenPickView.svelte";
@@ -81,6 +82,8 @@
 				{/each}
 			</ToggleGroup>
 		</SectionHeader>
+
+		<StudyGuideBanner module="lab" stepKind="tones" />
 
 		<ToneGuideCard
 			mode={lab.mode}
