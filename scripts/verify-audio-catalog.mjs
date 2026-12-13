@@ -19,6 +19,19 @@ const NEUTRAL_FALLBACK_TONE = {
 	hou: 4,
 	you: 3,
 	shang: 4,
+	zi: 3,
+	ba: 1,
+	huan: 1,
+	shi: 2,
+	fu: 2,
+	yi: 2,
+	liang: 4,
+	si: 1,
+	sheng: 1,
+	ge: 1,
+	jie: 3,
+	di: 4,
+	mei: 4,
 };
 
 function resolveSlug(syllable, tone) {
@@ -48,6 +61,9 @@ const minimal = JSON.parse(
 const passages = JSON.parse(
 	readFileSync(join(dataDir, "graded-passages.json"), "utf8"),
 );
+const sentences = JSON.parse(
+	readFileSync(join(dataDir, "syntax-sentences.json"), "utf8"),
+);
 const banks = [
 	"bank-01-pronouns.json",
 	"bank-02-questions.json",
@@ -57,6 +73,10 @@ const banks = [
 	"bank-06-numbers-classifiers.json",
 	"bank-07-survival-nouns.json",
 	"bank-08-polar-adjectives.json",
+	"bank-09-greetings-social.json",
+	"bank-10-family-people.json",
+	"bank-11-food-drink.json",
+	"bank-12-places-daily-life.json",
 ].flatMap((fileName) =>
 	JSON.parse(readFileSync(join(dataDir, fileName), "utf8")),
 );
@@ -93,6 +113,13 @@ for (const passage of passages) {
 	for (const sentence of passage.sentences) {
 		sentence.syllables.forEach((syllable, index) => {
 			add(syllable, sentence.tones[index], `${passage.id}/${sentence.id}`);
+		});
+	}
+}
+for (const sentence of sentences) {
+	if (Array.isArray(sentence.syllables) && Array.isArray(sentence.tones)) {
+		sentence.syllables.forEach((syllable, index) => {
+			add(syllable, sentence.tones[index], `syntax/${sentence.id}`);
 		});
 	}
 }

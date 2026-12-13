@@ -183,7 +183,7 @@ export const es: TranslationSchema = {
 	},
 	matrix: {
 		title: "Matriz de Vocabulario",
-		subtitle: "Vocabulario esencial en 8 categorías gramaticales",
+		subtitle: "Vocabulario esencial en 12 categorías gramaticales",
 		searchPlaceholder: "Buscar por carácter, pinyin o significado…",
 		practiceCategory: "Practicar Categoría",
 		wordsCount: "palabras en categoría",

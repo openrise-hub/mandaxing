@@ -11,14 +11,20 @@
 			{
 				"character": "今",
 				"radical": "人",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "天",
 				"radical": "大",
-				"radicalMeaning": { "en": "big", "es": "grande" },
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -36,14 +42,20 @@
 			{
 				"character": "昨",
 				"radical": "日",
-				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"radicalMeaning": {
+					"en": "sun",
+					"es": "sol"
+				},
 				"phonetic": "乍",
 				"phoneticHint": "zhà"
 			},
 			{
 				"character": "天",
 				"radical": "大",
-				"radicalMeaning": { "en": "big", "es": "grande" },
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -61,14 +73,20 @@
 			{
 				"character": "明",
 				"radical": "日",
-				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"radicalMeaning": {
+					"en": "sun",
+					"es": "sol"
+				},
 				"phonetic": "月",
 				"phoneticHint": "yuè"
 			},
 			{
 				"character": "天",
 				"radical": "大",
-				"radicalMeaning": { "en": "big", "es": "grande" },
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -86,14 +104,20 @@
 			{
 				"character": "现",
 				"radical": "王",
-				"radicalMeaning": { "en": "jade/king", "es": "jade/rey" },
+				"radicalMeaning": {
+					"en": "jade/king",
+					"es": "jade/rey"
+				},
 				"phonetic": "见",
 				"phoneticHint": "jiàn"
 			},
 			{
 				"character": "在",
 				"radical": "土",
-				"radicalMeaning": { "en": "earth", "es": "tierra" },
+				"radicalMeaning": {
+					"en": "earth",
+					"es": "tierra"
+				},
 				"phonetic": "才",
 				"phoneticHint": "cái"
 			}
@@ -111,14 +135,20 @@
 			{
 				"character": "这",
 				"radical": "辶",
-				"radicalMeaning": { "en": "walk", "es": "caminar" },
+				"radicalMeaning": {
+					"en": "walk",
+					"es": "caminar"
+				},
 				"phonetic": "文",
 				"phoneticHint": "wén"
 			},
 			{
 				"character": "里",
 				"radical": "里",
-				"radicalMeaning": { "en": "village", "es": "aldea" },
+				"radicalMeaning": {
+					"en": "village",
+					"es": "aldea"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -136,14 +166,20 @@
 			{
 				"character": "那",
 				"radical": "阝",
-				"radicalMeaning": { "en": "city", "es": "ciudad" },
+				"radicalMeaning": {
+					"en": "city",
+					"es": "ciudad"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "里",
 				"radical": "里",
-				"radicalMeaning": { "en": "village", "es": "aldea" },
+				"radicalMeaning": {
+					"en": "village",
+					"es": "aldea"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -161,7 +197,10 @@
 			{
 				"character": "上",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -179,7 +218,312 @@
 			{
 				"character": "下",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_nian",
+		"characters": "年",
+		"pinyin": "nián",
+		"syllables": ["nian"],
+		"tones": [2],
+		"en": "Year",
+		"es": "Año",
+		"breakdown": [
+			{
+				"character": "年",
+				"radical": "干",
+				"radicalMeaning": {
+					"en": "harvest/year",
+					"es": "cosecha/año"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_yue",
+		"characters": "月",
+		"pinyin": "yuè",
+		"syllables": ["yue"],
+		"tones": [4],
+		"en": "Month, moon",
+		"es": "Mes, luna",
+		"breakdown": [
+			{
+				"character": "月",
+				"radical": "月",
+				"radicalMeaning": {
+					"en": "moon/month",
+					"es": "luna/mes"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_ri",
+		"characters": "日",
+		"pinyin": "rì",
+		"syllables": ["ri"],
+		"tones": [4],
+		"en": "Day, date, sun",
+		"es": "Día, fecha, sol",
+		"breakdown": [
+			{
+				"character": "日",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/day",
+					"es": "sol/día"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_xingqi",
+		"characters": "星期",
+		"pinyin": "xīngqī",
+		"syllables": ["xing", "qi"],
+		"tones": [1, 1],
+		"en": "Week",
+		"es": "Semana",
+		"breakdown": [
+			{
+				"character": "星",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/star",
+					"es": "sol/estrella"
+				},
+				"phonetic": "生",
+				"phoneticHint": "shēng"
+			},
+			{
+				"character": "期",
+				"radical": "月",
+				"radicalMeaning": {
+					"en": "moon/period",
+					"es": "luna/periodo"
+				},
+				"phonetic": "其",
+				"phoneticHint": "qí"
+			}
+		]
+	},
+	{
+		"id": "wb5_dian",
+		"characters": "点",
+		"pinyin": "diǎn",
+		"syllables": ["dian"],
+		"tones": [3],
+		"en": "O'clock, point",
+		"es": "Hora (en punto), punto",
+		"breakdown": [
+			{
+				"character": "点",
+				"radical": "灬",
+				"radicalMeaning": {
+					"en": "fire/dot",
+					"es": "fuego/punto"
+				},
+				"phonetic": "占",
+				"phoneticHint": "zhàn"
+			}
+		]
+	},
+	{
+		"id": "wb5_fenzhong",
+		"characters": "分钟",
+		"pinyin": "fēnzhōng",
+		"syllables": ["fen", "zhong"],
+		"tones": [1, 1],
+		"en": "Minute",
+		"es": "Minuto",
+		"breakdown": [
+			{
+				"character": "分",
+				"radical": "刀",
+				"radicalMeaning": {
+					"en": "knife/divide",
+					"es": "cuchillo/dividir"
+				},
+				"phonetic": "八",
+				"phoneticHint": "bā"
+			},
+			{
+				"character": "钟",
+				"radical": "钅",
+				"radicalMeaning": {
+					"en": "metal/bell",
+					"es": "metal/campana"
+				},
+				"phonetic": "中",
+				"phoneticHint": "zhōng"
+			}
+		]
+	},
+	{
+		"id": "wb5_zaoshang",
+		"characters": "早上",
+		"pinyin": "zǎoshang",
+		"syllables": ["zao", "shang"],
+		"tones": [3, 0],
+		"en": "Morning",
+		"es": "Mañana (temprano)",
+		"breakdown": [
+			{
+				"character": "早",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/early",
+					"es": "sol/temprano"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "上",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "above",
+					"es": "arriba"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_zhongwu",
+		"characters": "中午",
+		"pinyin": "zhōngwǔ",
+		"syllables": ["zhong", "wu"],
+		"tones": [1, 3],
+		"en": "Noon, midday",
+		"es": "Mediodía",
+		"breakdown": [
+			{
+				"character": "中",
+				"radical": "丨",
+				"radicalMeaning": {
+					"en": "center",
+					"es": "centro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "午",
+				"radical": "十",
+				"radicalMeaning": {
+					"en": "noon",
+					"es": "mediodía"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_wanshang",
+		"characters": "晚上",
+		"pinyin": "wǎnshang",
+		"syllables": ["wan", "shang"],
+		"tones": [3, 0],
+		"en": "Evening, night",
+		"es": "Noche, tarde",
+		"breakdown": [
+			{
+				"character": "晚",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/late",
+					"es": "sol/tarde"
+				},
+				"phonetic": "免",
+				"phoneticHint": "miǎn"
+			},
+			{
+				"character": "上",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "above",
+					"es": "arriba"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_qian",
+		"characters": "前",
+		"pinyin": "qián",
+		"syllables": ["qian"],
+		"tones": [2],
+		"en": "Front, before",
+		"es": "Delante, antes",
+		"breakdown": [
+			{
+				"character": "前",
+				"radical": "刂",
+				"radicalMeaning": {
+					"en": "knife/front",
+					"es": "cuchillo/delante"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_hou",
+		"characters": "后",
+		"pinyin": "hòu",
+		"syllables": ["hou"],
+		"tones": [4],
+		"en": "Back, after",
+		"es": "Detrás, después",
+		"breakdown": [
+			{
+				"character": "后",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth/behind",
+					"es": "boca/detrás"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb5_li",
+		"characters": "里",
+		"pinyin": "lǐ",
+		"syllables": ["li"],
+		"tones": [3],
+		"en": "Inside, in",
+		"es": "Dentro, en",
+		"breakdown": [
+			{
+				"character": "里",
+				"radical": "里",
+				"radicalMeaning": {
+					"en": "village/inside",
+					"es": "pueblo/dentro"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}

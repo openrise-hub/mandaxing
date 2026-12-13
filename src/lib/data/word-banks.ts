@@ -6,6 +6,10 @@ import bank05 from "#lib/data/bank-05-space-time.json";
 import bank06 from "#lib/data/bank-06-numbers-classifiers.json";
 import bank07 from "#lib/data/bank-07-survival-nouns.json";
 import bank08 from "#lib/data/bank-08-polar-adjectives.json";
+import bank09 from "#lib/data/bank-09-greetings-social.json";
+import bank10 from "#lib/data/bank-10-family-people.json";
+import bank11 from "#lib/data/bank-11-food-drink.json";
+import bank12 from "#lib/data/bank-12-places-daily-life.json";
 import gradedPassages from "#lib/data/graded-passages.json";
 import type {
 	ComponentBreakdown,
@@ -21,7 +25,11 @@ export type WordCategory =
 	| "spacetime"
 	| "numbers"
 	| "nouns"
-	| "adjectives";
+	| "adjectives"
+	| "greetings"
+	| "family"
+	| "food"
+	| "places";
 
 export type AnyWordBankItem = WordBankItem | WordBankEntry;
 
@@ -104,6 +112,34 @@ export const WORD_BANKS: readonly WordBankDefinition[] = [
 		labelEn: "Adjectives",
 		labelEs: "Adjetivos",
 		items: bank08 as WordBankEntry[],
+	},
+	{
+		key: "greetings",
+		fileName: "bank-09-greetings-social.json",
+		labelEn: "Greetings",
+		labelEs: "Saludos",
+		items: bank09 as WordBankEntry[],
+	},
+	{
+		key: "family",
+		fileName: "bank-10-family-people.json",
+		labelEn: "Family and People",
+		labelEs: "Familia y Personas",
+		items: bank10 as WordBankEntry[],
+	},
+	{
+		key: "food",
+		fileName: "bank-11-food-drink.json",
+		labelEn: "Food and Drink",
+		labelEs: "Comida y Bebida",
+		items: bank11 as WordBankEntry[],
+	},
+	{
+		key: "places",
+		fileName: "bank-12-places-daily-life.json",
+		labelEn: "Places and Travel",
+		labelEs: "Lugares y Viajes",
+		items: bank12 as WordBankEntry[],
 	},
 ];
 

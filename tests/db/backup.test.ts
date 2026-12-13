@@ -119,6 +119,7 @@ describe("backup round trip", () => {
 			cards: 1,
 			reviews: 1,
 			characterMastery: 1,
+			lessonProgress: 0,
 		});
 		const cards = await db.cards.toArray();
 		expect(cards.length).toBe(1);

@@ -11,7 +11,10 @@
 			{
 				"character": "不",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -29,7 +32,10 @@
 			{
 				"character": "没",
 				"radical": "氵",
-				"radicalMeaning": { "en": "water", "es": "agua" },
+				"radicalMeaning": {
+					"en": "water",
+					"es": "agua"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -47,7 +53,10 @@
 			{
 				"character": "和",
 				"radical": "禾",
-				"radicalMeaning": { "en": "grain", "es": "grano" },
+				"radicalMeaning": {
+					"en": "grain",
+					"es": "grano"
+				},
 				"phonetic": "口",
 				"phoneticHint": "kǒu"
 			}
@@ -65,7 +74,10 @@
 			{
 				"character": "的",
 				"radical": "白",
-				"radicalMeaning": { "en": "white", "es": "blanco" },
+				"radicalMeaning": {
+					"en": "white",
+					"es": "blanco"
+				},
 				"phonetic": "勺",
 				"phoneticHint": "sháo"
 			}
@@ -83,7 +95,10 @@
 			{
 				"character": "也",
 				"radical": "乛",
-				"radicalMeaning": { "en": "hook stroke", "es": "gancho" },
+				"radicalMeaning": {
+					"en": "hook stroke",
+					"es": "gancho"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -101,9 +116,272 @@
 			{
 				"character": "都",
 				"radical": "阝",
-				"radicalMeaning": { "en": "city", "es": "ciudad" },
+				"radicalMeaning": {
+					"en": "city",
+					"es": "ciudad"
+				},
 				"phonetic": "者",
 				"phoneticHint": "zhě"
+			}
+		]
+	},
+	{
+		"id": "wb4_hen",
+		"characters": "很",
+		"pinyin": "hěn",
+		"syllables": ["hen"],
+		"tones": [3],
+		"en": "Very",
+		"es": "Muy",
+		"breakdown": [
+			{
+				"character": "很",
+				"radical": "彳",
+				"radicalMeaning": {
+					"en": "step",
+					"es": "paso"
+				},
+				"phonetic": "艮",
+				"phoneticHint": "gèn"
+			}
+		]
+	},
+	{
+		"id": "wb4_tai",
+		"characters": "太",
+		"pinyin": "tài",
+		"syllables": ["tai"],
+		"tones": [4],
+		"en": "Too, extremely",
+		"es": "Demasiado",
+		"breakdown": [
+			{
+				"character": "太",
+				"radical": "大",
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_zhen",
+		"characters": "真",
+		"pinyin": "zhēn",
+		"syllables": ["zhen"],
+		"tones": [1],
+		"en": "Really, truly",
+		"es": "Realmente, de verdad",
+		"breakdown": [
+			{
+				"character": "真",
+				"radical": "目",
+				"radicalMeaning": {
+					"en": "eye/truth",
+					"es": "ojo/verdad"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_le",
+		"characters": "了",
+		"pinyin": "le",
+		"syllables": ["le"],
+		"tones": [0],
+		"en": "Completion or change particle",
+		"es": "Partícula de acción completada",
+		"breakdown": [
+			{
+				"character": "了",
+				"radical": "亅",
+				"radicalMeaning": {
+					"en": "hook",
+					"es": "gancho"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_ba",
+		"characters": "吧",
+		"pinyin": "ba",
+		"syllables": ["ba"],
+		"tones": [0],
+		"en": "Suggestion particle",
+		"es": "Partícula de sugerencia",
+		"breakdown": [
+			{
+				"character": "吧",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "巴",
+				"phoneticHint": "bā"
+			}
+		]
+	},
+	{
+		"id": "wb4_yinwei",
+		"characters": "因为",
+		"pinyin": "yīnwèi",
+		"syllables": ["yin", "wei"],
+		"tones": [1, 4],
+		"en": "Because",
+		"es": "Porque",
+		"breakdown": [
+			{
+				"character": "因",
+				"radical": "囗",
+				"radicalMeaning": {
+					"en": "enclosure",
+					"es": "recinto"
+				},
+				"phonetic": "大",
+				"phoneticHint": "dà"
+			},
+			{
+				"character": "为",
+				"radical": "丶",
+				"radicalMeaning": {
+					"en": "dot/act",
+					"es": "punto/hacer"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_suoyi",
+		"characters": "所以",
+		"pinyin": "suǒyǐ",
+		"syllables": ["suo", "yi"],
+		"tones": [3, 3],
+		"en": "Therefore, so",
+		"es": "Por eso, así que",
+		"breakdown": [
+			{
+				"character": "所",
+				"radical": "户",
+				"radicalMeaning": {
+					"en": "door",
+					"es": "puerta"
+				},
+				"phonetic": "斤",
+				"phoneticHint": "jīn"
+			},
+			{
+				"character": "以",
+				"radical": "人",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_danshi",
+		"characters": "但是",
+		"pinyin": "dànshì",
+		"syllables": ["dan", "shi"],
+		"tones": [4, 4],
+		"en": "But, however",
+		"es": "Pero, sin embargo",
+		"breakdown": [
+			{
+				"character": "但",
+				"radical": "亻",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "旦",
+				"phoneticHint": "dàn"
+			},
+			{
+				"character": "是",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun",
+					"es": "sol"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_ruguo",
+		"characters": "如果",
+		"pinyin": "rúguǒ",
+		"syllables": ["ru", "guo"],
+		"tones": [2, 3],
+		"en": "If",
+		"es": "Si (condicional)",
+		"breakdown": [
+			{
+				"character": "如",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "口",
+				"phoneticHint": "kǒu"
+			},
+			{
+				"character": "果",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "tree/fruit",
+					"es": "árbol/fruto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb4_yiqi",
+		"characters": "一起",
+		"pinyin": "yìqǐ",
+		"syllables": ["yi", "qi"],
+		"tones": [4, 3],
+		"en": "Together",
+		"es": "Juntos",
+		"breakdown": [
+			{
+				"character": "一",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "起",
+				"radical": "走",
+				"radicalMeaning": {
+					"en": "walk/rise",
+					"es": "caminar/levantar"
+				},
+				"phonetic": "己",
+				"phoneticHint": "jǐ"
 			}
 		]
 	}
