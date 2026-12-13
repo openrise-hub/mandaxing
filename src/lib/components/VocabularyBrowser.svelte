@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/svelte/tabs";
+	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import { onMount } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import VocabFlashcards from "#lib/components/vocab/VocabFlashcards.svelte";
@@ -19,6 +21,24 @@
 		{ key: "match", labelKey: "match" },
 	] as const;
 
+	function handleModeChange(value: string | null): void {
+		if (
+			value === "word-list" ||
+			value === "flashcards" ||
+			value === "learn" ||
+			value === "match"
+		) {
+			currentMode = value;
+		}
+	}
+
+	function handleCategoryChange(values: string[]): void {
+		const match = CATEGORIES.find((cat) => cat.key === values[0]);
+		if (match) {
+			wordMatrix.selectedCategory = match.key;
+		}
+	}
+
 	onMount(() => {
 		void wordMatrix.loadStability();
 	});
@@ -34,71 +54,81 @@
 		</span>
 	</SectionHeader>
 
-	<div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-3">
-		<div class="flex items-center gap-2" role="tablist" aria-label={t().matrix.title}>
-			{#each modes as mode (mode.key)}
-				<button
-					type="button"
-					role="tab"
-					class="data-pill px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-					class:bg-card={currentMode === mode.key}
-					class:text-ink={currentMode === mode.key}
-					class:shadow-[2px_2px_0px_#1E1B18]={currentMode === mode.key}
-					aria-selected={currentMode === mode.key}
-					onclick={() => { currentMode = mode.key; }}
-				>
-					{t().matrix[mode.labelKey]}
-				</button>
-			{/each}
-		</div>
-
-		<div class="flex items-center gap-2">
-			<div role="status" aria-live="polite">
-				{#if wordMatrix.audioUnavailableId}
-					<span class="data-pill bg-alert px-2 py-0.5 text-xs font-bold text-card">
-						{t().common.audioUnavailable}
-					</span>
-				{/if}
-			</div>
-			<span class="font-mono text-xs text-ink-muted tabular-nums">
-				{wordMatrix.activeCategory.items.length} {t().matrix.wordsCount}
-			</span>
-		</div>
-	</div>
-
-	<fieldset class="flex flex-wrap items-center gap-2 border-0 p-0 m-0" aria-label={t().matrix.title}>
-		{#each CATEGORIES as cat (cat.key)}
-			<button
-				type="button"
-				class="data-pill px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-				class:bg-card={wordMatrix.selectedCategory === cat.key}
-				class:text-ink={wordMatrix.selectedCategory === cat.key}
-				class:shadow-[2px_2px_0px_#1E1B18]={wordMatrix.selectedCategory === cat.key}
-				aria-pressed={wordMatrix.selectedCategory === cat.key}
-				onclick={() => { wordMatrix.selectedCategory = cat.key; }}
+	<Tabs
+		value={currentMode}
+		onValueChange={handleModeChange}
+		class="flex flex-col gap-6"
+	>
+		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink/15 pb-3">
+			<TabsList
+				aria-label={t().matrix.title}
+				class="flex flex-wrap items-center gap-2"
 			>
-				{i18n.current === "es" ? cat.labelEs : cat.labelEn}
-				<span class="ml-1 opacity-60 font-mono tabular-nums">({cat.items.length})</span>
-			</button>
-		{/each}
-	</fieldset>
+				{#each modes as mode (mode.key)}
+					<TabsTab
+						value={mode.key}
+						class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-selected:bg-card data-selected:text-ink data-selected:shadow-[2px_2px_0px_#1E1B18]"
+					>
+						{t().matrix[mode.labelKey]}
+					</TabsTab>
+				{/each}
+			</TabsList>
 
-	{#if currentMode === "word-list"}
-		<VocabWordList />
-	{:else if currentMode === "flashcards"}
-		<VocabFlashcards
-			items={wordMatrix.activeCategory.items}
-			categoryKey={wordMatrix.selectedCategory}
-		/>
-	{:else if currentMode === "learn"}
-		<VocabLearnQuiz
-			items={wordMatrix.activeCategory.items}
-			categoryKey={wordMatrix.selectedCategory}
-		/>
-	{:else}
-		<VocabMatchGame
-			items={wordMatrix.activeCategory.items}
-			categoryKey={wordMatrix.selectedCategory}
-		/>
-	{/if}
+			<div class="flex items-center gap-2">
+				<div role="status" aria-live="polite">
+					{#if wordMatrix.audioUnavailableId}
+						<span class="data-pill bg-alert px-2 py-0.5 text-xs font-bold text-card">
+							{t().common.audioUnavailable}
+						</span>
+					{/if}
+				</div>
+				<span class="font-mono text-xs text-ink-muted tabular-nums">
+					{wordMatrix.activeCategory.items.length} {t().matrix.wordsCount}
+				</span>
+			</div>
+		</div>
+
+		<ToggleGroup
+			deselectable={false}
+			value={[wordMatrix.selectedCategory]}
+			onValueChange={handleCategoryChange}
+			aria-label={t().matrix.title}
+			class="flex flex-wrap items-center gap-2"
+		>
+			{#each CATEGORIES as cat (cat.key)}
+				<Toggle
+					value={cat.key}
+					class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+				>
+					{i18n.current === "es" ? cat.labelEs : cat.labelEn}
+					<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
+				</Toggle>
+			{/each}
+		</ToggleGroup>
+
+		<TabsPanel value="word-list" class="flex flex-col gap-6">
+			<VocabWordList />
+		</TabsPanel>
+
+		<TabsPanel value="flashcards">
+			<VocabFlashcards
+				items={wordMatrix.activeCategory.items}
+				categoryKey={wordMatrix.selectedCategory}
+			/>
+		</TabsPanel>
+
+		<TabsPanel value="learn">
+			<VocabLearnQuiz
+				items={wordMatrix.activeCategory.items}
+				categoryKey={wordMatrix.selectedCategory}
+			/>
+		</TabsPanel>
+
+		<TabsPanel value="match">
+			<VocabMatchGame
+				items={wordMatrix.activeCategory.items}
+				categoryKey={wordMatrix.selectedCategory}
+			/>
+		</TabsPanel>
+	</Tabs>
 </div>

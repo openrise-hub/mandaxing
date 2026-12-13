@@ -178,6 +178,12 @@ importers:
       '@fontsource/dm-mono':
         specifier: 5.3.1
         version: 5.3.1
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.25
+        version: 0.1.0-beta.25
+      '@ui-sdk/svelte':
+        specifier: 0.1.0-beta.25
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)
       dexie:
         specifier: 4.4.7
         version: 4.4.7
@@ -699,6 +705,15 @@ packages:
 
   '@types/node@26.6.5':
     resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
+
+  '@ui-sdk/core@0.1.0-beta.25':
+    resolution: {integrity: sha512-hKF2mFYdD+nzW8j6M38wXeLPWz/EP1D3DsoXN0XEjnRxTXNgTJvoAiL+MOl7xoqMPqMGQAeKx2shNeRB0xh7yg==}
+
+  '@ui-sdk/svelte@0.1.0-beta.25':
+    resolution: {integrity: sha512-fqzDbWSZOjIqOz/bEMKee1BI2Ocsa/7/QTmBOdTYgg6EYjtgHvrrqeSBr6abRxOCLTfpk6DLM+X2BE5vGTqBmg==}
+    peerDependencies:
+      '@ui-sdk/core': ^0.1.0-beta.25
+      svelte: '>=5.33'
 
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
@@ -1692,6 +1707,13 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
     optional: true
+
+  '@ui-sdk/core@0.1.0-beta.25': {}
+
+  '@ui-sdk/svelte@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.25
+      svelte: 5.60.2
 
   '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:

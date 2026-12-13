@@ -36,6 +36,7 @@ export const en: TranslationSchema = {
 		micDenied: "Microphone access denied",
 		micUnavailable: "Microphone unavailable",
 		listeningPadTitle: "Ear Training",
+		pitchCanvasLabel: "Pitch contour graph comparing reference and voice pitch",
 		pitchAnchors: {
 			high: "High",
 			low: "Low",
@@ -156,6 +157,11 @@ export const en: TranslationSchema = {
 		importSuccess: "Backup restored",
 		importError: "Backup rejected: the file is not valid",
 		exportError: "Export failed",
+		confirmTitle: "Replace local study data?",
+		confirmDescription:
+			"Importing this backup will overwrite your review history, mastered characters, and preferences on this device.",
+		confirmAction: "Replace data",
+		cancelAction: "Cancel",
 	},
 	dashboard: {
 		tonesTitle: "Tones",

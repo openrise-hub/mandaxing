@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("exports a JSON backup and restores it", async ({ page }) => {
+test("exports a JSON backup, confirms overwrite, and restores it", async ({
+	page,
+}) => {
 	await page.goto("/");
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
 	await expect(page.getByText("Due now: 20")).toBeVisible();
@@ -36,7 +38,25 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 	await expect(page.getByText("Due now: 17")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
+	const importButton = page.getByRole("button", { name: "Import JSON" });
+	await expect(importButton).toBeVisible();
+	await importButton.focus();
+	await expect(importButton).toBeFocused();
+
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
+	const dialog = page.getByRole("alertdialog");
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Cancel" }).click();
+	await expect(dialog).not.toBeVisible();
+
+	await page.getByRole("button", { name: "Mandaxing" }).click();
+	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
+	await expect(page.getByText("Due now: 17")).toBeVisible();
+
+	await page.getByRole("button", { name: "Settings and Data" }).click();
+	await page.locator('input[type="file"]').setInputFiles(exportPath);
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Replace data" }).click();
 	await expect(page.getByText("Backup restored")).toBeVisible();
 
 	await page.getByRole("button", { name: "Mandaxing" }).click();

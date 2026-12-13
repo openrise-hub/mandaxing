@@ -1,3 +1,4 @@
+import { render } from "svelte/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import CharacterPopover from "#lib/components/CharacterPopover.svelte";
 import GradedReaderView from "#lib/components/GradedReaderView.svelte";
@@ -11,9 +12,37 @@ describe("Graded Reader workspace and character lookup", () => {
 		gradedReader.setSpeed(1.0);
 	});
 
-	it("exports GradedReaderView and CharacterPopover", () => {
-		expect(GradedReaderView).toBeDefined();
-		expect(CharacterPopover).toBeDefined();
+	it("renders GradedReaderView with speed toggle group, pinyin toggle, and popover triggers", () => {
+		const { body } = render(GradedReaderView);
+		expect(body).toContain("我的朋友");
+		expect(body).toContain("HSK 1");
+		expect(body).toContain('data-slot="toggle-group"');
+		expect(body).toContain("0.75x");
+		expect(body).toContain("1.0x");
+		expect(body).toContain("Show Pinyin");
+		expect(body).toContain('data-slot="popover-trigger"');
+	});
+
+	it("renders CharacterPopover dialog with accessible title, contrast pinyin, and studio link", () => {
+		const { body } = render(CharacterPopover, {
+			props: {
+				standalone: true,
+				lookup: {
+					character: "水",
+					pinyin: "shuǐ",
+					en: "Water",
+					es: "Agua",
+				},
+			},
+		});
+
+		expect(body).toContain('data-slot="popover-content"');
+		expect(body).toContain('role="dialog"');
+		expect(body).toContain("水");
+		expect(body).toContain("shuǐ");
+		expect(body).toContain("text-tone-2-strong");
+		expect(body).toContain("Water");
+		expect(body).toContain("Trace in Hanzi Studio");
 	});
 
 	it("initializes with populated passages and sentence records", () => {

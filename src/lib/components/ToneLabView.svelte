@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
 	import { onDestroy } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import ToneDictionaryTable from "#lib/components/tone-lab/ToneDictionaryTable.svelte";
@@ -6,7 +7,7 @@
 	import ToneListenPickView from "#lib/components/tone-lab/ToneListenPickView.svelte";
 	import ToneSpeakMatchView from "#lib/components/tone-lab/ToneSpeakMatchView.svelte";
 	import { t } from "#lib/i18n/index.svelte";
-	import { lab } from "#lib/state/tone-lab.svelte";
+	import { type LabMode, lab } from "#lib/state/tone-lab.svelte";
 
 	type ViewMode = "dictionary" | "listen-pick" | "speak-match";
 
@@ -27,6 +28,13 @@
 		void lab.mode;
 		selectedToneFilter = null;
 	});
+
+	function handleModeChange(values: string[]): void {
+		const next = values[0];
+		if (next === "single" || next === "pairs" || next === "minimal") {
+			lab.setMode(next as LabMode);
+		}
+	}
 
 	function toggleToneFilter(tone: number): void {
 		selectedToneFilter = selectedToneFilter === tone ? null : tone;
@@ -56,19 +64,22 @@
 <div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
 	{#if viewMode === "dictionary"}
 		<SectionHeader title={t().toneLab.title} subtitle={t().toneLab.subtitle}>
-			{#each modes as mode (mode.key)}
-				<button
-					type="button"
-					class="data-pill px-3 py-1.5 text-xs font-bold transition-all cursor-pointer"
-					class:bg-card={lab.mode === mode.key}
-					class:text-ink={lab.mode === mode.key}
-					class:shadow-[2px_2px_0px_#1E1B18]={lab.mode === mode.key}
-					aria-pressed={lab.mode === mode.key}
-					onclick={() => lab.setMode(mode.key)}
-				>
-					{t().navigation[mode.label]}
-				</button>
-			{/each}
+			<ToggleGroup
+				deselectable={false}
+				value={[lab.mode]}
+				onValueChange={handleModeChange}
+				aria-label={t().toneLab.title}
+				class="flex flex-wrap items-center gap-2"
+			>
+				{#each modes as mode (mode.key)}
+					<Toggle
+						value={mode.key}
+						class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+					>
+						{t().navigation[mode.label]}
+					</Toggle>
+				{/each}
+			</ToggleGroup>
 		</SectionHeader>
 
 		<ToneGuideCard
@@ -81,16 +92,16 @@
 			<button
 				type="button"
 				onclick={startListenPick}
-				class="mech-btn p-5 text-left flex flex-col gap-2.5 cursor-pointer group bg-card border-l-6 border-l-tone-1 hover:border-tone-1 transition-all"
+				class="mech-btn p-5 text-left flex flex-col gap-2.5 cursor-pointer group bg-card border-l-6 border-l-tone-1 hover:border-tone-1"
 			>
 				<div class="flex items-center justify-between">
-					<div class="flex items-center gap-2 text-tone-1 font-display text-xs font-bold">
-						<svg class="w-5 h-5 text-tone-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<div class="flex items-center gap-2 text-tone-1-text font-display text-xs font-bold">
+						<svg class="w-5 h-5 text-tone-1-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M3 18v-6a9 9 0 0 1 18 0v6" />
 							<path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
 						</svg>
 					</div>
-					<span class="font-display text-base font-bold text-tone-1 opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all" aria-hidden="true">
+					<span class="font-display text-base font-bold text-tone-1-text group-hover:translate-x-1 transition-transform" aria-hidden="true">
 						→
 					</span>
 				</div>
@@ -105,7 +116,7 @@
 			<button
 				type="button"
 				onclick={startSpeakMatch}
-				class="mech-btn p-5 text-left flex flex-col gap-2.5 cursor-pointer group bg-card border-l-6 border-l-action hover:border-action transition-all"
+				class="mech-btn p-5 text-left flex flex-col gap-2.5 cursor-pointer group bg-card border-l-6 border-l-action hover:border-action"
 			>
 				<div class="flex items-center justify-between">
 					<div class="flex items-center gap-2 text-action font-display text-xs font-bold">
@@ -116,7 +127,7 @@
 							<line x1="8" y1="23" x2="16" y2="23" />
 						</svg>
 					</div>
-					<span class="font-display text-base font-bold text-action opacity-80 group-hover:opacity-100 group-hover:translate-x-1 transition-all" aria-hidden="true">
+					<span class="font-display text-base font-bold text-action group-hover:translate-x-1 transition-transform" aria-hidden="true">
 						→
 					</span>
 				</div>

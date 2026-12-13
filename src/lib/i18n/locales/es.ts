@@ -36,6 +36,8 @@ export const es: TranslationSchema = {
 		micDenied: "Permiso de micrófono denegado",
 		micUnavailable: "Micrófono no disponible",
 		listeningPadTitle: "Entrena tu oído",
+		pitchCanvasLabel:
+			"Gráfico de contorno tonal comparando la referencia con tu voz",
 		pitchAnchors: {
 			high: "Agudo",
 			low: "Grave",
@@ -158,6 +160,11 @@ export const es: TranslationSchema = {
 		importSuccess: "Respaldo restaurado",
 		importError: "Respaldo rechazado: el archivo no es válido",
 		exportError: "La exportación falló",
+		confirmTitle: "¿Reemplazar los datos locales?",
+		confirmDescription:
+			"Importar este respaldo sobrescribirá tu historial de repaso, caracteres dominados y preferencias en este dispositivo.",
+		confirmAction: "Reemplazar datos",
+		cancelAction: "Cancelar",
 	},
 	dashboard: {
 		tonesTitle: "Tonos",

@@ -1,3 +1,4 @@
+import { render } from "svelte/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import HomeDashboard from "#lib/components/HomeDashboard.svelte";
 import SettingsView from "#lib/components/SettingsView.svelte";
@@ -8,9 +9,40 @@ describe("Home Dashboard and View Navigation", () => {
 		appView.set("dashboard");
 	});
 
-	it("exports HomeDashboard and SettingsView components", () => {
-		expect(HomeDashboard).toBeDefined();
-		expect(SettingsView).toBeDefined();
+	it("renders all six study modules with subtitles and accessible relationships", () => {
+		const { body } = render(HomeDashboard);
+		for (const title of [
+			"Daily Review",
+			"Tones",
+			"Hanzi",
+			"Sentences",
+			"Vocabulary",
+			"Graded Reader",
+		]) {
+			expect(body).toContain(title);
+		}
+		for (const subtitle of [
+			"Spaced Repetition",
+			"Pitch and Pronunciation",
+			"Character Stroke Writing",
+			"Syntax Assembly",
+			"Core Word Banks",
+			"Synchronized Audio Texts",
+		]) {
+			expect(body).toContain(subtitle);
+		}
+		expect(body).toContain("aria-labelledby=");
+		expect(body).toContain("aria-describedby=");
+		expect(body).not.toContain('aria-label="Daily Review"');
+	});
+
+	it("renders SettingsView with language toggles and keyboard-reachable backup import", () => {
+		const { body } = render(SettingsView);
+		expect(body).toContain("Settings and Data");
+		expect(body).toContain('data-slot="toggle-group"');
+		expect(body).toContain("Export JSON");
+		expect(body).toContain("Import JSON");
+		expect(body).toContain('tabindex="-1"');
 	});
 
 	it("initializes with dashboard as default view", () => {

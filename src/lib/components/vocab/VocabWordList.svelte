@@ -73,7 +73,7 @@
 										{wordMatrix.stabilityMap[item.id]}d
 									</span>
 								{:else}
-									<span class="font-mono text-xs text-ink-muted/60 tabular-nums">
+									<span class="font-mono text-xs text-ink-muted tabular-nums">
 										new
 									</span>
 								{/if}
