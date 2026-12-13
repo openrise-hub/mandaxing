@@ -2,6 +2,7 @@ import {
 	type CharacterMasteryRecord,
 	type DiscriminationTestRecord,
 	db,
+	type LessonProgressRecord,
 	type SRSCardRecord,
 	type SRSItemType,
 	type SRSReviewHistoryRecord,
@@ -25,6 +26,7 @@ export interface BackupPayload {
 	cards: SRSCardRecord[];
 	reviews: SRSReviewHistoryRecord[];
 	characterMastery: CharacterMasteryRecord[];
+	lessonProgress?: LessonProgressRecord[];
 }
 
 export interface BackupImportSummary {
@@ -34,6 +36,7 @@ export interface BackupImportSummary {
 	cards: number;
 	reviews: number;
 	characterMastery: number;
+	lessonProgress: number;
 }
 
 export class BackupValidationError extends Error {
@@ -383,6 +386,32 @@ function assertUniqueStrings(
 	}
 }
 
+function toLessonProgress(value: unknown, path: string): LessonProgressRecord {
+	const raw = asObject(value, path);
+	const stepKey = asString(raw.stepKey, `${path}.stepKey`);
+	if (
+		!/^unit_\d{2}:(grammar|tones|vocabulary|hanzi|sentences|reader)$/.test(
+			stepKey,
+		)
+	) {
+		throw new BackupValidationError(`${path}.stepKey is invalid`);
+	}
+	const unitId = asString(raw.unitId, `${path}.unitId`);
+	if (!stepKey.startsWith(`${unitId}:`)) {
+		throw new BackupValidationError(`${path}.unitId does not match stepKey`);
+	}
+	const record: LessonProgressRecord = {
+		stepKey,
+		unitId,
+		completedAt: asDate(raw.completedAt, `${path}.completedAt`),
+	};
+	const id = raw.id;
+	if (id !== undefined) {
+		record.id = asNonNegativeInteger(id, `${path}.id`);
+	}
+	return record;
+}
+
 export async function exportDatabaseToJson(): Promise<string> {
 	const [
 		calibrations,
@@ -391,6 +420,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 		cards,
 		reviews,
 		characterMastery,
+		lessonProgress,
 	] = await db.transaction(
 		"r",
 		[
@@ -400,6 +430,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 			db.cards,
 			db.reviews,
 			db.characterMastery,
+			db.lessonProgress,
 		],
 		() =>
 			Promise.all([
@@ -409,6 +440,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 				db.cards.toArray(),
 				db.reviews.toArray(),
 				db.characterMastery.toArray(),
+				db.lessonProgress.toArray(),
 			]),
 	);
 	const payload: BackupPayload = {
@@ -420,6 +452,7 @@ export async function exportDatabaseToJson(): Promise<string> {
 		cards,
 		reviews,
 		characterMastery,
+		lessonProgress,
 	};
 	return JSON.stringify(payload, null, "\t");
 }
@@ -474,6 +507,13 @@ export async function importDatabaseFromJson(
 	).map((entry, index) =>
 		toCharacterMastery(entry, `backup.characterMastery[${index}]`),
 	);
+	const lessonProgress =
+		payload.lessonProgress === undefined
+			? []
+			: asArray(payload.lessonProgress, "backup.lessonProgress").map(
+					(entry, index) =>
+						toLessonProgress(entry, `backup.lessonProgress[${index}]`),
+				);
 
 	const totalRecords =
 		calibrations.length +
@@ -481,7 +521,8 @@ export async function importDatabaseFromJson(
 		preferences.length +
 		cards.length +
 		reviews.length +
-		characterMastery.length;
+		characterMastery.length +
+		lessonProgress.length;
 	if (totalRecords > MAX_TOTAL_RECORDS) {
 		throw new BackupValidationError(
 			`backup exceeds maximum total record count (${MAX_TOTAL_RECORDS})`,
@@ -493,6 +534,7 @@ export async function importDatabaseFromJson(
 	assertUniqueIds(cards, "backup.cards");
 	assertUniqueIds(reviews, "backup.reviews");
 	assertUniqueIds(characterMastery, "backup.characterMastery");
+	assertUniqueIds(lessonProgress, "backup.lessonProgress");
 	assertUniqueStrings(
 		preferences.map((entry) => entry.key),
 		"preference key",
@@ -507,6 +549,11 @@ export async function importDatabaseFromJson(
 		characterMastery.map((entry) => entry.character),
 		"character",
 		"backup.characterMastery",
+	);
+	assertUniqueStrings(
+		lessonProgress.map((entry) => entry.stepKey),
+		"lesson step",
+		"backup.lessonProgress",
 	);
 
 	const validCardIds = new Set(
@@ -529,6 +576,7 @@ export async function importDatabaseFromJson(
 			db.cards,
 			db.reviews,
 			db.characterMastery,
+			db.lessonProgress,
 		],
 		async () => {
 			await Promise.all([
@@ -538,6 +586,7 @@ export async function importDatabaseFromJson(
 				db.cards.clear(),
 				db.reviews.clear(),
 				db.characterMastery.clear(),
+				db.lessonProgress.clear(),
 			]);
 			await db.calibrations.bulkAdd(calibrations);
 			await db.discriminationTests.bulkAdd(discriminationTests);
@@ -545,6 +594,7 @@ export async function importDatabaseFromJson(
 			await db.cards.bulkAdd(cards);
 			await db.reviews.bulkAdd(reviews);
 			await db.characterMastery.bulkAdd(characterMastery);
+			await db.lessonProgress.bulkAdd(lessonProgress);
 		},
 	);
 	return {
@@ -554,5 +604,6 @@ export async function importDatabaseFromJson(
 		cards: cards.length,
 		reviews: reviews.length,
 		characterMastery: characterMastery.length,
+		lessonProgress: lessonProgress.length,
 	};
 }

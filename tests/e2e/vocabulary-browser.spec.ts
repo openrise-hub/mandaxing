@@ -61,6 +61,6 @@ test.describe("Vocabulary browser workspace", () => {
 		await expect(
 			page.getByRole("heading", { name: "Daily Review" }),
 		).toBeVisible();
-		await expect(page.getByText("Due now: 6")).toBeVisible();
+		await expect(page.getByText("Due now: 16")).toBeVisible();
 	});
 });

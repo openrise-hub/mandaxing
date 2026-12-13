@@ -11,7 +11,10 @@
 			{
 				"character": "水",
 				"radical": "水",
-				"radicalMeaning": { "en": "water", "es": "agua" },
+				"radicalMeaning": {
+					"en": "water",
+					"es": "agua"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -29,7 +32,10 @@
 			{
 				"character": "饭",
 				"radical": "饣",
-				"radicalMeaning": { "en": "food", "es": "comida" },
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
 				"phonetic": "反",
 				"phoneticHint": "fǎn"
 			}
@@ -47,7 +53,10 @@
 			{
 				"character": "钱",
 				"radical": "钅",
-				"radicalMeaning": { "en": "metal/gold", "es": "metal/oro" },
+				"radicalMeaning": {
+					"en": "metal/gold",
+					"es": "metal/oro"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -65,14 +74,20 @@
 			{
 				"character": "厕",
 				"radical": "厂",
-				"radicalMeaning": { "en": "cliff", "es": "acantilado" },
+				"radicalMeaning": {
+					"en": "cliff",
+					"es": "acantilado"
+				},
 				"phonetic": "则",
 				"phoneticHint": "zé"
 			},
 			{
 				"character": "所",
 				"radical": "户",
-				"radicalMeaning": { "en": "door/household", "es": "puerta/hogar" },
+				"radicalMeaning": {
+					"en": "door/household",
+					"es": "puerta/hogar"
+				},
 				"phonetic": "斤",
 				"phoneticHint": "jīn"
 			}
@@ -90,7 +105,10 @@
 			{
 				"character": "人",
 				"radical": "人",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -108,7 +126,10 @@
 			{
 				"character": "朋",
 				"radical": "月",
-				"radicalMeaning": { "en": "moon", "es": "luna" },
+				"radicalMeaning": {
+					"en": "moon",
+					"es": "luna"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
@@ -118,6 +139,306 @@
 				"radicalMeaning": {
 					"en": "right hand/again",
 					"es": "mano derecha/otra vez"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb7_shu",
+		"characters": "书",
+		"pinyin": "shū",
+		"syllables": ["shu"],
+		"tones": [1],
+		"en": "Book",
+		"es": "Libro",
+		"breakdown": [
+			{
+				"character": "书",
+				"radical": "乙",
+				"radicalMeaning": {
+					"en": "brush/book",
+					"es": "pincel/libro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb7_mingzi",
+		"characters": "名字",
+		"pinyin": "míngzi",
+		"syllables": ["ming", "zi"],
+		"tones": [2, 0],
+		"en": "Name",
+		"es": "Nombre",
+		"breakdown": [
+			{
+				"character": "名",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth/name",
+					"es": "boca/nombre"
+				},
+				"phonetic": "夕",
+				"phoneticHint": "xī"
+			},
+			{
+				"character": "字",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof",
+					"es": "techo"
+				},
+				"phonetic": "子",
+				"phoneticHint": "zǐ"
+			}
+		]
+	},
+	{
+		"id": "wb7_hanyu",
+		"characters": "汉语",
+		"pinyin": "Hànyǔ",
+		"syllables": ["han", "yu"],
+		"tones": [4, 3],
+		"en": "Chinese language",
+		"es": "Idioma chino",
+		"breakdown": [
+			{
+				"character": "汉",
+				"radical": "氵",
+				"radicalMeaning": {
+					"en": "water",
+					"es": "agua"
+				},
+				"phonetic": "又",
+				"phoneticHint": "yòu"
+			},
+			{
+				"character": "语",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "吾",
+				"phoneticHint": "wú"
+			}
+		]
+	},
+	{
+		"id": "wb7_shijian",
+		"characters": "时间",
+		"pinyin": "shíjiān",
+		"syllables": ["shi", "jian"],
+		"tones": [2, 1],
+		"en": "Time",
+		"es": "Tiempo",
+		"breakdown": [
+			{
+				"character": "时",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/time",
+					"es": "sol/tiempo"
+				},
+				"phonetic": "寸",
+				"phoneticHint": "cùn"
+			},
+			{
+				"character": "间",
+				"radical": "门",
+				"radicalMeaning": {
+					"en": "gate",
+					"es": "puerta"
+				},
+				"phonetic": "日",
+				"phoneticHint": "rì"
+			}
+		]
+	},
+	{
+		"id": "wb7_dongxi",
+		"characters": "东西",
+		"pinyin": "dōngxi",
+		"syllables": ["dong", "xi"],
+		"tones": [1, 0],
+		"en": "Thing, stuff",
+		"es": "Cosa, objeto",
+		"breakdown": [
+			{
+				"character": "东",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "east",
+					"es": "este"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "西",
+				"radical": "西",
+				"radicalMeaning": {
+					"en": "west",
+					"es": "oeste"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb7_yifu",
+		"characters": "衣服",
+		"pinyin": "yīfu",
+		"syllables": ["yi", "fu"],
+		"tones": [1, 0],
+		"en": "Clothes",
+		"es": "Ropa",
+		"breakdown": [
+			{
+				"character": "衣",
+				"radical": "衣",
+				"radicalMeaning": {
+					"en": "clothing",
+					"es": "ropa"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "服",
+				"radical": "月",
+				"radicalMeaning": {
+					"en": "body/garment",
+					"es": "cuerpo/prenda"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb7_shouji",
+		"characters": "手机",
+		"pinyin": "shǒujī",
+		"syllables": ["shou", "ji"],
+		"tones": [3, 1],
+		"en": "Mobile phone",
+		"es": "Teléfono móvil",
+		"breakdown": [
+			{
+				"character": "手",
+				"radical": "手",
+				"radicalMeaning": {
+					"en": "hand",
+					"es": "mano"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "机",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "wood/machine",
+					"es": "madera/máquina"
+				},
+				"phonetic": "几",
+				"phoneticHint": "jī"
+			}
+		]
+	},
+	{
+		"id": "wb7_diannao",
+		"characters": "电脑",
+		"pinyin": "diànnǎo",
+		"syllables": ["dian", "nao"],
+		"tones": [4, 3],
+		"en": "Computer",
+		"es": "Computadora",
+		"breakdown": [
+			{
+				"character": "电",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "lightning",
+					"es": "rayo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "脑",
+				"radical": "月",
+				"radicalMeaning": {
+					"en": "body/brain",
+					"es": "cuerpo/cerebro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb7_dianying",
+		"characters": "电影",
+		"pinyin": "diànyǐng",
+		"syllables": ["dian", "ying"],
+		"tones": [4, 3],
+		"en": "Movie, film",
+		"es": "Película",
+		"breakdown": [
+			{
+				"character": "电",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "lightning",
+					"es": "rayo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "影",
+				"radical": "彡",
+				"radicalMeaning": {
+					"en": "shadow/image",
+					"es": "sombra/imagen"
+				},
+				"phonetic": "景",
+				"phoneticHint": "jǐng"
+			}
+		]
+	},
+	{
+		"id": "wb7_tianqi",
+		"characters": "天气",
+		"pinyin": "tiānqì",
+		"syllables": ["tian", "qi"],
+		"tones": [1, 4],
+		"en": "Weather",
+		"es": "Clima, tiempo",
+		"breakdown": [
+			{
+				"character": "天",
+				"radical": "大",
+				"radicalMeaning": {
+					"en": "sky/day",
+					"es": "cielo/día"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "气",
+				"radical": "气",
+				"radicalMeaning": {
+					"en": "air/steam",
+					"es": "aire/vapor"
 				},
 				"phonetic": null,
 				"phoneticHint": null

@@ -20,11 +20,16 @@ export interface SyntaxWord {
 
 export interface SyntaxSentence {
 	id: string;
+	unitId?: string | undefined;
 	promptEn: string;
 	promptEs: string;
 	targetCharacters: string;
 	targetOrder: string[];
 	allowedAlternatives?: string[][];
+	grammarNoteEn?: string | undefined;
+	grammarNoteEs?: string | undefined;
+	syllables?: string[] | undefined;
+	tones?: number[] | undefined;
 	wordPool: SyntaxWord[];
 }
 

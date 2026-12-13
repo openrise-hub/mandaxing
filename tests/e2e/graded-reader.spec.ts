@@ -75,13 +75,13 @@ test.describe("Graded reader workspace", () => {
 	});
 
 	test("advances to next reading passage", async ({ page }) => {
-		await expect(page.getByText("1 / 2")).toBeVisible();
+		await expect(page.getByText("1 / 8")).toBeVisible();
 		const nextBtn = page.getByRole("button", {
 			name: /Next Passage|Siguiente Texto/i,
 		});
 		await nextBtn.click();
 
-		await expect(page.getByText("2 / 2")).toBeVisible();
+		await expect(page.getByText("2 / 8")).toBeVisible();
 		await expect(
 			page.getByRole("heading", { name: /一天的生活/i }),
 		).toBeVisible();

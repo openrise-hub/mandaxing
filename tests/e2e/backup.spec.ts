@@ -29,7 +29,7 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	>;
 	expect(payload.version).toBe(2);
 	expect((payload.reviews as unknown[]).length).toBe(2);
-	expect((payload.cards as unknown[]).length).toBe(76);
+	expect((payload.cards as unknown[]).length).toBe(220);
 
 	await page.getByRole("button", { name: "Mandaxing" }).click();
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();

@@ -20,8 +20,18 @@ export interface CharacterWordLookup {
 	es: string;
 }
 
+export interface ComprehensionQuestion {
+	id: string;
+	promptEn: string;
+	promptEs: string;
+	optionsEn: string[];
+	optionsEs: string[];
+	correctIndex: number;
+}
+
 export interface GradedPassage {
 	id: string;
+	unitId?: string | undefined;
 	titleHanzi: string;
 	titlePinyin: string;
 	titleEn: string;
@@ -29,6 +39,7 @@ export interface GradedPassage {
 	level: string;
 	sentences: GradedSentence[];
 	vocabulary: CharacterWordLookup[];
+	questions?: ComprehensionQuestion[] | undefined;
 }
 
 class GradedReaderState {
@@ -97,6 +108,18 @@ class GradedReaderState {
 				this.activeSentenceId = null;
 			}
 		}
+	}
+
+	selectPassageById(id: string): boolean {
+		const index = this.passages.findIndex((p) => p.id === id);
+		if (index === -1) return false;
+		this.player.stop();
+		this.currentPassageIndex = index;
+		this.closePopover();
+		this.activeSentenceId = null;
+		this.isPlaying = false;
+		this.audioUnavailable = false;
+		return true;
 	}
 
 	nextPassage(): void {

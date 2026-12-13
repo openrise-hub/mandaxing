@@ -6,9 +6,11 @@ import type {
 	WordBankEntry,
 	WordBankItem,
 } from "#lib/types/catalogs";
+import { COURSE_UNITS } from "./course-units";
 import gradedPassages from "./graded-passages.json";
 import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
+import syntaxSentences from "./syntax-sentences.json";
 import tonePairs from "./tone-pairs.json";
 import {
 	ALL_STUDIO_CHARACTERS,
@@ -218,8 +220,9 @@ describe("minimal pairs catalog", () => {
 });
 
 describe("word banks registry", () => {
-	it("registers all 8 word banks with unique ids and audio-ready entries", () => {
-		expect(WORD_BANKS.length).toBe(8);
+	it("registers all 12 word banks with unique ids and audio-ready entries", () => {
+		expect(WORD_BANKS.length).toBe(12);
+		expect(ALL_WORD_BANK_ITEMS.length).toBe(220);
 		expectAudioReadyEntries(ALL_WORD_BANK_ITEMS);
 		for (const bank of WORD_BANKS) {
 			expect(bank.items.length).toBeGreaterThan(0);
@@ -267,6 +270,46 @@ describe("graded reader passages", () => {
 						`${passage.id}: missing vocabulary entry for ${char}`,
 					).toBe(true);
 				}
+			}
+		}
+	});
+
+	it("defines comprehension questions for every passage", () => {
+		expect(gradedPassages.length).toBe(8);
+		for (const passage of gradedPassages) {
+			expect(passage.questions.length).toBeGreaterThanOrEqual(2);
+			for (const question of passage.questions) {
+				expect(question.optionsEn.length).toBe(question.optionsEs.length);
+				expect(question.correctIndex).toBeGreaterThanOrEqual(0);
+				expect(question.correctIndex).toBeLessThan(question.optionsEn.length);
+			}
+		}
+	});
+});
+
+describe("guided course units and syntax drills", () => {
+	it("connects all 8 units cleanly to valid banks, characters, drills, and passages", () => {
+		expect(COURSE_UNITS.length).toBe(8);
+		const bankKeys = new Set(WORD_BANKS.map((bank) => bank.key));
+		const sentenceIds = new Set(syntaxSentences.map((sentence) => sentence.id));
+		const passageIds = new Set(gradedPassages.map((passage) => passage.id));
+		const studioChars = new Set(
+			ALL_STUDIO_CHARACTERS.map((entry) => entry.character),
+		);
+
+		expect(syntaxSentences.length).toBe(24);
+		for (const unit of COURSE_UNITS) {
+			expect(bankKeys.has(unit.wordBank)).toBe(true);
+			expect(passageIds.has(unit.passageId)).toBe(true);
+			expect(unit.sentenceIds.length).toBeGreaterThanOrEqual(3);
+			for (const sentenceId of unit.sentenceIds) {
+				expect(sentenceIds.has(sentenceId)).toBe(true);
+			}
+			for (const character of unit.targetCharacters) {
+				expect(
+					studioChars.has(character),
+					`${unit.id}: target character ${character} must exist in studio catalog`,
+				).toBe(true);
 			}
 		}
 	});

@@ -180,7 +180,7 @@ export const en: TranslationSchema = {
 	},
 	matrix: {
 		title: "Vocabulary Matrix",
-		subtitle: "Core high-yield vocabulary across 8 grammatical categories",
+		subtitle: "Core high-yield vocabulary across 12 grammatical categories",
 		searchPlaceholder: "Search by character, pinyin, or meaning…",
 		practiceCategory: "Practice Category",
 		wordsCount: "words in category",

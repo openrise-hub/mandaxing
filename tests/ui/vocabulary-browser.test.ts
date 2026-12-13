@@ -23,8 +23,8 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		expect(body).toContain("wǒ");
 	});
 
-	it("has 8 populated grammatical categories", () => {
-		expect(CATEGORIES).toHaveLength(8);
+	it("has 12 populated grammatical categories", () => {
+		expect(CATEGORIES).toHaveLength(12);
 		for (const cat of CATEGORIES) {
 			expect(cat.items.length).toBeGreaterThan(0);
 		}
