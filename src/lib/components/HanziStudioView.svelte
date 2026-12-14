@@ -234,7 +234,7 @@
 	<section class="mech-card p-4 bg-card flex flex-col gap-3">
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="flex items-center gap-2">
-				<h2 class="font-display text-xs font-black uppercase tracking-wider text-ink">
+				<h2 class="font-display text-xs font-bold text-ink">
 					{t().hanziStudio.characterPicker}
 				</h2>
 				<span class="font-mono text-xs text-ink-muted tabular-nums">
@@ -247,7 +247,7 @@
 						type="button"
 						onclick={() => { scope = "unit"; }}
 						aria-pressed={scope === "unit"}
-						class="data-pill px-2.5 py-0.5 text-xs font-mono font-bold cursor-pointer {scope === 'unit'
+						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {scope === 'unit'
 							? 'bg-card text-ink shadow-[1px_1px_0_0_var(--color-ink)]'
 							: 'bg-panel text-ink-muted'}"
 					>
@@ -258,7 +258,7 @@
 					type="button"
 					onclick={() => { scope = "all"; }}
 					aria-pressed={scope === "all"}
-					class="data-pill px-2.5 py-0.5 text-xs font-mono font-bold cursor-pointer {scope === 'all'
+					class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {scope === 'all'
 						? 'bg-card text-ink shadow-[1px_1px_0_0_var(--color-ink)]'
 						: 'bg-panel text-ink-muted'}"
 				>
@@ -268,7 +268,7 @@
 					type="button"
 					onclick={() => { scope = "radical"; }}
 					aria-pressed={scope === "radical"}
-					class="data-pill px-2.5 py-0.5 text-xs font-mono font-bold cursor-pointer {scope === 'radical'
+					class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {scope === 'radical'
 						? 'bg-card text-ink shadow-[1px_1px_0_0_var(--color-ink)]'
 						: 'bg-panel text-ink-muted'}"
 				>
@@ -287,7 +287,7 @@
 							selectedRadical = group.radical;
 						}}
 						aria-pressed={isActiveRad}
-						class="data-pill px-2 py-0.5 text-xs font-mono font-bold cursor-pointer {isActiveRad
+						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {isActiveRad
 							? 'bg-ink text-card'
 							: 'bg-card text-ink hover:bg-panel'}"
 					>
@@ -304,7 +304,7 @@
 		<Progress value={masteredInScope} max={visibleCharacters.length} class="w-full">
 			<ProgressLabel class="sr-only">{t().hanziStudio.masteryProgress}</ProgressLabel>
 			<ProgressTrack class="h-2 w-full bg-panel border border-ink overflow-hidden">
-				<ProgressIndicator class="h-full bg-success transition-[width] duration-200" />
+				<ProgressIndicator class="h-full bg-success" />
 			</ProgressTrack>
 		</Progress>
 

@@ -52,6 +52,7 @@
 	html {
 		background-color: var(--color-paper);
 		color: var(--color-ink);
+		color-scheme: light;
 		font-family: var(--font-sans);
 	}
 

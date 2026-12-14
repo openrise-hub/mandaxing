@@ -88,6 +88,8 @@
 	let allModules = $derived([reviewModule, ...studyModules]);
 </script>
 
+<h1 class="sr-only">{t().common.appName}</h1>
+
 <div class="w-full flex flex-col gap-3 md:hidden py-2">
 	<section class="mech-card p-3.5 bg-card flex flex-col gap-2.5">
 		<div class="flex items-center justify-between gap-2">
@@ -98,7 +100,7 @@
 				{course.completedCount}/{course.totalSteps}
 			</span>
 		</div>
-		<p class="font-display text-sm font-black text-ink leading-snug">
+		<p class="font-display text-sm font-bold text-ink leading-snug">
 			{i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}
 		</p>
 		<Progress
@@ -185,7 +187,7 @@
 				<span class="data-pill px-2 py-0.5 text-[11px] font-mono font-bold bg-ink text-card shrink-0">
 					{t().course.bannerLabel} · {t().course.unitLabel} {recommended.unit.order}/{COURSE_UNITS.length}
 				</span>
-				<span class="font-display text-sm font-black text-ink truncate">
+				<span class="font-display text-sm font-bold text-ink truncate" title={i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}>
 					{i18n.locale === "es" ? recommended.unit.titleEs : recommended.unit.titleEn}
 				</span>
 			</div>

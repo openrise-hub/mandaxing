@@ -183,7 +183,7 @@
 			<span class="data-pill px-3 py-1 text-xs font-mono font-bold bg-success text-card">
 				{t().matrix.testResult}
 			</span>
-			<h3 class="font-display text-2xl font-black text-ink tabular-nums">
+			<h3 class="font-display text-2xl font-bold text-ink tabular-nums">
 				{t().matrix.score}: {score.correct} / {score.total}
 			</h3>
 			<button

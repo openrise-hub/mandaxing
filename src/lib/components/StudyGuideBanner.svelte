@@ -71,7 +71,7 @@
 				<span class="data-pill px-2 py-0.5 text-xs font-mono font-bold bg-ink text-card">
 					{t().course.unitLabel} {String(activeUnit.order).padStart(2, "0")} · {activeStepNumber}/6
 				</span>
-				<span class="font-display text-xs sm:text-sm font-black text-ink truncate">
+				<span class="font-display text-xs sm:text-sm font-bold text-ink truncate" title={i18n.locale === "es" ? activeUnit.titleEs : activeUnit.titleEn}>
 					{i18n.locale === "es" ? activeUnit.titleEs : activeUnit.titleEn}
 				</span>
 			</div>
@@ -103,16 +103,16 @@
 		</div>
 	{/if}
 
-	<Collapsible class="mech-card bg-card px-4 py-2.5">
-		<CollapsibleTrigger class="w-full flex items-center justify-between gap-3 text-left cursor-pointer group">
+	<Collapsible class="mech-card bg-card">
+		<CollapsibleTrigger class="w-full px-4 py-2.5 min-h-9 flex items-center justify-between gap-3 text-left cursor-pointer group">
 			<div class="flex items-center gap-2.5 min-w-0">
 				<span class="data-pill px-1.5 py-0.5 text-[11px] font-mono font-bold bg-panel text-ink shrink-0">
 					?
 				</span>
-				<span class="font-display text-xs font-bold uppercase tracking-wide text-ink shrink-0">
+				<span class="font-display text-xs font-bold text-ink shrink-0">
 					{t().course.howItWorks}
 				</span>
-				<span class="hidden sm:inline font-sans text-xs text-ink-muted truncate">
+				<span class="hidden sm:inline font-sans text-xs text-ink-muted truncate" title={guide.summary}>
 					{guide.summary}
 				</span>
 			</div>
@@ -121,8 +121,8 @@
 			</span>
 		</CollapsibleTrigger>
 
-		<CollapsiblePanel class="pt-3 mt-2.5 border-t border-ink/15 flex flex-col gap-2">
-			<p class="font-sans text-xs text-ink-muted sm:hidden">
+		<CollapsiblePanel class="px-4 pb-3 pt-2.5 border-t border-ink/15 flex flex-col gap-2">
+			<p class="font-sans text-xs text-ink-muted">
 				{guide.summary}
 			</p>
 			<ol class="grid grid-cols-1 md:grid-cols-3 gap-2.5 list-none p-0 m-0">

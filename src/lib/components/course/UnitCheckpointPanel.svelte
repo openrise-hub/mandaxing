@@ -89,7 +89,7 @@
 					{t().course.checkpoint.passThreshold}
 				</span>
 			</div>
-			<h2 class="font-display text-xl font-black text-ink">
+			<h2 class="font-display text-xl font-bold text-ink">
 				{t().course.checkpoint.title}: {i18n.locale === "es" ? unit.titleEs : unit.titleEn}
 			</h2>
 			<p class="font-sans text-xs text-ink-muted">
@@ -115,7 +115,7 @@
 			>
 				{passed ? t().course.checkpoint.passedTitle : t().course.checkpoint.retryTitle}
 			</span>
-			<p class="font-display text-3xl font-black text-ink tabular-nums">
+			<p class="font-display text-3xl font-extrabold text-ink tabular-nums">
 				{score} / {questions.length}
 			</p>
 			<div class="flex flex-wrap items-center justify-center gap-3">

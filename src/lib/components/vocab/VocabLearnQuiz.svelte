@@ -137,7 +137,7 @@
 						type="button"
 						disabled={quizAnswered}
 						onclick={() => answerQuiz(optId)}
-						class="mech-card p-4 font-sans text-sm font-bold text-left cursor-pointer transition-all disabled:cursor-default"
+						class="mech-card p-4 font-sans text-sm font-bold text-left cursor-pointer transition-colors disabled:cursor-default"
 						class:bg-card={!quizAnswered}
 						class:hover:bg-panel={!quizAnswered}
 						class:bg-green-100={quizAnswered && isCorrect}

@@ -167,7 +167,7 @@
 		<TabsPanel value="curriculum" class="flex flex-col gap-6">
 			<section class="mech-card p-4 bg-card flex flex-col gap-3">
 				<div class="flex flex-wrap items-center justify-between gap-2">
-					<span class="font-display text-xs font-black uppercase tracking-wider text-ink">
+					<span class="font-display text-xs font-bold text-ink">
 						{t().course.overallProgress}
 					</span>
 					<button
@@ -196,7 +196,7 @@
 					<ProgressLabel class="sr-only">{t().course.overallProgress}</ProgressLabel>
 					<ProgressTrack class="h-3 w-full bg-panel border border-ink overflow-hidden">
 						<ProgressIndicator
-							class="h-full bg-tone-2-strong transition-[width] duration-200"
+							class="h-full bg-tone-2-strong"
 						/>
 					</ProgressTrack>
 				</Progress>
@@ -284,7 +284,7 @@
 									</span>
 								{/if}
 							</div>
-							<h2 class="font-display text-xl md:text-2xl font-black text-ink">
+							<h2 class="font-display text-xl md:text-2xl font-extrabold text-ink">
 								{i18n.locale === "es" ? activeUnit.titleEs : activeUnit.titleEn}
 							</h2>
 							<p class="font-sans text-sm text-ink-muted">
@@ -307,7 +307,7 @@
 
 					<Collapsible defaultOpen class="mech-card bg-paper/70 p-4 flex flex-col gap-3">
 						<div class="flex flex-wrap items-center justify-between gap-2">
-							<CollapsibleTrigger class="font-display text-sm font-black uppercase tracking-wide text-ink cursor-pointer inline-flex items-center gap-2 text-left">
+							<CollapsibleTrigger class="font-display text-sm font-bold text-ink cursor-pointer inline-flex items-center gap-2 text-left py-1 min-h-7">
 								<span class="data-pill px-1.5 py-0.5 text-[11px] bg-tone-1 text-ink font-mono font-bold">
 									01
 								</span>
@@ -368,10 +368,10 @@
 										{done ? "✓" : String(idx + 1).padStart(2, "0")}
 									</button>
 									<div class="min-w-0">
-										<h3 class="font-display text-sm font-black text-ink leading-tight">
+										<h3 class="font-display text-sm font-bold text-ink leading-tight">
 											{t().course.stepLabels[step]}
 										</h3>
-										<p class="font-sans text-xs text-ink-muted truncate mt-0.5">
+										<p class="font-sans text-xs text-ink-muted mt-0.5 leading-snug">
 											{stepSummary(activeUnit, step)}
 										</p>
 									</div>
@@ -379,6 +379,7 @@
 								<button
 									type="button"
 									onclick={() => handleOpenStep(activeUnit, step)}
+									aria-label="{step === 'grammar' ? t().course.markComplete : t().course.openStep}: {t().course.stepLabels[step]}"
 									class="mech-btn shrink-0 px-3 py-1.5 font-display text-xs font-bold cursor-pointer bg-panel hover:bg-card text-ink inline-flex items-center gap-1"
 								>
 									<span>{step === "grammar" ? t().course.markComplete : t().course.openStep}</span>
@@ -393,7 +394,7 @@
 			{/if}
 
 			<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-				{#each COURSE_UNITS as unit (unit.id)}
+				{#each filteredUnits as unit (unit.id)}
 					{@const done = course.getUnitCompletedCount(unit.id)}
 					{@const cp = course.getCheckpointResult(unit.id)}
 					{@const isSelected = unit.id === activeUnit.id}
@@ -415,7 +416,7 @@
 								{done}/6{cp?.passed ? " ★" : ""}
 							</span>
 						</div>
-						<span class="font-display text-sm font-black text-ink leading-snug">
+						<span class="font-display text-sm font-bold text-ink leading-snug">
 							{i18n.locale === "es" ? unit.titleEs : unit.titleEn}
 						</span>
 					</button>

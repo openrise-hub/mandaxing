@@ -26,6 +26,7 @@ describe("Home Dashboard and View Navigation", () => {
 		expect(body).not.toContain("border-l-6");
 		expect(body).toContain("aria-labelledby=");
 		expect(body).not.toContain('aria-label="Daily Review"');
+		expect(body).toContain("<h1");
 		expect(body).toContain("Guided Path");
 		expect(body).toContain("Unit 1/16");
 		expect(body).toContain("All 16 Units");

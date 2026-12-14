@@ -85,7 +85,7 @@
 </script>
 
 <section class="mech-card flex flex-col gap-3 p-4">
-	<h2 class="font-display text-sm font-bold uppercase tracking-wide">
+	<h2 class="font-display text-sm font-bold text-ink">
 		{t().backup.title}
 	</h2>
 	<div class="flex flex-wrap items-center gap-2">
@@ -110,7 +110,7 @@
 			accept="application/json,.json"
 			tabindex="-1"
 			aria-hidden="true"
-			class="sr-only"
+			class="hidden"
 			onchange={(event) => void stageImportFile(event)}
 		/>
 		<div role="status" aria-live="polite">
@@ -147,7 +147,7 @@
 			class="mech-card fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-md bg-card p-5 flex flex-col gap-4 shadow-[6px_6px_0_0_var(--color-ink)] overscroll-contain transition-[opacity,transform] duration-200 ease-out data-starting-style:opacity-0 data-starting-style:scale-96 data-ending-style:opacity-0 data-ending-style:scale-96 motion-reduce:transition-none"
 		>
 			<div class="flex flex-col gap-2">
-				<AlertDialogTitle class="font-display text-lg font-black text-ink m-0">
+				<AlertDialogTitle class="font-display text-lg font-bold text-ink m-0">
 					{t().backup.confirmTitle}
 				</AlertDialogTitle>
 				<AlertDialogDescription class="font-sans text-sm text-ink-muted leading-relaxed m-0">

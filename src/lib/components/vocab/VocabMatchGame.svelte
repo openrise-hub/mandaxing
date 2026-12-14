@@ -172,7 +172,7 @@
 					type="button"
 					disabled={tile.matched}
 					onclick={() => handleTileClick(idx)}
-					class="mech-card min-h-[90px] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-all select-none disabled:opacity-20 disabled:cursor-default {isSelected && !mismatchFlash ? 'bg-action/10' : ''}"
+					class="mech-card min-h-[90px] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-colors select-none disabled:opacity-20 disabled:cursor-default {isSelected && !mismatchFlash ? 'bg-action/10' : ''}"
 					class:bg-card={!isSelected && !tile.matched}
 					class:ring-2={isSelected}
 					class:ring-action={isSelected && !mismatchFlash}

@@ -86,7 +86,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.streakCurrent}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.currentStreakDays} <span class="text-xs font-mono font-normal">{t().course.insights.daysUnit}</span>
 			</span>
 		</div>
@@ -94,7 +94,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.streakLongest}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.longestStreakDays} <span class="text-xs font-mono font-normal">{t().course.insights.daysUnit}</span>
 			</span>
 		</div>
@@ -102,7 +102,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.stepsLabel}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.completedStepsCount}
 			</span>
 		</div>
@@ -110,7 +110,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.checkpointsLabel}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.passedCheckpointsCount}
 			</span>
 		</div>
@@ -118,7 +118,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.hanziLabel}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.masteredCharactersCount}
 			</span>
 		</div>
@@ -126,7 +126,7 @@
 			<span class="font-mono text-[11px] uppercase text-ink-muted">
 				{t().course.insights.reviewsLabel}
 			</span>
-			<span class="font-display text-2xl font-black text-ink tabular-nums">
+			<span class="font-display text-2xl font-bold text-ink tabular-nums">
 				{insights.totalReviewsCount}
 			</span>
 		</div>
@@ -135,7 +135,7 @@
 	<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
 		<section class="mech-card p-5 bg-card flex flex-col gap-3">
 			<div class="flex flex-col gap-0.5">
-				<h2 class="font-display text-base font-black text-ink">
+				<h2 class="font-display text-base font-bold text-ink">
 					{t().course.insights.activityTitle}
 				</h2>
 				<p class="font-sans text-xs text-ink-muted">
@@ -162,7 +162,7 @@
 
 		<section class="mech-card p-5 bg-card flex flex-col gap-3">
 			<div class="flex flex-wrap items-center justify-between gap-2">
-				<h2 class="font-display text-base font-black text-ink">
+				<h2 class="font-display text-base font-bold text-ink">
 					{t().course.insights.toneAccuracyTitle}
 				</h2>
 				{#if insights.discriminationAccuracy !== null}
@@ -186,7 +186,7 @@
 							>
 								T{stat.tone}
 							</span>
-							<span class="font-display text-xl font-black text-ink tabular-nums">
+							<span class="font-display text-xl font-bold text-ink tabular-nums">
 								{stat.attempts > 0 ? `${stat.averageAccuracy}%` : "-"}
 							</span>
 							<span class="font-mono text-[11px] text-ink-muted tabular-nums">
@@ -200,7 +200,7 @@
 	</div>
 
 	<section class="mech-card p-5 bg-card flex flex-col gap-3">
-		<h2 class="font-display text-base font-black text-ink">
+		<h2 class="font-display text-base font-bold text-ink">
 			{t().course.insights.weakSpotsTitle}
 		</h2>
 
@@ -213,7 +213,7 @@
 				{#each insights.weakSpots as spot (spot.id)}
 					<div class="border-[1.5px] border-ink bg-paper/70 p-4 flex flex-col justify-between gap-3">
 						<div class="flex flex-col gap-1">
-							<h3 class="font-display text-sm font-black text-ink">
+							<h3 class="font-display text-sm font-bold text-ink">
 								{i18n.locale === "es" ? spot.labelEs : spot.labelEn}
 							</h3>
 							<p class="font-sans text-xs text-ink-muted">
@@ -223,6 +223,7 @@
 						<button
 							type="button"
 							onclick={() => openRecommendation(spot)}
+							aria-label="{t().course.insights.practiceNow}: {i18n.locale === 'es' ? spot.labelEs : spot.labelEn}"
 							class="mech-btn self-start px-3 py-1.5 font-display text-xs font-bold bg-action text-card cursor-pointer inline-flex items-center gap-1"
 						>
 							<span>{t().course.insights.practiceNow}</span>

@@ -181,7 +181,7 @@
 						type="text"
 						bind:value={searchQuery}
 						placeholder="{t().common.search}..."
-						class="font-mono text-xs px-2.5 py-1 pr-6 border border-ink/30 bg-card rounded-xs text-ink placeholder:text-ink-muted focus:outline-hidden focus:border-action w-36 sm:w-48"
+						class="font-mono text-base sm:text-sm min-h-7 px-2.5 py-1 pr-6 border border-ink/30 bg-card rounded-xs text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-action focus-visible:outline-offset-1 w-36 sm:w-48"
 						aria-label={t().common.search}
 					/>
 					{#if searchQuery}
@@ -213,7 +213,7 @@
 				{#each initialGroups as group (group.key)}
 					<button
 						type="button"
-						class="data-pill px-2 py-0.5 text-xs font-mono cursor-pointer transition-all"
+						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono cursor-pointer transition-colors"
 						class:bg-card={selectedInitialGroup === group.key}
 						class:text-ink={selectedInitialGroup === group.key}
 						class:font-bold={selectedInitialGroup === group.key}
@@ -232,7 +232,7 @@
 				</span>
 				<button
 					type="button"
-					class="data-pill px-2 py-0.5 text-xs font-mono cursor-pointer transition-all"
+					class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono cursor-pointer transition-colors"
 					class:bg-card={selectedPairStartFilter === null}
 					class:text-ink={selectedPairStartFilter === null}
 					class:font-bold={selectedPairStartFilter === null}
@@ -245,7 +245,7 @@
 				{#each [1, 2, 3, 4] as toneNum}
 					<button
 						type="button"
-						class="data-pill px-2 py-0.5 text-xs font-mono cursor-pointer transition-all"
+						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono cursor-pointer transition-colors"
 						class:bg-card={selectedPairStartFilter === toneNum}
 						class:text-ink={selectedPairStartFilter === toneNum}
 						class:font-bold={selectedPairStartFilter === toneNum}
@@ -274,7 +274,7 @@
 				] as cat (cat.key)}
 					<button
 						type="button"
-						class="data-pill px-2 py-0.5 text-xs font-mono cursor-pointer transition-all"
+						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono cursor-pointer transition-colors"
 						class:bg-card={selectedMinimalCategoryFilter === cat.key}
 						class:text-ink={selectedMinimalCategoryFilter === cat.key}
 						class:font-bold={selectedMinimalCategoryFilter === cat.key}
@@ -308,15 +308,14 @@
 					{:else}
 						<th scope="col" class="py-3 px-4 w-24">{t().toneLab.syllableColumn}</th>
 						{#each [
-							{ tone: 1, key: "tone1" as const, dot: "bg-tone-1", icon: "w-5 h-3 text-tone-1-text inline-block" },
-							{ tone: 2, key: "tone2" as const, dot: "bg-tone-2-strong", icon: "w-5 h-3 text-tone-2-strong inline-block" },
-							{ tone: 3, key: "tone3" as const, dot: "bg-tone-3", icon: "w-5 h-3 text-tone-3 inline-block" },
-							{ tone: 4, key: "tone4" as const, dot: "bg-tone-4", icon: "w-5 h-3 text-tone-4 inline-block" },
-							{ tone: 0, key: "neutral" as const, dot: "bg-ink-muted", icon: "w-5 h-3 text-ink-muted inline-block" },
+							{ tone: 1, key: "tone1" as const, icon: "w-5 h-3 text-tone-1-text inline-block" },
+							{ tone: 2, key: "tone2" as const, icon: "w-5 h-3 text-tone-2-strong inline-block" },
+							{ tone: 3, key: "tone3" as const, icon: "w-5 h-3 text-tone-3 inline-block" },
+							{ tone: 4, key: "tone4" as const, icon: "w-5 h-3 text-tone-4 inline-block" },
+							{ tone: 0, key: "neutral" as const, icon: "w-5 h-3 text-ink-muted inline-block" },
 						] as col (col.tone)}
 							<th scope="col" class="py-3 px-2 text-center">
 								<div class="inline-flex items-center gap-1.5 font-bold" class:text-ink-muted={col.tone === 0}>
-									<span class="w-2.5 h-2.5 rounded-full {col.dot} inline-block"></span>
 									<span>{t().toneLab.tones[col.key].name}</span>
 									<ToneContourIcon tone={col.tone} class={col.icon} />
 								</div>
@@ -345,7 +344,7 @@
 													lab.selectStimulusById(`syl_${item.syllable}-${toneNum}`);
 													void lab.play();
 												}}
-												class="mech-btn min-w-[42px] h-[34px] px-1.5 inline-flex items-center justify-center gap-1 cursor-pointer transition-all border-l-3 rounded-xs text-xs font-mono font-bold shadow-[2px_2px_0px_#1E1B18]"
+												class="mech-btn min-w-[42px] h-[34px] px-1.5 inline-flex items-center justify-center gap-1 cursor-pointer transition-colors border-l-3 rounded-xs text-xs font-mono font-bold shadow-[2px_2px_0px_#1E1B18]"
 												style="border-left-color: {toneCssVar(toneNum)};"
 												aria-label="{t().common.playAudio}: {variant.pinyin}"
 											>
