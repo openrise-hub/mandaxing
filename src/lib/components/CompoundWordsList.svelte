@@ -10,7 +10,7 @@
 </script>
 
 <section class="mech-card flex flex-col gap-3 p-4">
-	<h2 class="font-display text-sm font-bold uppercase tracking-wide">
+	<h2 class="font-display text-sm font-bold text-ink">
 		{t().hanziStudio.compoundWords}
 	</h2>
 	<ul class="flex flex-wrap gap-2">

@@ -13,6 +13,7 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		const { body } = render(VocabularyBrowser);
 
 		expect(body).toContain("Vocabulary Matrix");
+		expect(body).not.toContain("outline-none");
 		expect(body).toContain('data-slot="tabs-list"');
 		expect(body).toContain('role="tablist"');
 		expect(body).toContain('role="tab"');

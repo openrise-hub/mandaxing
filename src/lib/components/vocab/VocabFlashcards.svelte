@@ -81,7 +81,7 @@
 			<span>{t().matrix.flipHint}</span>
 		</div>
 
-		<div class="mech-card relative overflow-hidden bg-card transition-transform hover:-translate-y-0.5">
+		<div class="mech-card relative overflow-hidden bg-card">
 			<div class="absolute top-0 left-0 right-0 flex flex-col pointer-events-none" aria-hidden="true">
 				<span class="h-1 bg-tone-1"></span>
 				<span class="h-1 bg-tone-2"></span>

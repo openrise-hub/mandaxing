@@ -9,7 +9,7 @@
 	}
 </script>
 
-<div class="mech-card p-3 flex items-center gap-3">
+<div class="mech-card p-3 flex items-center gap-3 focus-within:outline-2 focus-within:outline-action focus-within:outline-offset-2">
 	<label for="vocab-search" class="sr-only">{t().common.search}</label>
 	<svg class="w-4 h-4 text-ink-muted flex-shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
 		<path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
@@ -22,7 +22,7 @@
 		spellcheck={false}
 		bind:value={wordMatrix.searchQuery}
 		placeholder={t().matrix.searchPlaceholder}
-		class="w-full bg-transparent font-sans text-sm outline-none text-ink placeholder:text-ink-muted/60"
+		class="w-full min-h-6 bg-transparent font-sans text-base sm:text-sm text-ink placeholder:text-ink-muted/60 focus-visible:outline-2 focus-visible:outline-action focus-visible:outline-offset-2"
 	/>
 	{#if wordMatrix.searchQuery}
 		<button
@@ -40,7 +40,7 @@
 	<div class="overflow-x-auto">
 		<table class="w-full text-left border-collapse" aria-label={t().matrix.title}>
 			<thead>
-				<tr class="border-b border-ink bg-panel font-display text-xs uppercase tracking-wider text-ink">
+				<tr class="border-b border-ink bg-panel font-display text-xs font-bold text-ink">
 					<th scope="col" class="py-3 px-4">{t().matrix.character}</th>
 					<th scope="col" class="py-3 px-4">{t().matrix.pinyin}</th>
 					<th scope="col" class="py-3 px-4">{t().matrix.meaning}</th>

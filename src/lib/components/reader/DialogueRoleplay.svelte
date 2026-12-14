@@ -119,7 +119,7 @@
 
 	<div class="mech-card p-3 flex flex-wrap items-center justify-between gap-3 bg-panel">
 		<div class="flex items-center gap-2">
-			<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted mr-1">
+			<span class="font-display text-xs font-bold text-ink-muted mr-1">
 				{t().reader.speed}:
 			</span>
 			<ToggleGroup
@@ -165,7 +165,7 @@
 	<article class="mech-card p-5 md:p-6 bg-card flex flex-col gap-4">
 		<div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 pb-3">
 			<div>
-				<h2 class="font-display text-lg font-black text-ink">
+				<h2 class="font-display text-lg font-bold text-ink">
 					{scene.titleHanzi} · {i18n.current === "es" ? scene.titleEs : scene.titleEn}
 				</h2>
 				<p class="font-sans text-xs text-ink-muted">
@@ -189,7 +189,8 @@
 								type="button"
 								disabled={playingId === turn.id}
 								onclick={() => void playTurnAudio(turn.id, turn.syllables, turn.tones)}
-								class="mech-btn px-2 py-0.5 text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
+								aria-label="{t().reader.roleplayReplay}: {turn.hanzi}"
+								class="mech-btn min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
 							>
 								{playingId === turn.id ? "…" : `▶ ${t().reader.roleplayReplay}`}
 							</button>
@@ -218,7 +219,8 @@
 									type="button"
 									disabled={playingId === chosen.id}
 									onclick={() => void playTurnAudio(chosen.id, chosen.syllables, chosen.tones)}
-									class="mech-btn px-2 py-0.5 text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
+									aria-label="{t().reader.roleplayReplay}: {chosen.hanzi}"
+									class="mech-btn min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer disabled:opacity-40"
 								>
 									{playingId === chosen.id ? "…" : `▶ ${t().reader.roleplayReplay}`}
 								</button>

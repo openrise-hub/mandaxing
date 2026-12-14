@@ -90,7 +90,7 @@
 <section class="mech-card p-5 bg-card flex flex-col gap-5">
 	<div class="flex flex-wrap items-start justify-between gap-3">
 		<div class="flex flex-col gap-1">
-			<h2 class="font-display text-lg font-black text-ink">
+			<h2 class="font-display text-lg font-bold text-ink">
 				{t().toneLab.sandhiTitle}
 			</h2>
 			<p class="font-sans text-xs text-ink-muted">
@@ -184,7 +184,8 @@
 						type="button"
 						disabled={playingId === item.id}
 						onclick={() => void playSandhiItem(item)}
-						class="mech-btn px-2.5 py-1 text-xs font-mono font-bold cursor-pointer disabled:opacity-40 inline-flex items-center gap-1"
+						aria-label="{t().toneLab.sandhiListenSpoken}: {item.hanzi}"
+						class="mech-btn min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer disabled:opacity-40 inline-flex items-center gap-1"
 					>
 						<span aria-hidden="true">{playingId === item.id ? "…" : "▶"}</span>
 						<span>{t().toneLab.sandhiListenSpoken}</span>

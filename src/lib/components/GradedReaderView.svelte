@@ -123,7 +123,7 @@
 
 	<div class="mech-card p-3 flex flex-wrap items-center justify-between gap-3 bg-panel">
 		<div class="flex items-center gap-2">
-			<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted mr-1">
+			<span class="font-display text-xs font-bold text-ink-muted mr-1">
 				{t().reader.speed}:
 			</span>
 			<ToggleGroup
@@ -229,8 +229,8 @@
 							type="button"
 							disabled={gradedReader.isPlaying}
 							onclick={() => void gradedReader.playSentence(sentence)}
-							class="mech-btn ml-2 px-2 py-0.5 text-xs font-mono inline-flex items-center gap-1 cursor-pointer disabled:opacity-40"
-							aria-label={t().reader.playSentence}
+							class="mech-btn ml-2 min-h-7 min-w-7 px-2.5 py-1 text-xs font-mono inline-flex items-center justify-center gap-1 cursor-pointer disabled:opacity-40"
+							aria-label="{t().reader.playSentence}: {sentence.hanzi}"
 						>
 							{#if gradedReader.activeSentenceId === sentence.id}
 								<span>…</span>
@@ -256,7 +256,7 @@
 	{#if passage.questions && passage.questions.length > 0}
 		<section class="mech-card p-5 bg-card flex flex-col gap-4">
 			<div class="flex flex-col gap-0.5 border-b border-ink/15 pb-2.5">
-				<h2 class="font-display text-sm font-black uppercase tracking-wide text-ink">
+				<h2 class="font-display text-sm font-bold text-ink">
 					{t().reader.comprehensionTitle}
 				</h2>
 				<p class="font-sans text-xs text-ink-muted">

@@ -99,7 +99,7 @@
 
 		{#if grammarNote}
 			<p class="bg-paper/80 border-l-4 border-l-tone-2-strong px-3 py-2 font-sans text-xs text-ink">
-				<strong class="font-display uppercase tracking-wide mr-1.5">{t().sentenceBuilder.grammarTip}:</strong>
+				<strong class="font-display font-bold mr-1.5">{t().sentenceBuilder.grammarTip}:</strong>
 				{grammarNote}
 			</p>
 		{/if}
@@ -129,7 +129,7 @@
 	<section class="mech-card p-6 flex flex-col gap-4 bg-paper/50 min-h-[160px]">
 		<div class="flex items-center justify-between border-b border-ink/15 pb-2">
 			<div class="flex items-center gap-2">
-				<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted">
+				<span class="font-display text-xs font-bold text-ink-muted">
 					{t().sentenceBuilder.trackTitle}
 				</span>
 				<span class="data-pill px-2 py-0.5 text-[11px] font-mono tabular-nums text-ink-muted">
@@ -165,7 +165,7 @@
 						title={t().sentenceBuilder.tapToPlace}
 					>
 						<span class="font-mono text-xs font-bold tabular-nums">#{index + 1}</span>
-						<span class="font-display text-xs font-bold uppercase tracking-wide">{t().sentenceBuilder.slotNext}</span>
+						<span class="font-display text-xs font-bold">{t().sentenceBuilder.slotNext}</span>
 					</div>
 				{:else}
 					<div
@@ -220,7 +220,7 @@
 
 	<section class="mech-card p-6 flex flex-col gap-3">
 		<div class="flex items-center justify-between">
-			<span class="font-display text-xs font-bold uppercase tracking-wide text-ink-muted">
+			<span class="font-display text-xs font-bold text-ink-muted">
 				{t().sentenceBuilder.availableTitle}
 			</span>
 			<span class="font-mono text-xs text-ink-muted">

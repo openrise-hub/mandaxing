@@ -30,7 +30,7 @@
 	aria-describedby={badge ? badgeId : undefined}
 >
 	<div class="w-full bg-card border-b-[1.5px] border-ink px-2 py-2.5 text-center">
-		<span id={titleId} class="font-display text-sm md:text-base font-black text-ink tracking-tight block text-center uppercase leading-tight">
+		<span id={titleId} class="font-display text-sm md:text-base font-extrabold text-ink tracking-tight block text-center uppercase leading-tight">
 			{title}
 		</span>
 	</div>

@@ -81,6 +81,9 @@ test.describe("Guided course path and contextual UX", () => {
 		await expect(
 			page.getByText("Seasons, Weather, and Temperatures").first(),
 		).toBeVisible();
+		await expect(
+			page.getByText("Sounds, Tones, and First Greetings"),
+		).toBeHidden();
 	});
 
 	test("opens contextual How it works guide and story comprehension check", async ({

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "#lib/i18n/index.svelte";
 	import type { SyntaxWord } from "#lib/syntax/validator";
 
 	interface Props {
@@ -31,12 +32,12 @@
 	type="button"
 	onclick={inSlot ? onRemove : onclick}
 	class="mech-btn flex items-center gap-2 px-3 py-2 cursor-pointer transition-transform group text-left {className}"
-	aria-label="{word.characters} ({word.pinyin}) - {word.role}"
+	aria-label="{word.characters} ({word.pinyin}) - {t().sentenceBuilder.roles[word.role]}"
 >
 	<span
-		class="w-2.5 h-2.5 rounded-full flex-shrink-0"
+		aria-hidden="true"
+		class="w-2.5 h-2.5 border border-ink/40 flex-shrink-0"
 		style="background-color: {roleColors[word.role] ?? 'var(--color-ink)'}"
-		title={word.role}
 	></span>
 
 	<div class="flex flex-col">
@@ -44,7 +45,7 @@
 			{word.characters}
 		</span>
 		<span class="font-mono text-[11px] text-[var(--color-ink-muted)] leading-tight mt-0.5">
-			{word.pinyin}
+			{word.pinyin} · {t().sentenceBuilder.roles[word.role]}
 		</span>
 	</div>
 

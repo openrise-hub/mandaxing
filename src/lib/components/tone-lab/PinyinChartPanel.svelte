@@ -75,7 +75,7 @@
 
 <section class="mech-card p-5 bg-card flex flex-col gap-4">
 	<div class="flex flex-col gap-1">
-		<h2 class="font-display text-lg font-black text-ink">
+		<h2 class="font-display text-lg font-bold text-ink">
 			{t().toneLab.chartTitle}
 		</h2>
 		<p class="font-sans text-xs text-ink-muted">
