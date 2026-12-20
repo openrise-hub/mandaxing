@@ -42,12 +42,13 @@ export interface RatingPreview {
 	intervalMinutes: number;
 }
 
+const MS_PER_DAY = 86_400_000;
+
 function toFSRSCard(record: SRSCardRecord): Card {
 	const card: Card = {
 		due: record.due,
 		stability: record.stability,
 		difficulty: record.difficulty,
-		elapsed_days: record.elapsedDays,
 		scheduled_days: record.scheduledDays,
 		learning_steps: record.learningSteps,
 		reps: record.reps,
@@ -64,6 +65,7 @@ function fromFSRSCard(
 	card: Card,
 	itemType: SRSItemType,
 	itemId: string,
+	elapsedDays = 0,
 ): SRSCardRecord {
 	const record: SRSCardRecord = {
 		itemType,
@@ -71,7 +73,7 @@ function fromFSRSCard(
 		due: card.due,
 		stability: card.stability,
 		difficulty: card.difficulty,
-		elapsedDays: card.elapsed_days,
+		elapsedDays,
 		scheduledDays: card.scheduled_days,
 		learningSteps: card.learning_steps,
 		reps: card.reps,
@@ -98,7 +100,21 @@ export function scheduleReview(
 	now = new Date(),
 ): ScheduledReview {
 	const result = scheduler.next(toFSRSCard(record), now, rating);
-	const card = fromFSRSCard(result.card, record.itemType, record.itemId);
+	const elapsedDays =
+		record.lastReview !== undefined
+			? Math.max(
+					0,
+					Math.floor(
+						(now.getTime() - record.lastReview.getTime()) / MS_PER_DAY,
+					),
+				)
+			: 0;
+	const card = fromFSRSCard(
+		result.card,
+		record.itemType,
+		record.itemId,
+		elapsedDays,
+	);
 	if (record.id !== undefined) {
 		card.id = record.id;
 	}

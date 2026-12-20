@@ -296,10 +296,10 @@ function toCard(value: unknown, path: string): SRSCardRecord {
 		due: asDate(record.due, `${path}.due`),
 		stability: asNonNegativeNumber(record.stability, `${path}.stability`),
 		difficulty: asBoundedNumber(record.difficulty, `${path}.difficulty`, 0, 10),
-		elapsedDays: asNonNegativeInteger(
-			record.elapsedDays,
-			`${path}.elapsedDays`,
-		),
+		elapsedDays:
+			record.elapsedDays === undefined
+				? 0
+				: asNonNegativeInteger(record.elapsedDays, `${path}.elapsedDays`),
 		scheduledDays: asNonNegativeInteger(
 			record.scheduledDays,
 			`${path}.scheduledDays`,
