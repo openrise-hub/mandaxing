@@ -10,12 +10,7 @@ export interface PinyinChartCell {
 }
 
 export type PinyinArticulationGroupId =
-	| "all"
-	| "jqx"
-	| "zhchshr"
-	| "zcs"
-	| "umlaut"
-	| "nasals";
+	"all" | "jqx" | "zhchshr" | "zcs" | "umlaut" | "nasals";
 
 export interface PinyinArticulationGuide {
 	id: PinyinArticulationGroupId;

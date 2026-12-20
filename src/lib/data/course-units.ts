@@ -2,12 +2,7 @@ import type { WordCategory } from "#lib/data/word-banks";
 import type { LabMode } from "#lib/state/tone-lab.svelte";
 
 export type CourseStepKind =
-	| "grammar"
-	| "tones"
-	| "vocabulary"
-	| "hanzi"
-	| "sentences"
-	| "reader";
+	"grammar" | "tones" | "vocabulary" | "hanzi" | "sentences" | "reader";
 
 export const COURSE_STEP_KINDS: readonly CourseStepKind[] = [
 	"grammar",
