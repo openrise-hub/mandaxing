@@ -2,12 +2,7 @@ import { en } from "#lib/i18n/locales/en";
 import { es } from "#lib/i18n/locales/es";
 
 export type SyntaxRole =
-	| "subject"
-	| "time"
-	| "location"
-	| "negation"
-	| "verb"
-	| "object";
+	"subject" | "time" | "location" | "negation" | "verb" | "object";
 
 export interface SyntaxWord {
 	id: string;
@@ -34,11 +29,7 @@ export interface SyntaxSentence {
 }
 
 export type ValidationMessageKey =
-	| "empty"
-	| "correct"
-	| "correctAlternative"
-	| "partialValid"
-	| "mismatch";
+	"empty" | "correct" | "correctAlternative" | "partialValid" | "mismatch";
 
 export type RoleOrderReasonKey =
 	| "validOrder"

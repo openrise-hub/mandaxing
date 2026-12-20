@@ -11,10 +11,7 @@ import {
 import type { SyntaxSentence } from "#lib/syntax/validator";
 
 export type CheckpointQuestionKind =
-	| "listening"
-	| "vocabulary"
-	| "hanzi"
-	| "comprehension";
+	"listening" | "vocabulary" | "hanzi" | "comprehension";
 
 export interface CheckpointQuestion {
 	id: string;
