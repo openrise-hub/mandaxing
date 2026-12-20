@@ -179,11 +179,11 @@ importers:
         specifier: 5.3.1
         version: 5.3.1
       '@ui-sdk/core':
-        specifier: 0.1.0-beta.25
-        version: 0.1.0-beta.25
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26
       '@ui-sdk/svelte':
-        specifier: 0.1.0-beta.25
-        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)
+        specifier: 0.1.0-beta.26
+        version: 0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.60.2)
       dexie:
         specifier: 4.4.7
         version: 4.4.7
@@ -710,13 +710,13 @@ packages:
   '@types/node@26.6.5':
     resolution: {integrity: sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg==}
 
-  '@ui-sdk/core@0.1.0-beta.25':
-    resolution: {integrity: sha512-hKF2mFYdD+nzW8j6M38wXeLPWz/EP1D3DsoXN0XEjnRxTXNgTJvoAiL+MOl7xoqMPqMGQAeKx2shNeRB0xh7yg==}
+  '@ui-sdk/core@0.1.0-beta.26':
+    resolution: {integrity: sha512-VP0AQxU2PBtFuVSXFUew4p80KVy0HuQY9rDKTgqO6C3ipRDeVSEsG7gX/nT3pJmm0Lb0ecXF6aJnURHsvcUuqw==}
 
-  '@ui-sdk/svelte@0.1.0-beta.25':
-    resolution: {integrity: sha512-fqzDbWSZOjIqOz/bEMKee1BI2Ocsa/7/QTmBOdTYgg6EYjtgHvrrqeSBr6abRxOCLTfpk6DLM+X2BE5vGTqBmg==}
+  '@ui-sdk/svelte@0.1.0-beta.26':
+    resolution: {integrity: sha512-a216c1X1iTCNA6OM+AZVXrlhFBUTsJ8yqxzN4YfnWYABPhBMcbuJ5JS0bIBjcKvJOD4/wUV114lUD+U3K0mc2A==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.25
+      '@ui-sdk/core': ^0.1.0-beta.26
       svelte: '>=5.33'
 
   '@vitest/mocker@5.1.2':
@@ -1714,11 +1714,11 @@ snapshots:
       undici-types: 8.9.0
     optional: true
 
-  '@ui-sdk/core@0.1.0-beta.25': {}
+  '@ui-sdk/core@0.1.0-beta.26': {}
 
-  '@ui-sdk/svelte@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.25)(svelte@5.60.2)':
+  '@ui-sdk/svelte@0.1.0-beta.26(@ui-sdk/core@0.1.0-beta.26)(svelte@5.60.2)':
     dependencies:
-      '@ui-sdk/core': 0.1.0-beta.25
+      '@ui-sdk/core': 0.1.0-beta.26
       svelte: 5.60.2
 
   '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.5)(jiti@2.7.0)(yaml@2.9.1))':
