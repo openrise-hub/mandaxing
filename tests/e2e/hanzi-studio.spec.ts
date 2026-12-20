@@ -25,6 +25,7 @@ test("accepts a trace along the guide and marks the character mastered", async (
 }) => {
 	const canvas = page.getByRole("img", { name: "什" });
 	await expect(canvas).toBeVisible();
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
 	const box = await canvas.boundingBox();
 	expect(box).not.toBeNull();
 	if (!box) return;
@@ -32,8 +33,8 @@ test("accepts a trace along the guide and marks the character mastered", async (
 		x: box.x + (x / 1024) * box.width,
 		y: box.y + (y / 1024) * box.height,
 	});
-	const start = toScreen(100, 500);
-	const end = toScreen(900, 500);
+	const start = toScreen(200, 100);
+	const end = toScreen(800, 700);
 	await page.mouse.move(start.x, start.y);
 	await page.mouse.down();
 	await page.mouse.move(end.x, end.y, { steps: 20 });
@@ -47,6 +48,7 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 }) => {
 	const canvas = page.getByRole("img", { name: "什" });
 	await expect(canvas).toBeVisible();
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
 	const box = await canvas.boundingBox();
 	expect(box).not.toBeNull();
 	if (!box) return;
@@ -54,8 +56,8 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 		x: box.x + (x / 1024) * box.width,
 		y: box.y + (y / 1024) * box.height,
 	});
-	const start = toScreen(900, 100);
-	const end = toScreen(900, 900);
+	const start = toScreen(200, 800);
+	const end = toScreen(800, 200);
 	await page.mouse.move(start.x, start.y);
 	await page.mouse.down();
 	await page.mouse.move(end.x, end.y, { steps: 20 });
@@ -64,4 +66,22 @@ test("rejects a trace that does not start at the stroke beginning", async ({
 		page.getByText("Start at the beginning of the stroke"),
 	).toBeVisible();
 	await expect(page.getByText("Strokes 0/1")).toBeVisible();
+});
+
+test("plays stroke demo, toggles blind recall with hint, and filters by radical", async ({
+	page,
+}) => {
+	await expect(page.getByText("Strokes 0/1")).toBeVisible();
+
+	await page.getByRole("button", { name: "Watch demo" }).click();
+	await expect(page.getByRole("button", { name: "Stop demo" })).toBeVisible();
+	await page.getByRole("button", { name: "Stop demo" }).click();
+
+	await page.getByRole("button", { name: "Blind recall" }).click();
+	const hintButton = page.getByRole("button", { name: "Show hint" });
+	await expect(hintButton).toBeVisible();
+	await hintButton.click();
+
+	await page.getByRole("button", { name: /By radical/i }).click();
+	await expect(page.getByRole("button", { name: /亻/ })).toBeVisible();
 });

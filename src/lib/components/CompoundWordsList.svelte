@@ -1,16 +1,16 @@
 <script lang="ts">
+	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
-	import type { WordBankEntry } from "#lib/types/catalogs";
 
 	interface Props {
-		items: WordBankEntry[];
+		items: AnyWordBankItem[];
 	}
 
 	let { items }: Props = $props();
 </script>
 
 <section class="mech-card flex flex-col gap-3 p-4">
-	<h2 class="font-display text-sm font-bold uppercase tracking-wide">
+	<h2 class="font-display text-sm font-bold text-ink">
 		{t().hanziStudio.compoundWords}
 	</h2>
 	<ul class="flex flex-wrap gap-2">

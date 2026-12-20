@@ -1,0 +1,604 @@
+[
+	{
+		"id": "wb19_bi",
+		"characters": "比",
+		"pinyin": "bǐ",
+		"syllables": ["bi"],
+		"tones": [3],
+		"en": "Than (comparison marker)",
+		"es": "Más que (comparación)",
+		"breakdown": [
+			{
+				"character": "比",
+				"radical": "比",
+				"radicalMeaning": { "en": "compare", "es": "comparar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_guo",
+		"characters": "过",
+		"pinyin": "guo",
+		"syllables": ["guo"],
+		"tones": [4],
+		"en": "Experiential particle (have done before)",
+		"es": "Partícula de experiencia pasada",
+		"breakdown": [
+			{
+				"character": "过",
+				"radical": "辶",
+				"radicalMeaning": { "en": "pass/experience", "es": "pasar" },
+				"phonetic": "寸",
+				"phoneticHint": "cùn"
+			}
+		]
+	},
+	{
+		"id": "wb19_zhe",
+		"characters": "着",
+		"pinyin": "zhe",
+		"syllables": ["zhe"],
+		"tones": [1],
+		"en": "Ongoing state particle",
+		"es": "Partícula de estado continuo",
+		"breakdown": [
+			{
+				"character": "着",
+				"radical": "目",
+				"radicalMeaning": { "en": "aspect/continuing", "es": "continuidad" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_de_comp",
+		"characters": "得",
+		"pinyin": "de",
+		"syllables": ["de"],
+		"tones": [0],
+		"en": "Complement degree particle",
+		"es": "Partícula de grado o resultado",
+		"breakdown": [
+			{
+				"character": "得",
+				"radical": "彳",
+				"radicalMeaning": { "en": "obtain/particle", "es": "obtener" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_zhengzai",
+		"characters": "正在",
+		"pinyin": "zhèngzài",
+		"syllables": ["zheng", "zai"],
+		"tones": [4, 4],
+		"en": "In the middle of doing (progressive)",
+		"es": "Estar haciendo ahora",
+		"breakdown": [
+			{
+				"character": "正",
+				"radical": "止",
+				"radicalMeaning": { "en": "right now", "es": "justo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "在",
+				"radical": "土",
+				"radicalMeaning": { "en": "be at", "es": "estar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_yijing",
+		"characters": "已经",
+		"pinyin": "yǐjīng",
+		"syllables": ["yi", "jing"],
+		"tones": [3, 1],
+		"en": "Already",
+		"es": "Ya",
+		"breakdown": [
+			{
+				"character": "已",
+				"radical": "己",
+				"radicalMeaning": { "en": "already", "es": "ya" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "经",
+				"radical": "纟",
+				"radicalMeaning": { "en": "pass through", "es": "pasar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_hai",
+		"characters": "还",
+		"pinyin": "hái",
+		"syllables": ["hai"],
+		"tones": [2],
+		"en": "Still, also, yet",
+		"es": "Todavía, aún, además",
+		"breakdown": [
+			{
+				"character": "还",
+				"radical": "辶",
+				"radicalMeaning": { "en": "still/return", "es": "aún" },
+				"phonetic": "不",
+				"phoneticHint": "bù"
+			}
+		]
+	},
+	{
+		"id": "wb19_jiu",
+		"characters": "就",
+		"pinyin": "jiù",
+		"syllables": ["jiu"],
+		"tones": [4],
+		"en": "Then, right away, just",
+		"es": "Entonces, enseguida",
+		"breakdown": [
+			{
+				"character": "就",
+				"radical": "尤",
+				"radicalMeaning": { "en": "approach/then", "es": "luego" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_cai",
+		"characters": "才",
+		"pinyin": "cái",
+		"syllables": ["cai"],
+		"tones": [2],
+		"en": "Not until, only then",
+		"es": "Recién, apenas",
+		"breakdown": [
+			{
+				"character": "才",
+				"radical": "扌",
+				"radicalMeaning": { "en": "talent/only then", "es": "apenas" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_zai",
+		"characters": "再",
+		"pinyin": "zài",
+		"syllables": ["zai"],
+		"tones": [4],
+		"en": "Again (future action)",
+		"es": "Otra vez, de nuevo",
+		"breakdown": [
+			{
+				"character": "再",
+				"radical": "冂",
+				"radicalMeaning": { "en": "again", "es": "otra vez" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_zui",
+		"characters": "最",
+		"pinyin": "zuì",
+		"syllables": ["zui"],
+		"tones": [4],
+		"en": "Most, -est (superlative)",
+		"es": "El más (superlativo)",
+		"breakdown": [
+			{
+				"character": "最",
+				"radical": "曰",
+				"radicalMeaning": { "en": "most", "es": "lo máximo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_geng",
+		"characters": "更",
+		"pinyin": "gèng",
+		"syllables": ["geng"],
+		"tones": [4],
+		"en": "Even more",
+		"es": "Aún más",
+		"breakdown": [
+			{
+				"character": "更",
+				"radical": "一",
+				"radicalMeaning": { "en": "more/change", "es": "más" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_feichang",
+		"characters": "非常",
+		"pinyin": "fēicháng",
+		"syllables": ["fei", "chang"],
+		"tones": [1, 2],
+		"en": "Extremely, very",
+		"es": "Muy, sumamente",
+		"breakdown": [
+			{
+				"character": "非",
+				"radical": "非",
+				"radicalMeaning": { "en": "not/unusual", "es": "no común" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "常",
+				"radical": "巾",
+				"radicalMeaning": { "en": "ordinary", "es": "común" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_tebie",
+		"characters": "特别",
+		"pinyin": "tèbié",
+		"syllables": ["te", "bie"],
+		"tones": [4, 2],
+		"en": "Especially, special",
+		"es": "Especialmente",
+		"breakdown": [
+			{
+				"character": "特",
+				"radical": "牜",
+				"radicalMeaning": { "en": "special", "es": "especial" },
+				"phonetic": "寺",
+				"phoneticHint": "sì"
+			},
+			{
+				"character": "别",
+				"radical": "刂",
+				"radicalMeaning": { "en": "separate", "es": "distinto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_zhen",
+		"characters": "真",
+		"pinyin": "zhēn",
+		"syllables": ["zhen"],
+		"tones": [1],
+		"en": "Really, truly",
+		"es": "Verdaderamente, de verdad",
+		"breakdown": [
+			{
+				"character": "真",
+				"radical": "目",
+				"radicalMeaning": { "en": "true", "es": "verdad" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_gangcai",
+		"characters": "刚才",
+		"pinyin": "gāngcái",
+		"syllables": ["gang", "cai"],
+		"tones": [1, 2],
+		"en": "Just now, a moment ago",
+		"es": "Hace un momento",
+		"breakdown": [
+			{
+				"character": "刚",
+				"radical": "刂",
+				"radicalMeaning": { "en": "just", "es": "justo" },
+				"phonetic": "冈",
+				"phoneticHint": "gāng"
+			},
+			{
+				"character": "才",
+				"radical": "扌",
+				"radicalMeaning": { "en": "just now", "es": "recién" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_yiqian",
+		"characters": "以前",
+		"pinyin": "yǐqián",
+		"syllables": ["yi", "qian"],
+		"tones": [3, 2],
+		"en": "Before, previously",
+		"es": "Antes",
+		"breakdown": [
+			{
+				"character": "以",
+				"radical": "人",
+				"radicalMeaning": { "en": "by/time", "es": "por" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "前",
+				"radical": "刂",
+				"radicalMeaning": { "en": "front/before", "es": "delante/antes" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_yihou",
+		"characters": "以后",
+		"pinyin": "yǐhòu",
+		"syllables": ["yi", "hou"],
+		"tones": [3, 4],
+		"en": "Afterwards, later",
+		"es": "Después",
+		"breakdown": [
+			{
+				"character": "以",
+				"radical": "人",
+				"radicalMeaning": { "en": "by/time", "es": "por" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "后",
+				"radical": "口",
+				"radicalMeaning": { "en": "after", "es": "después" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_suiran",
+		"characters": "虽然",
+		"pinyin": "suīrán",
+		"syllables": ["sui", "ran"],
+		"tones": [1, 2],
+		"en": "Although, even though",
+		"es": "Aunque",
+		"breakdown": [
+			{
+				"character": "虽",
+				"radical": "口",
+				"radicalMeaning": { "en": "although", "es": "aunque" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "然",
+				"radical": "灬",
+				"radicalMeaning": { "en": "so/thus", "es": "así" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_danshi",
+		"characters": "但是",
+		"pinyin": "dànshì",
+		"syllables": ["dan", "shi"],
+		"tones": [4, 4],
+		"en": "But, however",
+		"es": "Pero, sin embargo",
+		"breakdown": [
+			{
+				"character": "但",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/but", "es": "pero" },
+				"phonetic": "旦",
+				"phoneticHint": "dàn"
+			},
+			{
+				"character": "是",
+				"radical": "日",
+				"radicalMeaning": { "en": "is", "es": "es" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_ruguo",
+		"characters": "如果",
+		"pinyin": "rúguǒ",
+		"syllables": ["ru", "guo"],
+		"tones": [2, 3],
+		"en": "If",
+		"es": "Si (condicional)",
+		"breakdown": [
+			{
+				"character": "如",
+				"radical": "女",
+				"radicalMeaning": { "en": "if/like", "es": "como/si" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "果",
+				"radical": "木",
+				"radicalMeaning": { "en": "fruit/result", "es": "fruto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_chule",
+		"characters": "除了",
+		"pinyin": "chúle",
+		"syllables": ["chu", "le"],
+		"tones": [2, 0],
+		"en": "Except, besides",
+		"es": "Además de, excepto",
+		"breakdown": [
+			{
+				"character": "除",
+				"radical": "阝",
+				"radicalMeaning": { "en": "remove/besides", "es": "excepto" },
+				"phonetic": "余",
+				"phoneticHint": "yú"
+			},
+			{
+				"character": "了",
+				"radical": "亅",
+				"radicalMeaning": { "en": "particle", "es": "partícula" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_weile",
+		"characters": "为了",
+		"pinyin": "wèile",
+		"syllables": ["wei", "le"],
+		"tones": [4, 0],
+		"en": "In order to, for",
+		"es": "Para, con el fin de",
+		"breakdown": [
+			{
+				"character": "为",
+				"radical": "丶",
+				"radicalMeaning": { "en": "for", "es": "para" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "了",
+				"radical": "亅",
+				"radicalMeaning": { "en": "particle", "es": "partícula" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_keneng",
+		"characters": "可能",
+		"pinyin": "kěnéng",
+		"syllables": ["ke", "neng"],
+		"tones": [3, 2],
+		"en": "Maybe, possible",
+		"es": "Posible, tal vez",
+		"breakdown": [
+			{
+				"character": "可",
+				"radical": "口",
+				"radicalMeaning": { "en": "can/may", "es": "poder" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "能",
+				"radical": "月",
+				"radicalMeaning": { "en": "able", "es": "capaz" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_yiding",
+		"characters": "一定",
+		"pinyin": "yídìng",
+		"syllables": ["yi", "ding"],
+		"tones": [2, 4],
+		"en": "Definitely, certainly",
+		"es": "Seguro, sin duda",
+		"breakdown": [
+			{
+				"character": "一",
+				"radical": "一",
+				"radicalMeaning": { "en": "one", "es": "uno" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "定",
+				"radical": "宀",
+				"radicalMeaning": { "en": "fixed/sure", "es": "fijo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_gei",
+		"characters": "给",
+		"pinyin": "gěi",
+		"syllables": ["gei"],
+		"tones": [3],
+		"en": "To give, for",
+		"es": "Dar, para",
+		"breakdown": [
+			{
+				"character": "给",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk/supply", "es": "dar" },
+				"phonetic": "合",
+				"phoneticHint": "hé"
+			}
+		]
+	},
+	{
+		"id": "wb19_dui_prep",
+		"characters": "对",
+		"pinyin": "duì",
+		"syllables": ["dui"],
+		"tones": [4],
+		"en": "Toward, to, correct",
+		"es": "Hacia, para, correcto",
+		"breakdown": [
+			{
+				"character": "对",
+				"radical": "寸",
+				"radicalMeaning": { "en": "hand/facing", "es": "frente a" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb19_ba_particle",
+		"characters": "吧",
+		"pinyin": "ba",
+		"syllables": ["ba"],
+		"tones": [0],
+		"en": "Suggestion / softening particle",
+		"es": "Partícula de sugerencia",
+		"breakdown": [
+			{
+				"character": "吧",
+				"radical": "口",
+				"radicalMeaning": { "en": "mouth/particle", "es": "partícula" },
+				"phonetic": "巴",
+				"phoneticHint": "bā"
+			}
+		]
+	}
+]

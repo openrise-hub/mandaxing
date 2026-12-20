@@ -115,5 +115,32 @@
 		"tones": [4, 4],
 		"en": "Goodbye",
 		"es": "Adiós"
+	},
+	{
+		"id": "wb1_dajia",
+		"characters": "大家",
+		"pinyin": "dàjiā",
+		"syllables": ["da", "jia"],
+		"tones": [4, 1],
+		"en": "Everyone",
+		"es": "Todos"
+	},
+	{
+		"id": "wb1_ziji",
+		"characters": "自己",
+		"pinyin": "zìjǐ",
+		"syllables": ["zi", "ji"],
+		"tones": [4, 3],
+		"en": "Oneself",
+		"es": "Uno mismo"
+	},
+	{
+		"id": "wb1_zhe",
+		"characters": "这",
+		"pinyin": "zhè",
+		"syllables": ["zhe"],
+		"tones": [4],
+		"en": "This",
+		"es": "Este, esto"
 	}
 ]

@@ -8,6 +8,7 @@
 		canUse: boolean;
 		unavailable: boolean;
 		offline: boolean;
+		micError?: "denied" | "unavailable" | null | undefined;
 		onListen: () => void;
 		onRecord: () => void;
 		onStop: () => void;
@@ -20,6 +21,7 @@
 		canUse,
 		unavailable,
 		offline,
+		micError = null,
 		onListen,
 		onRecord,
 		onStop,
@@ -55,7 +57,15 @@
 		</button>
 	{/if}
 	<div class="ml-auto flex items-center gap-2" role="status" aria-live="polite">
-		{#if offline}
+		{#if micError === "denied"}
+			<span class="data-pill bg-alert px-2 py-1 text-xs font-bold text-card">
+				{t().toneLab.micDenied}
+			</span>
+		{:else if micError === "unavailable"}
+			<span class="data-pill bg-alert px-2 py-1 text-xs font-bold text-card">
+				{t().toneLab.micUnavailable}
+			</span>
+		{:else if offline}
 			<span class="data-pill px-2 py-1 text-xs">{t().common.offline}</span>
 		{:else if unavailable}
 			<span class="data-pill px-2 py-1 text-xs">{t().common.audioUnavailable}</span>

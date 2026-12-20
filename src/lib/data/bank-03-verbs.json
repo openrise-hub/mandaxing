@@ -11,7 +11,10 @@
 			{
 				"character": "是",
 				"radical": "日",
-				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"radicalMeaning": {
+					"en": "sun",
+					"es": "sol"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -29,7 +32,10 @@
 			{
 				"character": "有",
 				"radical": "月",
-				"radicalMeaning": { "en": "moon", "es": "luna" },
+				"radicalMeaning": {
+					"en": "moon",
+					"es": "luna"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -47,7 +53,10 @@
 			{
 				"character": "在",
 				"radical": "土",
-				"radicalMeaning": { "en": "earth", "es": "tierra" },
+				"radicalMeaning": {
+					"en": "earth",
+					"es": "tierra"
+				},
 				"phonetic": "才",
 				"phoneticHint": "cái"
 			}
@@ -65,7 +74,10 @@
 			{
 				"character": "要",
 				"radical": "覀",
-				"radicalMeaning": { "en": "cover", "es": "cubierta" },
+				"radicalMeaning": {
+					"en": "cover",
+					"es": "cubierta"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -83,7 +95,10 @@
 			{
 				"character": "想",
 				"radical": "心",
-				"radicalMeaning": { "en": "heart", "es": "corazón" },
+				"radicalMeaning": {
+					"en": "heart",
+					"es": "corazón"
+				},
 				"phonetic": "相",
 				"phoneticHint": "xiāng"
 			}
@@ -101,7 +116,10 @@
 			{
 				"character": "去",
 				"radical": "厶",
-				"radicalMeaning": { "en": "private", "es": "privado" },
+				"radicalMeaning": {
+					"en": "private",
+					"es": "privado"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -119,7 +137,10 @@
 			{
 				"character": "来",
 				"radical": "木",
-				"radicalMeaning": { "en": "tree", "es": "árbol" },
+				"radicalMeaning": {
+					"en": "tree",
+					"es": "árbol"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -137,7 +158,10 @@
 			{
 				"character": "吃",
 				"radical": "口",
-				"radicalMeaning": { "en": "mouth", "es": "boca" },
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
 				"phonetic": "乞",
 				"phoneticHint": "qǐ"
 			}
@@ -155,7 +179,10 @@
 			{
 				"character": "喝",
 				"radical": "口",
-				"radicalMeaning": { "en": "mouth", "es": "boca" },
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
 				"phonetic": "曷",
 				"phoneticHint": "hé"
 			}
@@ -173,7 +200,10 @@
 			{
 				"character": "买",
 				"radical": "乛",
-				"radicalMeaning": { "en": "hook", "es": "gancho" },
+				"radicalMeaning": {
+					"en": "hook",
+					"es": "gancho"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -191,7 +221,10 @@
 			{
 				"character": "看",
 				"radical": "目",
-				"radicalMeaning": { "en": "eye", "es": "ojo" },
+				"radicalMeaning": {
+					"en": "eye",
+					"es": "ojo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -209,7 +242,10 @@
 			{
 				"character": "听",
 				"radical": "口",
-				"radicalMeaning": { "en": "mouth", "es": "boca" },
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -227,7 +263,10 @@
 			{
 				"character": "说",
 				"radical": "讠",
-				"radicalMeaning": { "en": "speech", "es": "habla" },
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -245,7 +284,354 @@
 			{
 				"character": "做",
 				"radical": "亻",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_jiao",
+		"characters": "叫",
+		"pinyin": "jiào",
+		"syllables": ["jiao"],
+		"tones": [4],
+		"en": "To be called, to call",
+		"es": "Llamarse, llamar",
+		"breakdown": [
+			{
+				"character": "叫",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "丩",
+				"phoneticHint": "jiū"
+			}
+		]
+	},
+	{
+		"id": "wb3_ai",
+		"characters": "爱",
+		"pinyin": "ài",
+		"syllables": ["ai"],
+		"tones": [4],
+		"en": "To love",
+		"es": "Amar",
+		"breakdown": [
+			{
+				"character": "爱",
+				"radical": "爫",
+				"radicalMeaning": {
+					"en": "claw/care",
+					"es": "garra/cuidado"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_xihuan",
+		"characters": "喜欢",
+		"pinyin": "xǐhuan",
+		"syllables": ["xi", "huan"],
+		"tones": [3, 0],
+		"en": "To like",
+		"es": "Gustar",
+		"breakdown": [
+			{
+				"character": "喜",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "欢",
+				"radical": "欠",
+				"radicalMeaning": {
+					"en": "breath/joy",
+					"es": "aliento/alegría"
+				},
+				"phonetic": "又",
+				"phoneticHint": "yòu"
+			}
+		]
+	},
+	{
+		"id": "wb3_xuexi",
+		"characters": "学习",
+		"pinyin": "xuéxí",
+		"syllables": ["xue", "xi"],
+		"tones": [2, 2],
+		"en": "To study, to learn",
+		"es": "Estudiar, aprender",
+		"breakdown": [
+			{
+				"character": "学",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "习",
+				"radical": "乙",
+				"radicalMeaning": {
+					"en": "wing/practice",
+					"es": "ala/práctica"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_gongzuo",
+		"characters": "工作",
+		"pinyin": "gōngzuò",
+		"syllables": ["gong", "zuo"],
+		"tones": [1, 4],
+		"en": "To work, job",
+		"es": "Trabajar, trabajo",
+		"breakdown": [
+			{
+				"character": "工",
+				"radical": "工",
+				"radicalMeaning": {
+					"en": "work",
+					"es": "trabajo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "作",
+				"radical": "亻",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "乍",
+				"phoneticHint": "zhà"
+			}
+		]
+	},
+	{
+		"id": "wb3_xie",
+		"characters": "写",
+		"pinyin": "xiě",
+		"syllables": ["xie"],
+		"tones": [3],
+		"en": "To write",
+		"es": "Escribir",
+		"breakdown": [
+			{
+				"character": "写",
+				"radical": "冖",
+				"radicalMeaning": {
+					"en": "cover",
+					"es": "cubierta"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_du",
+		"characters": "读",
+		"pinyin": "dú",
+		"syllables": ["du"],
+		"tones": [2],
+		"en": "To read aloud",
+		"es": "Leer",
+		"breakdown": [
+			{
+				"character": "读",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "卖",
+				"phoneticHint": "mài"
+			}
+		]
+	},
+	{
+		"id": "wb3_zhu",
+		"characters": "住",
+		"pinyin": "zhù",
+		"syllables": ["zhu"],
+		"tones": [4],
+		"en": "To live, to stay",
+		"es": "Vivir, alojarse",
+		"breakdown": [
+			{
+				"character": "住",
+				"radical": "亻",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "主",
+				"phoneticHint": "zhǔ"
+			}
+		]
+	},
+	{
+		"id": "wb3_hui_return",
+		"characters": "回",
+		"pinyin": "huí",
+		"syllables": ["hui"],
+		"tones": [2],
+		"en": "To return",
+		"es": "Volver, regresar",
+		"breakdown": [
+			{
+				"character": "回",
+				"radical": "囗",
+				"radicalMeaning": {
+					"en": "enclosure",
+					"es": "recinto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_renshi",
+		"characters": "认识",
+		"pinyin": "rènshi",
+		"syllables": ["ren", "shi"],
+		"tones": [4, 0],
+		"en": "To know, to meet",
+		"es": "Conocer",
+		"breakdown": [
+			{
+				"character": "认",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "人",
+				"phoneticHint": "rén"
+			},
+			{
+				"character": "识",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "只",
+				"phoneticHint": "zhǐ"
+			}
+		]
+	},
+	{
+		"id": "wb3_hui_can",
+		"characters": "会",
+		"pinyin": "huì",
+		"syllables": ["hui"],
+		"tones": [4],
+		"en": "Can (learned skill)",
+		"es": "Saber hacer, poder",
+		"breakdown": [
+			{
+				"character": "会",
+				"radical": "人",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "云",
+				"phoneticHint": "yún"
+			}
+		]
+	},
+	{
+		"id": "wb3_neng",
+		"characters": "能",
+		"pinyin": "néng",
+		"syllables": ["neng"],
+		"tones": [2],
+		"en": "Can, to be able to",
+		"es": "Poder, ser capaz",
+		"breakdown": [
+			{
+				"character": "能",
+				"radical": "月",
+				"radicalMeaning": {
+					"en": "flesh/ability",
+					"es": "fuerza/capacidad"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_shuijiao",
+		"characters": "睡觉",
+		"pinyin": "shuìjiào",
+		"syllables": ["shui", "jiao"],
+		"tones": [4, 4],
+		"en": "To sleep",
+		"es": "Dormir",
+		"breakdown": [
+			{
+				"character": "睡",
+				"radical": "目",
+				"radicalMeaning": {
+					"en": "eye",
+					"es": "ojo"
+				},
+				"phonetic": "垂",
+				"phoneticHint": "chuí"
+			},
+			{
+				"character": "觉",
+				"radical": "见",
+				"radicalMeaning": {
+					"en": "see/feel",
+					"es": "ver/sentir"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb3_kai",
+		"characters": "开",
+		"pinyin": "kāi",
+		"syllables": ["kai"],
+		"tones": [1],
+		"en": "To open, to drive",
+		"es": "Abrir, conducir",
+		"breakdown": [
+			{
+				"character": "开",
+				"radical": "廾",
+				"radicalMeaning": {
+					"en": "two hands",
+					"es": "dos manos"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}

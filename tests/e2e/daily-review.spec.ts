@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("grades a card and shrinks the due queue", async ({ page }) => {
 	await page.goto("/");
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 35")).toBeVisible();
+	await expect(page.getByText("Due now: 20")).toBeVisible();
 	await expect(page.getByText("我")).toBeVisible();
 
 	await page.getByRole("button", { name: "Show answer" }).click();
@@ -11,7 +11,7 @@ test("grades a card and shrinks the due queue", async ({ page }) => {
 	await expect(page.getByText("I, me")).toBeVisible();
 	await page.keyboard.press("Digit3");
 
-	await expect(page.getByText("Due now: 34")).toBeVisible();
+	await expect(page.getByText("Due now: 19")).toBeVisible();
 	await expect(page.getByText("你")).toBeVisible();
 
 	const stored = await page.evaluate(async () => {

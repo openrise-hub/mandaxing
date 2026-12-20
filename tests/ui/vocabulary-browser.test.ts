@@ -1,3 +1,4 @@
+import { render } from "svelte/server";
 import { beforeEach, describe, expect, it } from "vitest";
 import VocabularyBrowser from "#lib/components/VocabularyBrowser.svelte";
 import { CATEGORIES, wordMatrix } from "#lib/state/word-matrix.svelte";
@@ -8,12 +9,28 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		wordMatrix.searchQuery = "";
 	});
 
-	it("exports VocabularyBrowser component", () => {
-		expect(VocabularyBrowser).toBeDefined();
+	it("renders VocabularyBrowser with ui-sdk Tabs, category ToggleGroup, and word table", () => {
+		const { body } = render(VocabularyBrowser);
+
+		expect(body).toContain("Vocabulary Matrix");
+		expect(body).not.toContain("outline-none");
+		expect(body).toContain('data-slot="tabs-list"');
+		expect(body).toContain('role="tablist"');
+		expect(body).toContain('role="tab"');
+		expect(body).toContain('role="tabpanel"');
+		expect(body).toContain('data-slot="toggle-group"');
+		expect(body).toContain("Dictation");
+		expect(body).toContain("All Levels");
+		expect(body).toContain("HSK 2");
+		expect(body).toContain("Pronouns");
+		expect(body).toContain("我");
+		expect(body).toContain("wǒ");
 	});
 
-	it("has 8 populated grammatical categories", () => {
-		expect(CATEGORIES).toHaveLength(8);
+	it("has 20 populated grammatical categories across HSK 1 and HSK 2", () => {
+		expect(CATEGORIES).toHaveLength(20);
+		expect(CATEGORIES.filter((cat) => cat.level === "HSK 1")).toHaveLength(12);
+		expect(CATEGORIES.filter((cat) => cat.level === "HSK 2")).toHaveLength(8);
 		for (const cat of CATEGORIES) {
 			expect(cat.items.length).toBeGreaterThan(0);
 		}

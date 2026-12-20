@@ -1,19 +1,22 @@
-import type { Grade } from "ts-fsrs";
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
-import bank01 from "#lib/data/bank-01-pronouns.json";
-import bank02 from "#lib/data/bank-02-questions.json";
-import bank03 from "#lib/data/bank-03-verbs.json";
+import { type Grade, Rating } from "ts-fsrs";
+import { AudioPlayer } from "#lib/audio/reference-audio";
+import {
+	type AnyWordBankItem,
+	CHARACTER_DETAILS_MAP,
+	getCategoryItemIds,
+	hasBreakdown,
+	WORD_BANK_BY_ID,
+	type WordCategory,
+} from "#lib/data/word-banks";
 import type { SRSCardRecord } from "#lib/db/database";
-import { getDueCards, initializeWordCards, submitReview } from "#lib/srs/queue";
+import {
+	DAILY_NEW_CARD_LIMIT,
+	getDueCards,
+	initializeWordCards,
+	submitReview,
+} from "#lib/srs/queue";
 import { previewRatings, type RatingPreview } from "#lib/srs/scheduler";
-import { STUDIO_CHARACTERS } from "#lib/state/hanzi-studio.svelte";
-import type {
-	ComponentBreakdown,
-	WordBankEntry,
-	WordBankItem,
-} from "#lib/types/catalogs";
+import type { ComponentBreakdown } from "#lib/types/catalogs";
 
 export interface ReviewCardView {
 	card: SRSCardRecord;
@@ -28,31 +31,14 @@ export interface ReviewCardView {
 
 export type ReviewStatus = "idle" | "loading" | "offline";
 
-const WORDS: Array<WordBankItem | WordBankEntry> = [
-	...(bank01 as WordBankItem[]),
-	...(bank02 as WordBankEntry[]),
-	...(bank03 as WordBankEntry[]),
-];
-
-const WORD_INDEX = new Map(WORDS.map((item) => [item.id, item]));
-
-const CHARACTER_AUDIO = new Map(
-	STUDIO_CHARACTERS.map((entry) => [
-		entry.character,
-		{ syllable: entry.syllable, tone: entry.tone },
-	]),
-);
-
-function firstBreakdown(
-	item: WordBankItem | WordBankEntry,
-): ComponentBreakdown | null {
-	if (!("breakdown" in item)) return null;
+function firstBreakdown(item: AnyWordBankItem): ComponentBreakdown | null {
+	if (!hasBreakdown(item)) return null;
 	return item.breakdown[0] ?? null;
 }
 
-function toView(card: SRSCardRecord): ReviewCardView | null {
+export function toReviewCardView(card: SRSCardRecord): ReviewCardView | null {
 	if (card.itemType === "word") {
-		const item = WORD_INDEX.get(card.itemId);
+		const item = WORD_BANK_BY_ID.get(card.itemId);
 		if (!item) return null;
 		return {
 			card,
@@ -65,26 +51,28 @@ function toView(card: SRSCardRecord): ReviewCardView | null {
 			tones: item.tones,
 		};
 	}
-	const audio = CHARACTER_AUDIO.get(card.itemId);
+	const details = CHARACTER_DETAILS_MAP.get(card.itemId);
 	return {
 		card,
 		characters: card.itemId,
-		pinyin: null,
-		en: null,
-		es: null,
-		breakdown: null,
-		syllables: audio ? [audio.syllable] : [],
-		tones: audio ? [audio.tone] : [],
+		pinyin: details?.pinyin || null,
+		en: details?.en || null,
+		es: details?.es || null,
+		breakdown: details?.breakdown ?? null,
+		syllables: details?.syllable ? [details.syllable] : [],
+		tones: details?.syllable ? [details.tone] : [],
 	};
 }
 
 class DailyReview {
 	status = $state<ReviewStatus>("idle");
 	queue = $state<ReviewCardView[]>([]);
+	categoryFilter = $state<WordCategory | null>(null);
 	revealed = $state(false);
 	submitting = $state(false);
 	playing = $state(false);
 	audioUnavailable = $state(false);
+	private player = new AudioPlayer();
 
 	get current(): ReviewCardView | undefined {
 		return this.queue[0];
@@ -99,10 +87,26 @@ class DailyReview {
 		return current ? previewRatings(current.card) : [];
 	}
 
+	setCategoryFilter(category: WordCategory | null): void {
+		this.categoryFilter = category;
+		this.revealed = false;
+		this.audioUnavailable = false;
+	}
+
+	async clearCategoryFilter(): Promise<void> {
+		this.setCategoryFilter(null);
+		await this.refresh();
+	}
+
 	private async refresh(): Promise<void> {
-		const due = await getDueCards();
+		const due = await getDueCards(new Date(), {
+			newCardLimit: this.categoryFilter ? undefined : DAILY_NEW_CARD_LIMIT,
+			categoryItemIds: this.categoryFilter
+				? getCategoryItemIds(this.categoryFilter)
+				: undefined,
+		});
 		this.queue = due.flatMap((card) => {
-			const view = toView(card);
+			const view = toReviewCardView(card);
 			return view ? [view] : [];
 		});
 	}
@@ -112,6 +116,17 @@ class DailyReview {
 		try {
 			await initializeWordCards();
 			await this.refresh();
+			this.status = "idle";
+		} catch {
+			this.status = "offline";
+		}
+	}
+
+	async rehydrate(): Promise<void> {
+		try {
+			await this.refresh();
+			this.revealed = false;
+			this.audioUnavailable = false;
 			this.status = "idle";
 		} catch {
 			this.status = "offline";
@@ -129,8 +144,14 @@ class DailyReview {
 		if (!current || this.submitting || !this.revealed) return;
 		this.submitting = true;
 		try {
-			await submitReview(current.card, rating);
-			this.queue = this.queue.slice(1);
+			const scheduled = await submitReview(current.card, rating);
+			const rest = this.queue.slice(1);
+			if (rating === Rating.Again) {
+				const requeued = toReviewCardView(scheduled.card);
+				this.queue = requeued ? [...rest, requeued] : rest;
+			} else {
+				this.queue = rest;
+			}
 			this.revealed = false;
 			this.audioUnavailable = false;
 		} catch {
@@ -142,22 +163,20 @@ class DailyReview {
 
 	async playAudio(): Promise<void> {
 		const current = this.current;
-		if (!current || this.playing || current.syllables.length === 0) return;
+		if (!current || current.syllables.length === 0) return;
 		this.audioUnavailable = false;
 		this.playing = true;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffers = await Promise.all(
-				current.syllables.map((syllable, index) =>
-					fetchAudioBuffer(context, syllable, current.tones[index] ?? 0),
-				),
+			await this.player.play(
+				current.syllables.map((syllable, index) => ({
+					syllable,
+					tone: current.tones[index] ?? 0,
+				})),
 			);
-			await playSequence(context, buffers);
 		} catch {
 			this.audioUnavailable = true;
 		} finally {
-			this.playing = false;
+			this.playing = this.player.playing;
 		}
 	}
 }

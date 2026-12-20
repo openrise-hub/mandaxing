@@ -1,0 +1,688 @@
+[
+	{
+		"id": "wb17_shangban",
+		"characters": "上班",
+		"pinyin": "shàng bān",
+		"syllables": ["shang", "ban"],
+		"tones": [4, 1],
+		"en": "To go to work",
+		"es": "Ir a trabajar",
+		"breakdown": [
+			{
+				"character": "上",
+				"radical": "一",
+				"radicalMeaning": { "en": "go up/start", "es": "subir/empezar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "班",
+				"radical": "王",
+				"radicalMeaning": { "en": "shift/class", "es": "turno/clase" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_xiaban",
+		"characters": "下班",
+		"pinyin": "xià bān",
+		"syllables": ["xia", "ban"],
+		"tones": [4, 1],
+		"en": "To finish work",
+		"es": "Salir del trabajo",
+		"breakdown": [
+			{
+				"character": "下",
+				"radical": "一",
+				"radicalMeaning": { "en": "down/finish", "es": "bajar/terminar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "班",
+				"radical": "王",
+				"radicalMeaning": { "en": "shift/class", "es": "turno" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_huiyi",
+		"characters": "会议",
+		"pinyin": "huìyì",
+		"syllables": ["hui", "yi"],
+		"tones": [4, 4],
+		"en": "Meeting, conference",
+		"es": "Reunión",
+		"breakdown": [
+			{
+				"character": "会",
+				"radical": "人",
+				"radicalMeaning": { "en": "gather", "es": "reunir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "议",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/discuss", "es": "discutir" },
+				"phonetic": "义",
+				"phoneticHint": "yì"
+			}
+		]
+	},
+	{
+		"id": "wb17_tongshi",
+		"characters": "同事",
+		"pinyin": "tóngshì",
+		"syllables": ["tong", "shi"],
+		"tones": [2, 4],
+		"en": "Colleague, coworker",
+		"es": "Colega, compañero de trabajo",
+		"breakdown": [
+			{
+				"character": "同",
+				"radical": "口",
+				"radicalMeaning": { "en": "same", "es": "mismo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "事",
+				"radical": "亅",
+				"radicalMeaning": { "en": "matter/affair", "es": "asunto" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_jieshao",
+		"characters": "介绍",
+		"pinyin": "jièshào",
+		"syllables": ["jie", "shao"],
+		"tones": [4, 4],
+		"en": "To introduce",
+		"es": "Presentar",
+		"breakdown": [
+			{
+				"character": "介",
+				"radical": "人",
+				"radicalMeaning": { "en": "between/introduce", "es": "presentar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "绍",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk/connect", "es": "conectar" },
+				"phonetic": "召",
+				"phoneticHint": "zhào"
+			}
+		]
+	},
+	{
+		"id": "wb17_bangzhu",
+		"characters": "帮助",
+		"pinyin": "bāngzhù",
+		"syllables": ["bang", "zhu"],
+		"tones": [1, 4],
+		"en": "To help, assist",
+		"es": "Ayudar",
+		"breakdown": [
+			{
+				"character": "帮",
+				"radical": "巾",
+				"radicalMeaning": { "en": "assist", "es": "ayudar" },
+				"phonetic": "邦",
+				"phoneticHint": "bāng"
+			},
+			{
+				"character": "助",
+				"radical": "力",
+				"radicalMeaning": { "en": "strength", "es": "fuerza" },
+				"phonetic": "且",
+				"phoneticHint": "qiě"
+			}
+		]
+	},
+	{
+		"id": "wb17_zhunbei",
+		"characters": "准备",
+		"pinyin": "zhǔnbèi",
+		"syllables": ["zhun", "bei"],
+		"tones": [3, 4],
+		"en": "To prepare",
+		"es": "Preparar",
+		"breakdown": [
+			{
+				"character": "准",
+				"radical": "冫",
+				"radicalMeaning": { "en": "accurate", "es": "exacto" },
+				"phonetic": "隹",
+				"phoneticHint": "zhuī"
+			},
+			{
+				"character": "备",
+				"radical": "夂",
+				"radicalMeaning": { "en": "equip/prepare", "es": "preparar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_wenti",
+		"characters": "问题",
+		"pinyin": "wèntí",
+		"syllables": ["wen", "ti"],
+		"tones": [4, 2],
+		"en": "Question, problem",
+		"es": "Pregunta, problema",
+		"breakdown": [
+			{
+				"character": "问",
+				"radical": "门",
+				"radicalMeaning": { "en": "ask", "es": "preguntar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "题",
+				"radical": "页",
+				"radicalMeaning": { "en": "head/topic", "es": "tema" },
+				"phonetic": "是",
+				"phoneticHint": "shì"
+			}
+		]
+	},
+	{
+		"id": "wb17_huida",
+		"characters": "回答",
+		"pinyin": "huídá",
+		"syllables": ["hui", "da"],
+		"tones": [2, 2],
+		"en": "To answer, reply",
+		"es": "Responder, contestar",
+		"breakdown": [
+			{
+				"character": "回",
+				"radical": "口",
+				"radicalMeaning": { "en": "return", "es": "devolver" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "答",
+				"radical": "竹",
+				"radicalMeaning": { "en": "bamboo/reply", "es": "responder" },
+				"phonetic": "合",
+				"phoneticHint": "hé"
+			}
+		]
+	},
+	{
+		"id": "wb17_kaoshi",
+		"characters": "考试",
+		"pinyin": "kǎoshì",
+		"syllables": ["kao", "shi"],
+		"tones": [3, 4],
+		"en": "Exam, test",
+		"es": "Examen",
+		"breakdown": [
+			{
+				"character": "考",
+				"radical": "耂",
+				"radicalMeaning": { "en": "test", "es": "examinar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "试",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/try", "es": "probar" },
+				"phonetic": "式",
+				"phoneticHint": "shì"
+			}
+		]
+	},
+	{
+		"id": "wb17_chengji",
+		"characters": "成绩",
+		"pinyin": "chéngjì",
+		"syllables": ["cheng", "ji"],
+		"tones": [2, 4],
+		"en": "Grade, result",
+		"es": "Calificación, resultado",
+		"breakdown": [
+			{
+				"character": "成",
+				"radical": "戈",
+				"radicalMeaning": { "en": "achieve", "es": "lograr" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "绩",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk/merit", "es": "logro" },
+				"phonetic": "责",
+				"phoneticHint": "zé"
+			}
+		]
+	},
+	{
+		"id": "wb17_fuxi",
+		"characters": "复习",
+		"pinyin": "fùxí",
+		"syllables": ["fu", "xi"],
+		"tones": [4, 2],
+		"en": "To review (lessons)",
+		"es": "Repasar",
+		"breakdown": [
+			{
+				"character": "复",
+				"radical": "夂",
+				"radicalMeaning": { "en": "repeat", "es": "repetir" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "习",
+				"radical": "乙",
+				"radicalMeaning": { "en": "wing/practice", "es": "practicar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_lianxi",
+		"characters": "练习",
+		"pinyin": "liànxí",
+		"syllables": ["lian", "xi"],
+		"tones": [4, 2],
+		"en": "To practice, exercise",
+		"es": "Practicar, ejercicio",
+		"breakdown": [
+			{
+				"character": "练",
+				"radical": "纟",
+				"radicalMeaning": { "en": "silk/train", "es": "entrenar" },
+				"phonetic": "东",
+				"phoneticHint": "dōng"
+			},
+			{
+				"character": "习",
+				"radical": "乙",
+				"radicalMeaning": { "en": "practice", "es": "practicar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_dong",
+		"characters": "懂",
+		"pinyin": "dǒng",
+		"syllables": ["dong"],
+		"tones": [3],
+		"en": "To understand",
+		"es": "Entender",
+		"breakdown": [
+			{
+				"character": "懂",
+				"radical": "忄",
+				"radicalMeaning": { "en": "heart/mind", "es": "mente" },
+				"phonetic": "董",
+				"phoneticHint": "dǒng"
+			}
+		]
+	},
+	{
+		"id": "wb17_mingbai",
+		"characters": "明白",
+		"pinyin": "míngbai",
+		"syllables": ["ming", "bai"],
+		"tones": [2, 2],
+		"en": "Clear, to understand",
+		"es": "Claro, comprender",
+		"breakdown": [
+			{
+				"character": "明",
+				"radical": "日",
+				"radicalMeaning": { "en": "bright", "es": "brillante" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "白",
+				"radical": "白",
+				"radicalMeaning": { "en": "clear/white", "es": "claro" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_qingchu",
+		"characters": "清楚",
+		"pinyin": "qīngchu",
+		"syllables": ["qing", "chu"],
+		"tones": [1, 3],
+		"en": "Clear, distinct",
+		"es": "Claro, nítido",
+		"breakdown": [
+			{
+				"character": "清",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water/clear", "es": "claro" },
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			},
+			{
+				"character": "楚",
+				"radical": "木",
+				"radicalMeaning": { "en": "neat/clear", "es": "nítido" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_nuli",
+		"characters": "努力",
+		"pinyin": "nǔlì",
+		"syllables": ["nu", "li"],
+		"tones": [3, 4],
+		"en": "Hardworking, to strive",
+		"es": "Esforzarse",
+		"breakdown": [
+			{
+				"character": "努",
+				"radical": "力",
+				"radicalMeaning": { "en": "effort", "es": "esfuerzo" },
+				"phonetic": "奴",
+				"phoneticHint": "nú"
+			},
+			{
+				"character": "力",
+				"radical": "力",
+				"radicalMeaning": { "en": "strength", "es": "fuerza" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_jiandan",
+		"characters": "简单",
+		"pinyin": "jiǎndān",
+		"syllables": ["jian", "dan"],
+		"tones": [3, 1],
+		"en": "Simple, uncomplicated",
+		"es": "Sencillo, simple",
+		"breakdown": [
+			{
+				"character": "简",
+				"radical": "竹",
+				"radicalMeaning": { "en": "bamboo/simple", "es": "simple" },
+				"phonetic": "间",
+				"phoneticHint": "jiān"
+			},
+			{
+				"character": "单",
+				"radical": "十",
+				"radicalMeaning": { "en": "single", "es": "único" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_rongyi",
+		"characters": "容易",
+		"pinyin": "róngyì",
+		"syllables": ["rong", "yi"],
+		"tones": [2, 4],
+		"en": "Easy",
+		"es": "Fácil",
+		"breakdown": [
+			{
+				"character": "容",
+				"radical": "宀",
+				"radicalMeaning": { "en": "contain/easy", "es": "contener" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "易",
+				"radical": "日",
+				"radicalMeaning": { "en": "easy/change", "es": "fácil" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_nan",
+		"characters": "难",
+		"pinyin": "nán",
+		"syllables": ["nan"],
+		"tones": [2],
+		"en": "Difficult, hard",
+		"es": "Difícil",
+		"breakdown": [
+			{
+				"character": "难",
+				"radical": "又",
+				"radicalMeaning": { "en": "difficult", "es": "difícil" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_zhongyao",
+		"characters": "重要",
+		"pinyin": "zhòngyào",
+		"syllables": ["zhong", "yao"],
+		"tones": [4, 4],
+		"en": "Important",
+		"es": "Importante",
+		"breakdown": [
+			{
+				"character": "重",
+				"radical": "里",
+				"radicalMeaning": { "en": "heavy/important", "es": "pesado" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "要",
+				"radical": "覀",
+				"radicalMeaning": { "en": "vital", "es": "esencial" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_yisi",
+		"characters": "意思",
+		"pinyin": "yìsi",
+		"syllables": ["yi", "si"],
+		"tones": [4, 1],
+		"en": "Meaning, interest",
+		"es": "Significado, sentido",
+		"breakdown": [
+			{
+				"character": "意",
+				"radical": "心",
+				"radicalMeaning": { "en": "mind/thought", "es": "idea" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "思",
+				"radical": "心",
+				"radicalMeaning": { "en": "think", "es": "pensar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_xiwang",
+		"characters": "希望",
+		"pinyin": "xīwàng",
+		"syllables": ["xi", "wang"],
+		"tones": [1, 4],
+		"en": "To hope, wish",
+		"es": "Esperar, desear",
+		"breakdown": [
+			{
+				"character": "希",
+				"radical": "巾",
+				"radicalMeaning": { "en": "hope", "es": "deseo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "望",
+				"radical": "月",
+				"radicalMeaning": { "en": "gaze/expect", "es": "mirar" },
+				"phonetic": "亡",
+				"phoneticHint": "wáng"
+			}
+		]
+	},
+	{
+		"id": "wb17_jueding",
+		"characters": "决定",
+		"pinyin": "juédìng",
+		"syllables": ["jue", "ding"],
+		"tones": [2, 4],
+		"en": "To decide, decision",
+		"es": "Decidir, decisión",
+		"breakdown": [
+			{
+				"character": "决",
+				"radical": "冫",
+				"radicalMeaning": { "en": "ice/decide", "es": "decidir" },
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			},
+			{
+				"character": "定",
+				"radical": "宀",
+				"radicalMeaning": { "en": "settle", "es": "fijar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_dasuan",
+		"characters": "打算",
+		"pinyin": "dǎsuàn",
+		"syllables": ["da", "suan"],
+		"tones": [3, 4],
+		"en": "To plan, intend",
+		"es": "Planear, pensar hacer",
+		"breakdown": [
+			{
+				"character": "打",
+				"radical": "扌",
+				"radicalMeaning": { "en": "hand/do", "es": "hacer" },
+				"phonetic": "丁",
+				"phoneticHint": "dīng"
+			},
+			{
+				"character": "算",
+				"radical": "竹",
+				"radicalMeaning": { "en": "bamboo/calculate", "es": "calcular" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb17_wangji",
+		"characters": "忘记",
+		"pinyin": "wàngjì",
+		"syllables": ["wang", "ji"],
+		"tones": [4, 4],
+		"en": "To forget",
+		"es": "Olvidar",
+		"breakdown": [
+			{
+				"character": "忘",
+				"radical": "心",
+				"radicalMeaning": { "en": "heart/forget", "es": "mente" },
+				"phonetic": "亡",
+				"phoneticHint": "wáng"
+			},
+			{
+				"character": "记",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/record", "es": "recordar" },
+				"phonetic": "己",
+				"phoneticHint": "jǐ"
+			}
+		]
+	},
+	{
+		"id": "wb17_jizhu",
+		"characters": "记住",
+		"pinyin": "jìzhù",
+		"syllables": ["ji", "zhu"],
+		"tones": [4, 4],
+		"en": "To remember firmly",
+		"es": "Recordar bien",
+		"breakdown": [
+			{
+				"character": "记",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/note", "es": "recordar" },
+				"phonetic": "己",
+				"phoneticHint": "jǐ"
+			},
+			{
+				"character": "住",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/hold", "es": "fijar" },
+				"phonetic": "主",
+				"phoneticHint": "zhǔ"
+			}
+		]
+	},
+	{
+		"id": "wb17_jinbu",
+		"characters": "进步",
+		"pinyin": "jìnbù",
+		"syllables": ["jin", "bu"],
+		"tones": [4, 4],
+		"en": "Progress, to improve",
+		"es": "Progresar, mejorar",
+		"breakdown": [
+			{
+				"character": "进",
+				"radical": "辶",
+				"radicalMeaning": { "en": "advance", "es": "avanzar" },
+				"phonetic": "井",
+				"phoneticHint": "jǐng"
+			},
+			{
+				"character": "步",
+				"radical": "止",
+				"radicalMeaning": { "en": "step", "es": "paso" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	}
+]

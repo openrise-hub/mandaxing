@@ -1,18 +1,21 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("exports a JSON backup and restores it", async ({ page }) => {
+test("exports a JSON backup, confirms overwrite, and restores it", async ({
+	page,
+}) => {
 	await page.goto("/");
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 35")).toBeVisible();
+	await expect(page.getByText("Due now: 20")).toBeVisible();
 
 	await page.getByRole("button", { name: "Show answer" }).click();
 	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 34")).toBeVisible();
+	await expect(page.getByText("Due now: 19")).toBeVisible();
 	await page.getByRole("button", { name: "Show answer" }).click();
 	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 33")).toBeVisible();
+	await expect(page.getByText("Due now: 18")).toBeVisible();
 
+	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const [download] = await Promise.all([
 		page.waitForEvent("download"),
 		page.getByRole("button", { name: "Export JSON" }).click(),
@@ -26,18 +29,42 @@ test("exports a JSON backup and restores it", async ({ page }) => {
 	>;
 	expect(payload.version).toBe(2);
 	expect((payload.reviews as unknown[]).length).toBe(2);
-	expect((payload.cards as unknown[]).length).toBe(35);
+	expect((payload.cards as unknown[]).length).toBe(444);
 
+	await page.getByRole("button", { name: "Mandaxing" }).click();
+	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
 	await page.getByRole("button", { name: "Show answer" }).click();
 	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 32")).toBeVisible();
+	await expect(page.getByText("Due now: 17")).toBeVisible();
+
+	await page.getByRole("button", { name: "Settings and Data" }).click();
+	const importButton = page.getByRole("button", { name: "Import JSON" });
+	await expect(importButton).toBeVisible();
+	await importButton.focus();
+	await expect(importButton).toBeFocused();
 
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
+	const dialog = page.getByRole("alertdialog");
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Cancel" }).click();
+	await expect(dialog).not.toBeVisible();
+
+	await page.getByRole("button", { name: "Mandaxing" }).click();
+	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
+	await expect(page.getByText("Due now: 17")).toBeVisible();
+
+	await page.getByRole("button", { name: "Settings and Data" }).click();
+	await page.locator('input[type="file"]').setInputFiles(exportPath);
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole("button", { name: "Replace data" }).click();
 	await expect(page.getByText("Backup restored")).toBeVisible();
 
-	await page.reload();
+	await page.getByRole("button", { name: "Mandaxing" }).click();
 	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 33")).toBeVisible();
+	await expect(page.getByText("Due now: 18")).toBeVisible();
+
+	await page.reload();
+	await expect(page.getByText("Due now: 18")).toBeVisible();
 
 	const reviewCount = await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {

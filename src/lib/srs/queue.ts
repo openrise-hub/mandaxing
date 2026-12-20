@@ -1,23 +1,73 @@
 import type { Grade } from "ts-fsrs";
-import bank01 from "#lib/data/bank-01-pronouns.json";
-import bank02 from "#lib/data/bank-02-questions.json";
-import bank03 from "#lib/data/bank-03-verbs.json";
+import { ALL_WORD_BANK_ITEMS } from "#lib/data/word-banks";
 import { db, type SRSCardRecord, type SRSItemType } from "#lib/db/database";
 import {
 	createNewFSRSCard,
 	type ScheduledReview,
 	scheduleReview,
 } from "#lib/srs/scheduler";
-import type { WordBankEntry, WordBankItem } from "#lib/types/catalogs";
 
-const WORD_BANK_ITEMS: WordBankItem[] = [
-	...(bank01 as WordBankItem[]),
-	...(bank02 as WordBankEntry[]),
-	...(bank03 as WordBankEntry[]),
-];
+export const DAILY_NEW_CARD_LIMIT = 20;
 
-export async function getDueCards(now = new Date()): Promise<SRSCardRecord[]> {
-	return db.cards.where("due").belowOrEqual(now).sortBy("due");
+export interface DueCardsOptions {
+	newCardLimit?: number | undefined;
+	categoryItemIds?: ReadonlySet<string> | undefined;
+}
+
+async function countNewCardsIntroducedToday(now: Date): Promise<number> {
+	const dayStart = new Date(now);
+	dayStart.setHours(0, 0, 0, 0);
+	const todayReviews = await db.reviews
+		.where("reviewTime")
+		.aboveOrEqual(dayStart)
+		.toArray();
+	if (todayReviews.length === 0) return 0;
+
+	const countsByCard = new Map<number, number>();
+	for (const review of todayReviews) {
+		countsByCard.set(review.cardId, (countsByCard.get(review.cardId) ?? 0) + 1);
+	}
+
+	const cards = await db.cards.bulkGet([...countsByCard.keys()]);
+	let introduced = 0;
+	for (const card of cards) {
+		if (!card || card.id === undefined) continue;
+		const todayCount = countsByCard.get(card.id) ?? 0;
+		if (card.reps > 0 && card.reps <= todayCount) {
+			introduced += 1;
+		}
+	}
+	return introduced;
+}
+
+export async function getDueCards(
+	now = new Date(),
+	options: DueCardsOptions = {},
+): Promise<SRSCardRecord[]> {
+	let due = await db.cards.where("due").belowOrEqual(now).sortBy("due");
+	if (options.categoryItemIds) {
+		const allowed = options.categoryItemIds;
+		due = due.filter(
+			(card) => card.itemType === "word" && allowed.has(card.itemId),
+		);
+	}
+	if (options.newCardLimit === undefined) {
+		return due;
+	}
+
+	const reviewAndLearning: SRSCardRecord[] = [];
+	const newCards: SRSCardRecord[] = [];
+	for (const card of due) {
+		if (card.state === 0) {
+			newCards.push(card);
+		} else {
+			reviewAndLearning.push(card);
+		}
+	}
+
+	const introducedToday = await countNewCardsIntroducedToday(now);
+	const remainingNewSlots = Math.max(0, options.newCardLimit - introducedToday);
+	return [...reviewAndLearning, ...newCards.slice(0, remainingNewSlots)];
 }
 
 export async function initializeWordCards(now = new Date()): Promise<number> {
@@ -27,7 +77,9 @@ export async function initializeWordCards(now = new Date()): Promise<number> {
 				(card) => card.itemId,
 			),
 		);
-		const missing = WORD_BANK_ITEMS.filter((item) => !existing.has(item.id));
+		const missing = ALL_WORD_BANK_ITEMS.filter(
+			(item) => !existing.has(item.id),
+		);
 		await db.cards.bulkAdd(
 			missing.map((item) => createNewFSRSCard("word", item.id, now)),
 		);
@@ -40,17 +92,18 @@ export async function ensureCard(
 	itemId: string,
 	now = new Date(),
 ): Promise<SRSCardRecord> {
-	const existing = await db.cards
-		.where("itemId")
-		.equals(itemId)
-		.and((card) => card.itemType === itemType)
-		.first();
-	if (existing) {
-		return existing;
-	}
-	const card = createNewFSRSCard(itemType, itemId, now);
-	card.id = await db.cards.add(card);
-	return card;
+	return db.transaction("rw", [db.cards], async () => {
+		const existing = await db.cards
+			.where("[itemType+itemId]")
+			.equals([itemType, itemId])
+			.first();
+		if (existing) {
+			return existing;
+		}
+		const card = createNewFSRSCard(itemType, itemId, now);
+		card.id = await db.cards.add(card);
+		return card;
+	});
 }
 
 export async function submitReview(

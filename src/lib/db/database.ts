@@ -58,6 +58,22 @@ export interface CharacterMasteryRecord {
 	lastPracticed: Date;
 }
 
+export interface LessonProgressRecord {
+	id?: number;
+	stepKey: string;
+	unitId: string;
+	completedAt: Date;
+}
+
+export interface CheckpointResultRecord {
+	id?: number;
+	unitId: string;
+	bestScore: number;
+	totalQuestions: number;
+	passed: boolean;
+	completedAt: Date;
+}
+
 export class MandaxingDatabase extends Dexie {
 	calibrations!: Table<ToneCalibrationRecord, number>;
 	discriminationTests!: Table<DiscriminationTestRecord, number>;
@@ -65,6 +81,8 @@ export class MandaxingDatabase extends Dexie {
 	cards!: Table<SRSCardRecord, number>;
 	reviews!: Table<SRSReviewHistoryRecord, number>;
 	characterMastery!: Table<CharacterMasteryRecord, number>;
+	lessonProgress!: Table<LessonProgressRecord, number>;
+	checkpointResults!: Table<CheckpointResultRecord, number>;
 
 	constructor() {
 		super("mandaxing");
@@ -77,6 +95,16 @@ export class MandaxingDatabase extends Dexie {
 			cards: "++id, itemType, itemId, due, state",
 			reviews: "++id, cardId, reviewTime, rating",
 			characterMastery: "++id, character, completedCleanly, lastPracticed",
+		});
+		this.version(3).stores({
+			cards: "++id, &[itemType+itemId], itemType, itemId, due, state",
+			characterMastery: "++id, &character, completedCleanly, lastPracticed",
+		});
+		this.version(4).stores({
+			lessonProgress: "++id, &stepKey, unitId, completedAt",
+		});
+		this.version(5).stores({
+			checkpointResults: "++id, &unitId, passed, completedAt",
 		});
 	}
 }

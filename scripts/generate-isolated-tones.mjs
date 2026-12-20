@@ -12,6 +12,8 @@ const targetFile = join(
 	"isolated-tones.json",
 );
 
+const COMMIT_SHA = "aa25ecce7b7fb02757b2c2b8e3c01aa975812edc";
+
 const toneVowels = {
 	a: ["ā", "á", "ǎ", "à"],
 	e: ["ē", "é", "ě", "è"],
@@ -23,23 +25,41 @@ const toneVowels = {
 };
 
 function addToneToPinyin(syllable, tone) {
-	if (tone === 0 || tone === 5) return syllable.replace("v", "ü");
+	const normalized = syllable
+		.toLowerCase()
+		.replace(/uu/g, "ü")
+		.replace(/v/g, "ü");
+	if (tone === 0 || tone === 5) return normalized;
 	const tIdx = tone - 1;
-	const s = syllable.toLowerCase();
-	if (s.includes("a")) return s.replace("a", toneVowels.a[tIdx]);
-	if (s.includes("e")) return s.replace("e", toneVowels.e[tIdx]);
-	if (s.includes("ou")) return s.replace("o", toneVowels.o[tIdx]);
-	const lastVowel = [...s].findLastIndex((ch) => "aeoiuvü".includes(ch));
-	if (lastVowel !== -1) {
-		const v = s[lastVowel];
-		return s.slice(0, lastVowel) + toneVowels[v][tIdx] + s.slice(lastVowel + 1);
+	if (normalized.includes("a")) {
+		return normalized.replace("a", toneVowels.a[tIdx]);
 	}
-	return s;
+	if (normalized.includes("e")) {
+		return normalized.replace("e", toneVowels.e[tIdx]);
+	}
+	if (normalized.includes("ou")) {
+		return normalized.replace("o", toneVowels.o[tIdx]);
+	}
+	const lastVowel = [...normalized].findLastIndex((ch) =>
+		"aeoiuvü".includes(ch),
+	);
+	if (lastVowel !== -1) {
+		const v = normalized[lastVowel];
+		return (
+			normalized.slice(0, lastVowel) +
+			toneVowels[v][tIdx] +
+			normalized.slice(lastVowel + 1)
+		);
+	}
+	return normalized;
 }
 
 const response = await fetch(
-	"https://data.jsdelivr.com/v1/package/gh/davinfifield/mp3-chinese-pinyin-sound@1.0",
+	`https://data.jsdelivr.com/v1/package/gh/davinfifield/mp3-chinese-pinyin-sound@${COMMIT_SHA}`,
 );
+if (!response.ok) {
+	throw new Error(`Failed to fetch manifest: HTTP ${response.status}`);
+}
 const data = await response.json();
 const mp3Dir = data.files.find((f) => f.name === "mp3");
 if (!mp3Dir) {

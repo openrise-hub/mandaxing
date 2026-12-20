@@ -1,0 +1,500 @@
+[
+	{
+		"id": "wb11_cha",
+		"characters": "茶",
+		"pinyin": "chá",
+		"syllables": ["cha"],
+		"tones": [2],
+		"en": "Tea",
+		"es": "Té",
+		"breakdown": [
+			{
+				"character": "茶",
+				"radical": "艹",
+				"radicalMeaning": {
+					"en": "grass/tea",
+					"es": "hierba/té"
+				},
+				"phonetic": "木",
+				"phoneticHint": "mù"
+			}
+		]
+	},
+	{
+		"id": "wb11_kafei",
+		"characters": "咖啡",
+		"pinyin": "kāfēi",
+		"syllables": ["ka", "fei"],
+		"tones": [1, 1],
+		"en": "Coffee",
+		"es": "Café",
+		"breakdown": [
+			{
+				"character": "咖",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "加",
+				"phoneticHint": "jiā"
+			},
+			{
+				"character": "啡",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "非",
+				"phoneticHint": "fēi"
+			}
+		]
+	},
+	{
+		"id": "wb11_niunai",
+		"characters": "牛奶",
+		"pinyin": "niúnǎi",
+		"syllables": ["niu", "nai"],
+		"tones": [2, 3],
+		"en": "Milk",
+		"es": "Leche",
+		"breakdown": [
+			{
+				"character": "牛",
+				"radical": "牛",
+				"radicalMeaning": {
+					"en": "cow/ox",
+					"es": "vaca/buey"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "奶",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman/milk",
+					"es": "mujer/leche"
+				},
+				"phonetic": "乃",
+				"phoneticHint": "nǎi"
+			}
+		]
+	},
+	{
+		"id": "wb11_mifan",
+		"characters": "米饭",
+		"pinyin": "mǐfàn",
+		"syllables": ["mi", "fan"],
+		"tones": [3, 4],
+		"en": "Cooked rice",
+		"es": "Arroz cocido",
+		"breakdown": [
+			{
+				"character": "米",
+				"radical": "米",
+				"radicalMeaning": {
+					"en": "rice",
+					"es": "arroz"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			}
+		]
+	},
+	{
+		"id": "wb11_miantiao",
+		"characters": "面条",
+		"pinyin": "miàntiáo",
+		"syllables": ["mian", "tiao"],
+		"tones": [4, 2],
+		"en": "Noodles",
+		"es": "Fideos",
+		"breakdown": [
+			{
+				"character": "面",
+				"radical": "面",
+				"radicalMeaning": {
+					"en": "face/noodle",
+					"es": "rostro/fideo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "条",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "strip/branch",
+					"es": "tira/rama"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_cai",
+		"characters": "菜",
+		"pinyin": "cài",
+		"syllables": ["cai"],
+		"tones": [4],
+		"en": "Dish, vegetable",
+		"es": "Plato, verdura",
+		"breakdown": [
+			{
+				"character": "菜",
+				"radical": "艹",
+				"radicalMeaning": {
+					"en": "plant/dish",
+					"es": "planta/plato"
+				},
+				"phonetic": "采",
+				"phoneticHint": "cǎi"
+			}
+		]
+	},
+	{
+		"id": "wb11_shuiguo",
+		"characters": "水果",
+		"pinyin": "shuǐguǒ",
+		"syllables": ["shui", "guo"],
+		"tones": [3, 3],
+		"en": "Fruit",
+		"es": "Fruta",
+		"breakdown": [
+			{
+				"character": "水",
+				"radical": "水",
+				"radicalMeaning": {
+					"en": "water",
+					"es": "agua"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "果",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "tree/fruit",
+					"es": "árbol/fruto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_pingguo",
+		"characters": "苹果",
+		"pinyin": "píngguǒ",
+		"syllables": ["ping", "guo"],
+		"tones": [2, 3],
+		"en": "Apple",
+		"es": "Manzana",
+		"breakdown": [
+			{
+				"character": "苹",
+				"radical": "艹",
+				"radicalMeaning": {
+					"en": "plant",
+					"es": "planta"
+				},
+				"phonetic": "平",
+				"phoneticHint": "píng"
+			},
+			{
+				"character": "果",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "tree/fruit",
+					"es": "árbol/fruto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_jidan",
+		"characters": "鸡蛋",
+		"pinyin": "jīdàn",
+		"syllables": ["ji", "dan"],
+		"tones": [1, 4],
+		"en": "Egg",
+		"es": "Huevo",
+		"breakdown": [
+			{
+				"character": "鸡",
+				"radical": "鸟",
+				"radicalMeaning": {
+					"en": "bird/chicken",
+					"es": "ave/pollo"
+				},
+				"phonetic": "又",
+				"phoneticHint": "yòu"
+			},
+			{
+				"character": "蛋",
+				"radical": "虫",
+				"radicalMeaning": {
+					"en": "egg",
+					"es": "huevo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_mianbao",
+		"characters": "面包",
+		"pinyin": "miànbāo",
+		"syllables": ["mian", "bao"],
+		"tones": [4, 1],
+		"en": "Bread",
+		"es": "Pan",
+		"breakdown": [
+			{
+				"character": "面",
+				"radical": "面",
+				"radicalMeaning": {
+					"en": "face/noodle",
+					"es": "rostro/fideo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "包",
+				"radical": "勹",
+				"radicalMeaning": {
+					"en": "wrap/bun",
+					"es": "envolver/pan"
+				},
+				"phonetic": "巳",
+				"phoneticHint": "sì"
+			}
+		]
+	},
+	{
+		"id": "wb11_yu",
+		"characters": "鱼",
+		"pinyin": "yú",
+		"syllables": ["yu"],
+		"tones": [2],
+		"en": "Fish",
+		"es": "Pescado",
+		"breakdown": [
+			{
+				"character": "鱼",
+				"radical": "鱼",
+				"radicalMeaning": {
+					"en": "fish",
+					"es": "pescado"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_rou",
+		"characters": "肉",
+		"pinyin": "ròu",
+		"syllables": ["rou"],
+		"tones": [4],
+		"en": "Meat",
+		"es": "Carne",
+		"breakdown": [
+			{
+				"character": "肉",
+				"radical": "肉",
+				"radicalMeaning": {
+					"en": "meat",
+					"es": "carne"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_tang",
+		"characters": "汤",
+		"pinyin": "tāng",
+		"syllables": ["tang"],
+		"tones": [1],
+		"en": "Soup",
+		"es": "Sopa",
+		"breakdown": [
+			{
+				"character": "汤",
+				"radical": "氵",
+				"radicalMeaning": {
+					"en": "water/soup",
+					"es": "agua/sopa"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb11_zaofan",
+		"characters": "早饭",
+		"pinyin": "zǎofàn",
+		"syllables": ["zao", "fan"],
+		"tones": [3, 4],
+		"en": "Breakfast",
+		"es": "Desayuno",
+		"breakdown": [
+			{
+				"character": "早",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/early",
+					"es": "sol/temprano"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			}
+		]
+	},
+	{
+		"id": "wb11_wufan",
+		"characters": "午饭",
+		"pinyin": "wǔfàn",
+		"syllables": ["wu", "fan"],
+		"tones": [3, 4],
+		"en": "Lunch",
+		"es": "Almuerzo",
+		"breakdown": [
+			{
+				"character": "午",
+				"radical": "十",
+				"radicalMeaning": {
+					"en": "noon",
+					"es": "mediodía"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			}
+		]
+	},
+	{
+		"id": "wb11_wanfan",
+		"characters": "晚饭",
+		"pinyin": "wǎnfàn",
+		"syllables": ["wan", "fan"],
+		"tones": [3, 4],
+		"en": "Dinner",
+		"es": "Cena",
+		"breakdown": [
+			{
+				"character": "晚",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/late",
+					"es": "sol/tarde"
+				},
+				"phonetic": "免",
+				"phoneticHint": "miǎn"
+			},
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			}
+		]
+	},
+	{
+		"id": "wb11_haochi",
+		"characters": "好吃",
+		"pinyin": "hǎochī",
+		"syllables": ["hao", "chi"],
+		"tones": [3, 1],
+		"en": "Delicious, tasty",
+		"es": "Delicioso, rico",
+		"breakdown": [
+			{
+				"character": "好",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "子",
+				"phoneticHint": "zǐ"
+			},
+			{
+				"character": "吃",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "乞",
+				"phoneticHint": "qǐ"
+			}
+		]
+	},
+	{
+		"id": "wb11_e",
+		"characters": "饿",
+		"pinyin": "è",
+		"syllables": ["e"],
+		"tones": [4],
+		"en": "Hungry",
+		"es": "Hambriento",
+		"breakdown": [
+			{
+				"character": "饿",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food/hungry",
+					"es": "comida/hambre"
+				},
+				"phonetic": "我",
+				"phoneticHint": "wǒ"
+			}
+		]
+	}
+]

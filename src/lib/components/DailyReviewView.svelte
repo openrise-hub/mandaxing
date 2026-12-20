@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { Rating, type Grade } from "ts-fsrs";
-	import BackupControls from "#lib/components/BackupControls.svelte";
+	import { type Grade, Rating } from "ts-fsrs";
 	import RatingControlBar from "#lib/components/RatingControlBar.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import SRSCard from "#lib/components/SRSCard.svelte";
-	import { t } from "#lib/i18n/index.svelte";
+	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
+	import { WORD_BANKS } from "#lib/data/word-banks";
+	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { appView } from "#lib/state/app-view.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
 
 	const keyRatings: Record<string, Grade> = {
@@ -17,10 +19,29 @@
 
 	let current = $derived(review.current);
 	let previews = $derived(review.previews);
+	let activeCategoryLabel = $derived.by(() => {
+		if (!review.categoryFilter) return null;
+		const found = WORD_BANKS.find((bank) => bank.key === review.categoryFilter);
+		if (!found) return null;
+		return i18n.locale === "es" ? found.labelEs : found.labelEn;
+	});
 
 	function handleKeydown(event: KeyboardEvent): void {
-		if (event.target instanceof HTMLInputElement) return;
+		const target = event.target;
+		if (
+			target instanceof HTMLInputElement ||
+			target instanceof HTMLTextAreaElement ||
+			target instanceof HTMLSelectElement
+		) {
+			return;
+		}
 		if (event.code === "Space") {
+			if (
+				target instanceof HTMLButtonElement ||
+				target instanceof HTMLAnchorElement
+			) {
+				return;
+			}
 			event.preventDefault();
 			review.reveal();
 			return;
@@ -40,10 +61,21 @@
 
 <div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
 	<SectionHeader title={t().srs.title} subtitle={t().srs.subtitle}>
+		{#if activeCategoryLabel}
+			<button
+				type="button"
+				class="data-pill px-2.5 py-1 text-xs font-mono font-bold cursor-pointer hover:bg-card"
+				onclick={() => void review.clearCategoryFilter()}
+			>
+				{activeCategoryLabel} × ({t().srs.allCategories})
+			</button>
+		{/if}
 		<span class="data-pill px-2.5 py-1 text-xs font-mono tabular-nums font-bold">
 			{t().srs.dueCount}: {review.dueCount}
 		</span>
 	</SectionHeader>
+
+	<StudyGuideBanner module="review" />
 
 	{#if review.status === "loading"}
 		<p class="mech-card p-4 text-sm font-sans">{t().common.loading}</p>
@@ -71,8 +103,14 @@
 	{:else}
 		<div class="mech-card p-6 text-center flex flex-col items-center gap-3 max-w-md mx-auto">
 			<p class="text-sm text-ink-muted">{t().srs.emptyState}</p>
+			<button
+				type="button"
+				onclick={() => appView.set("course")}
+				class="mech-btn bg-action text-card px-4 py-2 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+			>
+				<span>{t().srs.openCourseCta}</span>
+				<span aria-hidden="true">→</span>
+			</button>
 		</div>
 	{/if}
-
-	<BackupControls />
 </div>

@@ -1,0 +1,560 @@
+[
+	{
+		"id": "wb10_baba",
+		"characters": "爸爸",
+		"pinyin": "bàba",
+		"syllables": ["ba", "ba"],
+		"tones": [4, 0],
+		"en": "Dad, father",
+		"es": "Papá, padre",
+		"breakdown": [
+			{
+				"character": "爸",
+				"radical": "父",
+				"radicalMeaning": {
+					"en": "father",
+					"es": "padre"
+				},
+				"phonetic": "巴",
+				"phoneticHint": "bā"
+			},
+			{
+				"character": "爸",
+				"radical": "父",
+				"radicalMeaning": {
+					"en": "father",
+					"es": "padre"
+				},
+				"phonetic": "巴",
+				"phoneticHint": "bā"
+			}
+		]
+	},
+	{
+		"id": "wb10_mama",
+		"characters": "妈妈",
+		"pinyin": "māma",
+		"syllables": ["ma", "ma"],
+		"tones": [1, 0],
+		"en": "Mom, mother",
+		"es": "Mamá, madre",
+		"breakdown": [
+			{
+				"character": "妈",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "马",
+				"phoneticHint": "mǎ"
+			},
+			{
+				"character": "妈",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "马",
+				"phoneticHint": "mǎ"
+			}
+		]
+	},
+	{
+		"id": "wb10_gege",
+		"characters": "哥哥",
+		"pinyin": "gēge",
+		"syllables": ["ge", "ge"],
+		"tones": [1, 0],
+		"en": "Older brother",
+		"es": "Hermano mayor",
+		"breakdown": [
+			{
+				"character": "哥",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "可",
+				"phoneticHint": "kě"
+			},
+			{
+				"character": "哥",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "可",
+				"phoneticHint": "kě"
+			}
+		]
+	},
+	{
+		"id": "wb10_jiejie",
+		"characters": "姐姐",
+		"pinyin": "jiějie",
+		"syllables": ["jie", "jie"],
+		"tones": [3, 0],
+		"en": "Older sister",
+		"es": "Hermana mayor",
+		"breakdown": [
+			{
+				"character": "姐",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "且",
+				"phoneticHint": "qiě"
+			},
+			{
+				"character": "姐",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "且",
+				"phoneticHint": "qiě"
+			}
+		]
+	},
+	{
+		"id": "wb10_didi",
+		"characters": "弟弟",
+		"pinyin": "dìdi",
+		"syllables": ["di", "di"],
+		"tones": [4, 0],
+		"en": "Younger brother",
+		"es": "Hermano menor",
+		"breakdown": [
+			{
+				"character": "弟",
+				"radical": "弓",
+				"radicalMeaning": {
+					"en": "bow/younger",
+					"es": "arco/menor"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "弟",
+				"radical": "弓",
+				"radicalMeaning": {
+					"en": "bow/younger",
+					"es": "arco/menor"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_meimei",
+		"characters": "妹妹",
+		"pinyin": "mèimei",
+		"syllables": ["mei", "mei"],
+		"tones": [4, 0],
+		"en": "Younger sister",
+		"es": "Hermana menor",
+		"breakdown": [
+			{
+				"character": "妹",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "未",
+				"phoneticHint": "wèi"
+			},
+			{
+				"character": "妹",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "未",
+				"phoneticHint": "wèi"
+			}
+		]
+	},
+	{
+		"id": "wb10_erzi",
+		"characters": "儿子",
+		"pinyin": "érzi",
+		"syllables": ["er", "zi"],
+		"tones": [2, 0],
+		"en": "Son",
+		"es": "Hijo",
+		"breakdown": [
+			{
+				"character": "儿",
+				"radical": "儿",
+				"radicalMeaning": {
+					"en": "legs/child",
+					"es": "piernas/niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "子",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_nuer",
+		"characters": "女儿",
+		"pinyin": "nǚér",
+		"syllables": ["nuu", "er"],
+		"tones": [3, 2],
+		"en": "Daughter",
+		"es": "Hija",
+		"breakdown": [
+			{
+				"character": "女",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "儿",
+				"radical": "儿",
+				"radicalMeaning": {
+					"en": "legs/child",
+					"es": "piernas/niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_laoshi",
+		"characters": "老师",
+		"pinyin": "lǎoshī",
+		"syllables": ["lao", "shi"],
+		"tones": [3, 1],
+		"en": "Teacher",
+		"es": "Profesor, maestro",
+		"breakdown": [
+			{
+				"character": "老",
+				"radical": "老",
+				"radicalMeaning": {
+					"en": "old/venerable",
+					"es": "viejo/maestro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "师",
+				"radical": "巾",
+				"radicalMeaning": {
+					"en": "banner/teacher",
+					"es": "estandarte/maestro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_xuesheng",
+		"characters": "学生",
+		"pinyin": "xuésheng",
+		"syllables": ["xue", "sheng"],
+		"tones": [2, 0],
+		"en": "Student",
+		"es": "Estudiante",
+		"breakdown": [
+			{
+				"character": "学",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": {
+					"en": "birth/life",
+					"es": "nacimiento/vida"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_tongxue",
+		"characters": "同学",
+		"pinyin": "tóngxué",
+		"syllables": ["tong", "xue"],
+		"tones": [2, 2],
+		"en": "Classmate",
+		"es": "Compañero de clase",
+		"breakdown": [
+			{
+				"character": "同",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "same/together",
+					"es": "igual/junto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "学",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_yisheng",
+		"characters": "医生",
+		"pinyin": "yīshēng",
+		"syllables": ["yi", "sheng"],
+		"tones": [1, 1],
+		"en": "Doctor",
+		"es": "Médico, doctor",
+		"breakdown": [
+			{
+				"character": "医",
+				"radical": "匚",
+				"radicalMeaning": {
+					"en": "box/medicine",
+					"es": "caja/medicina"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": {
+					"en": "birth/life",
+					"es": "nacimiento/vida"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_xiansheng",
+		"characters": "先生",
+		"pinyin": "xiānsheng",
+		"syllables": ["xian", "sheng"],
+		"tones": [1, 0],
+		"en": "Mr., sir, husband",
+		"es": "Señor, esposo",
+		"breakdown": [
+			{
+				"character": "先",
+				"radical": "儿",
+				"radicalMeaning": {
+					"en": "first/ahead",
+					"es": "primero/adelante"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": {
+					"en": "birth/life",
+					"es": "nacimiento/vida"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_xiaojie",
+		"characters": "小姐",
+		"pinyin": "xiǎojiě",
+		"syllables": ["xiao", "jie"],
+		"tones": [3, 3],
+		"en": "Miss, young lady",
+		"es": "Señorita",
+		"breakdown": [
+			{
+				"character": "小",
+				"radical": "小",
+				"radicalMeaning": {
+					"en": "small",
+					"es": "pequeño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "姐",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "且",
+				"phoneticHint": "qiě"
+			}
+		]
+	},
+	{
+		"id": "wb10_nanren",
+		"characters": "男人",
+		"pinyin": "nánrén",
+		"syllables": ["nan", "ren"],
+		"tones": [2, 2],
+		"en": "Man",
+		"es": "Hombre",
+		"breakdown": [
+			{
+				"character": "男",
+				"radical": "田",
+				"radicalMeaning": {
+					"en": "field/male",
+					"es": "campo/hombre"
+				},
+				"phonetic": "力",
+				"phoneticHint": "lì"
+			},
+			{
+				"character": "人",
+				"radical": "人",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_nuren",
+		"characters": "女人",
+		"pinyin": "nǚrén",
+		"syllables": ["nuu", "ren"],
+		"tones": [3, 2],
+		"en": "Woman",
+		"es": "Mujer",
+		"breakdown": [
+			{
+				"character": "女",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "人",
+				"radical": "人",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_haizi",
+		"characters": "孩子",
+		"pinyin": "háizi",
+		"syllables": ["hai", "zi"],
+		"tones": [2, 0],
+		"en": "Child, kid",
+		"es": "Niño, hijo",
+		"breakdown": [
+			{
+				"character": "孩",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": "亥",
+				"phoneticHint": "hài"
+			},
+			{
+				"character": "子",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb10_jiaren",
+		"characters": "家人",
+		"pinyin": "jiārén",
+		"syllables": ["jia", "ren"],
+		"tones": [1, 2],
+		"en": "Family members",
+		"es": "Familia, familiares",
+		"breakdown": [
+			{
+				"character": "家",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof/home",
+					"es": "techo/hogar"
+				},
+				"phonetic": "豖",
+				"phoneticHint": "zhū"
+			},
+			{
+				"character": "人",
+				"radical": "人",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	}
+]

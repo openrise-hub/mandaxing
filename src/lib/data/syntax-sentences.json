@@ -55,7 +55,12 @@
 				"en": "Not",
 				"es": "No"
 			}
-		]
+		],
+		"unitId": "unit_04",
+		"grammarNoteEn": "Time words (今天) sit right before or after the subject, never after the verb.",
+		"grammarNoteEs": "El tiempo (今天) va antes o después del sujeto, nunca después del verbo.",
+		"syllables": ["wo", "jin", "tian", "he", "shui"],
+		"tones": [3, 1, 1, 1, 3]
 	},
 	{
 		"id": "sent_02",
@@ -113,7 +118,12 @@
 				"en": "Water",
 				"es": "Agua"
 			}
-		]
+		],
+		"unitId": "unit_05",
+		"grammarNoteEn": "Location phrases with 在 (在饭店) always come before the action verb (吃饭).",
+		"grammarNoteEs": "El lugar con 在 (在饭店) siempre precede al verbo de acción (吃饭).",
+		"syllables": ["ta", "zai", "fan", "dian", "chi", "fan"],
+		"tones": [1, 4, 4, 4, 1, 4]
 	},
 	{
 		"id": "sent_03",
@@ -163,7 +173,12 @@
 				"en": "Not have",
 				"es": "No tener"
 			}
-		]
+		],
+		"unitId": "unit_07",
+		"grammarNoteEn": "Future actions do not change the verb; place 明天 before 买书.",
+		"grammarNoteEs": "El futuro no conjuga el verbo; coloca 明天 antes de 买书.",
+		"syllables": ["wo", "men", "ming", "tian", "mai", "shu"],
+		"tones": [3, 0, 2, 1, 3, 1]
 	},
 	{
 		"id": "sent_04",
@@ -212,6 +227,2621 @@
 				"role": "object",
 				"en": "Money",
 				"es": "Dinero"
+			}
+		],
+		"unitId": "unit_04",
+		"grammarNoteEn": "Place 不 directly before the verb to negate present or habitual actions.",
+		"grammarNoteEs": "Coloca 不 justo antes del verbo para negar acciones presentes o habituales.",
+		"syllables": ["wo", "bu", "he", "shui"],
+		"tones": [3, 4, 1, 3]
+	},
+	{
+		"id": "sent_05",
+		"unitId": "unit_01",
+		"promptEn": "My name is Li Ming.",
+		"promptEs": "Me llamo Li Ming.",
+		"targetCharacters": "我叫李明",
+		"targetOrder": ["w_wo", "w_jiao", "w_liming"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 叫 (to be called) directly between subject and name.",
+		"grammarNoteEs": "Usa 叫 (llamarse) directamente entre el sujeto y el nombre.",
+		"syllables": ["wo", "jiao", "li", "ming"],
+		"tones": [3, 4, 3, 2],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_jiao",
+				"characters": "叫",
+				"pinyin": "jiào",
+				"role": "verb",
+				"en": "To be called",
+				"es": "Llamarse"
+			},
+			{
+				"id": "w_liming",
+				"characters": "李明",
+				"pinyin": "Lǐ Míng",
+				"role": "object",
+				"en": "Li Ming",
+				"es": "Li Ming"
+			},
+			{
+				"id": "w_ni",
+				"characters": "你",
+				"pinyin": "nǐ",
+				"role": "subject",
+				"en": "You",
+				"es": "Tú"
+			},
+			{
+				"id": "w_bu",
+				"characters": "不",
+				"pinyin": "bù",
+				"role": "negation",
+				"en": "Not",
+				"es": "No"
+			}
+		]
+	},
+	{
+		"id": "sent_06",
+		"unitId": "unit_01",
+		"promptEn": "I am a student.",
+		"promptEs": "Yo soy estudiante.",
+		"targetCharacters": "我是学生",
+		"targetOrder": ["w_wo", "w_shi", "w_xuesheng"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "是 links two nouns without needing an article like 'a'.",
+		"grammarNoteEs": "是 une dos sustantivos sin necesidad de artículo indefinido.",
+		"syllables": ["wo", "shi", "xue", "sheng"],
+		"tones": [3, 4, 2, 0],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"id": "w_xuesheng",
+				"characters": "学生",
+				"pinyin": "xuésheng",
+				"role": "object",
+				"en": "Student",
+				"es": "Estudiante"
+			},
+			{
+				"id": "w_laoshi",
+				"characters": "老师",
+				"pinyin": "lǎoshī",
+				"role": "object",
+				"en": "Teacher",
+				"es": "Profesor"
+			},
+			{
+				"id": "w_bu",
+				"characters": "不",
+				"pinyin": "bù",
+				"role": "negation",
+				"en": "Not",
+				"es": "No"
+			}
+		]
+	},
+	{
+		"id": "sent_07",
+		"unitId": "unit_01",
+		"promptEn": "He is not a teacher.",
+		"promptEs": "Él no es profesor.",
+		"targetCharacters": "他不是老师",
+		"targetOrder": ["w_ta", "w_bu", "w_shi", "w_laoshi"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Negate 是 with 不: 不是 means 'is not'.",
+		"grammarNoteEs": "Niega 是 con 不: 不是 significa 'no es'.",
+		"syllables": ["ta", "bu", "shi", "lao", "shi"],
+		"tones": [1, 2, 4, 3, 1],
+		"wordPool": [
+			{
+				"id": "w_ta",
+				"characters": "他",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "He",
+				"es": "Él"
+			},
+			{
+				"id": "w_bu",
+				"characters": "不",
+				"pinyin": "bú",
+				"role": "negation",
+				"en": "Not",
+				"es": "No"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"id": "w_laoshi",
+				"characters": "老师",
+				"pinyin": "lǎoshī",
+				"role": "object",
+				"en": "Teacher",
+				"es": "Profesor"
+			},
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			}
+		]
+	},
+	{
+		"id": "sent_08",
+		"unitId": "unit_02",
+		"promptEn": "She is my older sister.",
+		"promptEs": "Ella es mi hermana mayor.",
+		"targetCharacters": "她是我姐姐",
+		"targetOrder": ["w_ta_she", "w_shi", "w_wo_jiejie"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "With close family members, 的 after 我 is often dropped (我姐姐).",
+		"grammarNoteEs": "Con familia cercana, suele omitirse 的 después de 我 (我姐姐).",
+		"syllables": ["ta", "shi", "wo", "jie", "jie"],
+		"tones": [1, 4, 3, 3, 0],
+		"wordPool": [
+			{
+				"id": "w_ta_she",
+				"characters": "她",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "She",
+				"es": "Ella"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"id": "w_wo_jiejie",
+				"characters": "我姐姐",
+				"pinyin": "wǒ jiějie",
+				"role": "object",
+				"en": "My older sister",
+				"es": "Mi hermana mayor"
+			},
+			{
+				"id": "w_gege",
+				"characters": "哥哥",
+				"pinyin": "gēge",
+				"role": "object",
+				"en": "Older brother",
+				"es": "Hermano mayor"
+			},
+			{
+				"id": "w_you",
+				"characters": "有",
+				"pinyin": "yǒu",
+				"role": "verb",
+				"en": "To have",
+				"es": "Tener"
+			}
+		]
+	},
+	{
+		"id": "sent_09",
+		"unitId": "unit_02",
+		"promptEn": "My dad is a doctor.",
+		"promptEs": "Mi papá es médico.",
+		"targetCharacters": "我爸爸是医生",
+		"targetOrder": ["w_wobaba", "w_shi", "w_yisheng"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Subject + 是 + profession states someone's occupation cleanly.",
+		"grammarNoteEs": "Sujeto + 是 + profesión expresa el oficio directamente.",
+		"syllables": ["wo", "ba", "ba", "shi", "yi", "sheng"],
+		"tones": [3, 4, 0, 4, 1, 1],
+		"wordPool": [
+			{
+				"id": "w_wobaba",
+				"characters": "我爸爸",
+				"pinyin": "wǒ bàba",
+				"role": "subject",
+				"en": "My dad",
+				"es": "Mi papá"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"id": "w_yisheng",
+				"characters": "医生",
+				"pinyin": "yīshēng",
+				"role": "object",
+				"en": "Doctor",
+				"es": "Médico"
+			},
+			{
+				"id": "w_mama",
+				"characters": "妈妈",
+				"pinyin": "māma",
+				"role": "subject",
+				"en": "Mom",
+				"es": "Mamá"
+			},
+			{
+				"id": "w_bu",
+				"characters": "不",
+				"pinyin": "bù",
+				"role": "negation",
+				"en": "Not",
+				"es": "No"
+			}
+		]
+	},
+	{
+		"id": "sent_10",
+		"unitId": "unit_02",
+		"promptEn": "I do not have an older brother.",
+		"promptEs": "Yo no tengo hermano mayor.",
+		"targetCharacters": "我没有哥哥",
+		"targetOrder": ["w_wo", "w_mei", "w_you", "w_gege"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Always negate 有 with 没 (没有), never with 不.",
+		"grammarNoteEs": "Niega 有 siempre con 没 (没有), nunca con 不.",
+		"syllables": ["wo", "mei", "you", "ge", "ge"],
+		"tones": [3, 2, 3, 1, 0],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_mei",
+				"characters": "没",
+				"pinyin": "méi",
+				"role": "negation",
+				"en": "Not (for 有)",
+				"es": "No (para 有)"
+			},
+			{
+				"id": "w_you",
+				"characters": "有",
+				"pinyin": "yǒu",
+				"role": "verb",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"id": "w_gege",
+				"characters": "哥哥",
+				"pinyin": "gēge",
+				"role": "object",
+				"en": "Older brother",
+				"es": "Hermano mayor"
+			},
+			{
+				"id": "w_bu",
+				"characters": "不",
+				"pinyin": "bù",
+				"role": "negation",
+				"en": "Not",
+				"es": "No"
+			}
+		]
+	},
+	{
+		"id": "sent_11",
+		"unitId": "unit_03",
+		"promptEn": "We go to school tomorrow morning.",
+		"promptEs": "Nosotros vamos a la escuela mañana por la mañana.",
+		"targetCharacters": "我们明天早上去学校",
+		"targetOrder": ["w_women", "w_mingtianzao", "w_qu", "w_xuexiao"],
+		"allowedAlternatives": [["w_mingtianzao", "w_women", "w_qu", "w_xuexiao"]],
+		"grammarNoteEn": "Mandarin time expressions go big-to-small: 明天 (tomorrow) + 早上 (morning).",
+		"grammarNoteEs": "El tiempo va de mayor a menor: 明天 (mañana) + 早上 (temprano).",
+		"syllables": [
+			"wo",
+			"men",
+			"ming",
+			"tian",
+			"zao",
+			"shang",
+			"qu",
+			"xue",
+			"xiao"
+		],
+		"tones": [3, 0, 2, 1, 3, 0, 4, 2, 4],
+		"wordPool": [
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_mingtianzao",
+				"characters": "明天早上",
+				"pinyin": "míngtiān zǎoshang",
+				"role": "time",
+				"en": "Tomorrow morning",
+				"es": "Mañana temprano"
+			},
+			{
+				"id": "w_qu",
+				"characters": "去",
+				"pinyin": "qù",
+				"role": "verb",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"id": "w_xuexiao",
+				"characters": "学校",
+				"pinyin": "xuéxiào",
+				"role": "object",
+				"en": "School",
+				"es": "Escuela"
+			},
+			{
+				"id": "w_zuotian",
+				"characters": "昨天",
+				"pinyin": "zuótiān",
+				"role": "time",
+				"en": "Yesterday",
+				"es": "Ayer"
+			}
+		]
+	},
+	{
+		"id": "sent_12",
+		"unitId": "unit_03",
+		"promptEn": "I study Chinese today at eight o'clock.",
+		"promptEs": "Yo estudio chino hoy a las ocho.",
+		"targetCharacters": "我今天八点学习汉语",
+		"targetOrder": ["w_wo", "w_jintianbadian", "w_xuexi", "w_hanyu"],
+		"allowedAlternatives": [["w_jintianbadian", "w_wo", "w_xuexi", "w_hanyu"]],
+		"grammarNoteEn": "Keep day + clock time together (今天八点) before the verb.",
+		"grammarNoteEs": "Mantén día + hora juntos (今天八点) antes del verbo.",
+		"syllables": ["wo", "jin", "tian", "ba", "dian", "xue", "xi", "han", "yu"],
+		"tones": [3, 1, 1, 1, 3, 2, 2, 4, 3],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_jintianbadian",
+				"characters": "今天八点",
+				"pinyin": "jīntiān bā diǎn",
+				"role": "time",
+				"en": "Today at 8:00",
+				"es": "Hoy a las 8:00"
+			},
+			{
+				"id": "w_xuexi",
+				"characters": "学习",
+				"pinyin": "xuéxí",
+				"role": "verb",
+				"en": "To study",
+				"es": "Estudiar"
+			},
+			{
+				"id": "w_hanyu",
+				"characters": "汉语",
+				"pinyin": "Hànyǔ",
+				"role": "object",
+				"en": "Chinese",
+				"es": "Chino"
+			},
+			{
+				"id": "w_shui",
+				"characters": "水",
+				"pinyin": "shuǐ",
+				"role": "object",
+				"en": "Water",
+				"es": "Agua"
+			}
+		]
+	},
+	{
+		"id": "sent_13",
+		"unitId": "unit_03",
+		"promptEn": "She sleeps in the evening.",
+		"promptEs": "Ella duerme por la noche.",
+		"targetCharacters": "她晚上睡觉",
+		"targetOrder": ["w_ta_she", "w_wanshang", "w_shuijiao"],
+		"allowedAlternatives": [["w_wanshang", "w_ta_she", "w_shuijiao"]],
+		"grammarNoteEn": "Time of day (晚上) precedes the verb 睡觉.",
+		"grammarNoteEs": "El momento del día (晚上) va antes del verbo 睡觉.",
+		"syllables": ["ta", "wan", "shang", "shui", "jiao"],
+		"tones": [1, 3, 0, 4, 4],
+		"wordPool": [
+			{
+				"id": "w_ta_she",
+				"characters": "她",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "She",
+				"es": "Ella"
+			},
+			{
+				"id": "w_wanshang",
+				"characters": "晚上",
+				"pinyin": "wǎnshang",
+				"role": "time",
+				"en": "Evening",
+				"es": "Noche"
+			},
+			{
+				"id": "w_shuijiao",
+				"characters": "睡觉",
+				"pinyin": "shuìjiào",
+				"role": "verb",
+				"en": "To sleep",
+				"es": "Dormir"
+			},
+			{
+				"id": "w_zaoshang",
+				"characters": "早上",
+				"pinyin": "zǎoshang",
+				"role": "time",
+				"en": "Morning",
+				"es": "Mañana"
+			}
+		]
+	},
+	{
+		"id": "sent_14",
+		"unitId": "unit_04",
+		"promptEn": "I want to drink a cup of tea.",
+		"promptEs": "Yo quiero beber una taza de té.",
+		"targetCharacters": "我想喝一杯茶",
+		"targetOrder": ["w_wo", "w_xianghe", "w_yibeicha"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use Number + Measure Word (一杯) before nouns like 茶.",
+		"grammarNoteEs": "Usa Número + Clasificador (一杯) antes de sustantivos como 茶.",
+		"syllables": ["wo", "xiang", "he", "yi", "bei", "cha"],
+		"tones": [3, 3, 1, 1, 1, 2],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_xianghe",
+				"characters": "想喝",
+				"pinyin": "xiǎng hē",
+				"role": "verb",
+				"en": "Want to drink",
+				"es": "Querer beber"
+			},
+			{
+				"id": "w_yibeicha",
+				"characters": "一杯茶",
+				"pinyin": "yì bēi chá",
+				"role": "object",
+				"en": "A cup of tea",
+				"es": "Una taza de té"
+			},
+			{
+				"id": "w_chi",
+				"characters": "吃",
+				"pinyin": "chī",
+				"role": "verb",
+				"en": "To eat",
+				"es": "Comer"
+			},
+			{
+				"id": "w_mifan",
+				"characters": "米饭",
+				"pinyin": "mǐfàn",
+				"role": "object",
+				"en": "Rice",
+				"es": "Arroz"
+			}
+		]
+	},
+	{
+		"id": "sent_15",
+		"unitId": "unit_05",
+		"promptEn": "My friend lives in Beijing.",
+		"promptEs": "Mi amigo vive en Pekín.",
+		"targetCharacters": "我朋友住在北京",
+		"targetOrder": ["w_wopengyou", "w_zhu", "w_zaibeijing"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "With 住 (to live), 在 + place follows the verb: 住在北京.",
+		"grammarNoteEs": "Con 住 (vivir), 在 + lugar va después del verbo: 住在北京.",
+		"syllables": ["wo", "peng", "you", "zhu", "zai", "bei", "jing"],
+		"tones": [3, 2, 0, 4, 4, 3, 1],
+		"wordPool": [
+			{
+				"id": "w_wopengyou",
+				"characters": "我朋友",
+				"pinyin": "wǒ péngyou",
+				"role": "subject",
+				"en": "My friend",
+				"es": "Mi amigo"
+			},
+			{
+				"id": "w_zhu",
+				"characters": "住",
+				"pinyin": "zhù",
+				"role": "verb",
+				"en": "To live",
+				"es": "Vivir"
+			},
+			{
+				"id": "w_zaibeijing",
+				"characters": "在北京",
+				"pinyin": "zài Běijīng",
+				"role": "object",
+				"en": "In Beijing",
+				"es": "En Pekín"
+			},
+			{
+				"id": "w_qu",
+				"characters": "去",
+				"pinyin": "qù",
+				"role": "verb",
+				"en": "To go",
+				"es": "Ir"
+			}
+		]
+	},
+	{
+		"id": "sent_16",
+		"unitId": "unit_05",
+		"promptEn": "We go home by train tomorrow.",
+		"promptEs": "Mañana volvemos a casa en tren.",
+		"targetCharacters": "我们明天坐火车回家",
+		"targetOrder": ["w_women", "w_mingtian", "w_zuohuoche", "w_huijia"],
+		"allowedAlternatives": [
+			["w_mingtian", "w_women", "w_zuohuoche", "w_huijia"]
+		],
+		"grammarNoteEn": "Means of transport (坐火车) comes before the destination verb (回家).",
+		"grammarNoteEs": "El medio de transporte (坐火车) precede al verbo de destino (回家).",
+		"syllables": [
+			"wo",
+			"men",
+			"ming",
+			"tian",
+			"zuo",
+			"huo",
+			"che",
+			"hui",
+			"jia"
+		],
+		"tones": [3, 0, 2, 1, 4, 3, 1, 2, 1],
+		"wordPool": [
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_mingtian",
+				"characters": "明天",
+				"pinyin": "míngtiān",
+				"role": "time",
+				"en": "Tomorrow",
+				"es": "Mañana"
+			},
+			{
+				"id": "w_zuohuoche",
+				"characters": "坐火车",
+				"pinyin": "zuò huǒchē",
+				"role": "location",
+				"en": "By train",
+				"es": "En tren"
+			},
+			{
+				"id": "w_huijia",
+				"characters": "回家",
+				"pinyin": "huí jiā",
+				"role": "verb",
+				"en": "Return home",
+				"es": "Volver a casa"
+			},
+			{
+				"id": "w_feiji",
+				"characters": "飞机",
+				"pinyin": "fēijī",
+				"role": "object",
+				"en": "Airplane",
+				"es": "Avión"
+			}
+		]
+	},
+	{
+		"id": "sent_17",
+		"unitId": "unit_06",
+		"promptEn": "I read books at home in the evening.",
+		"promptEs": "Por la noche leo libros en casa.",
+		"targetCharacters": "我晚上在家看书",
+		"targetOrder": ["w_wo", "w_wanshang", "w_zaijia", "w_kan", "w_shu"],
+		"allowedAlternatives": [
+			["w_wanshang", "w_wo", "w_zaijia", "w_kan", "w_shu"]
+		],
+		"grammarNoteEn": "Full S + T + L + V + O: Subject, then Time (晚上), then Location (在家), then Verb + Object.",
+		"grammarNoteEs": "Fórmula completa S + T + L + V + O: Sujeto, Tiempo (晚上), Lugar (在家), Verbo + Objeto.",
+		"syllables": ["wo", "wan", "shang", "zai", "jia", "kan", "shu"],
+		"tones": [3, 3, 0, 4, 1, 4, 1],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_wanshang",
+				"characters": "晚上",
+				"pinyin": "wǎnshang",
+				"role": "time",
+				"en": "In the evening",
+				"es": "Por la noche"
+			},
+			{
+				"id": "w_zaijia",
+				"characters": "在家",
+				"pinyin": "zài jiā",
+				"role": "location",
+				"en": "At home",
+				"es": "En casa"
+			},
+			{
+				"id": "w_kan",
+				"characters": "看",
+				"pinyin": "kàn",
+				"role": "verb",
+				"en": "To read / watch",
+				"es": "Leer / ver"
+			},
+			{
+				"id": "w_shu",
+				"characters": "书",
+				"pinyin": "shū",
+				"role": "object",
+				"en": "Books",
+				"es": "Libros"
+			}
+		]
+	},
+	{
+		"id": "sent_18",
+		"unitId": "unit_06",
+		"promptEn": "He works at the company today.",
+		"promptEs": "Él trabaja en la empresa hoy.",
+		"targetCharacters": "他今天在公司工作",
+		"targetOrder": ["w_ta", "w_jintian", "w_zaigongsi", "w_gongzuo"],
+		"allowedAlternatives": [["w_jintian", "w_ta", "w_zaigongsi", "w_gongzuo"]],
+		"grammarNoteEn": "Time (今天) always comes before Location (在公司), both before the verb (工作).",
+		"grammarNoteEs": "Tiempo (今天) va antes de Lugar (在公司), ambos antes del verbo (工作).",
+		"syllables": ["ta", "jin", "tian", "zai", "gong", "si", "gong", "zuo"],
+		"tones": [1, 1, 1, 4, 1, 1, 1, 4],
+		"wordPool": [
+			{
+				"id": "w_ta",
+				"characters": "他",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "He",
+				"es": "Él"
+			},
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "time",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_zaigongsi",
+				"characters": "在公司",
+				"pinyin": "zài gōngsī",
+				"role": "location",
+				"en": "At the company",
+				"es": "En la empresa"
+			},
+			{
+				"id": "w_gongzuo",
+				"characters": "工作",
+				"pinyin": "gōngzuò",
+				"role": "verb",
+				"en": "To work",
+				"es": "Trabajar"
+			},
+			{
+				"id": "w_zaijia",
+				"characters": "在家",
+				"pinyin": "zài jiā",
+				"role": "location",
+				"en": "At home",
+				"es": "En casa"
+			}
+		]
+	},
+	{
+		"id": "sent_19",
+		"unitId": "unit_06",
+		"promptEn": "I can speak Chinese.",
+		"promptEs": "Yo sé hablar chino.",
+		"targetCharacters": "我会说汉语",
+		"targetOrder": ["w_wo", "w_hui", "w_shuo", "w_hanyu"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "会 before a verb means 'know how to' (a learned skill).",
+		"grammarNoteEs": "会 antes de un verbo expresa 'saber hacer' una habilidad aprendida.",
+		"syllables": ["wo", "hui", "shuo", "han", "yu"],
+		"tones": [3, 4, 1, 4, 3],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_hui",
+				"characters": "会",
+				"pinyin": "huì",
+				"role": "negation",
+				"en": "Can (skill)",
+				"es": "Saber"
+			},
+			{
+				"id": "w_shuo",
+				"characters": "说",
+				"pinyin": "shuō",
+				"role": "verb",
+				"en": "To speak",
+				"es": "Hablar"
+			},
+			{
+				"id": "w_hanyu",
+				"characters": "汉语",
+				"pinyin": "Hànyǔ",
+				"role": "object",
+				"en": "Chinese",
+				"es": "Chino"
+			},
+			{
+				"id": "w_xie",
+				"characters": "写",
+				"pinyin": "xiě",
+				"role": "verb",
+				"en": "To write",
+				"es": "Escribir"
+			}
+		]
+	},
+	{
+		"id": "sent_20",
+		"unitId": "unit_07",
+		"promptEn": "These clothes are very cheap.",
+		"promptEs": "Esta ropa es muy barata.",
+		"targetCharacters": "这衣服很便宜",
+		"targetOrder": ["w_zheyifu", "w_hen", "w_pianyi"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Mandarin adjectives do not use 是; link Subject + 很 + Adjective.",
+		"grammarNoteEs": "Los adjetivos no llevan 是; usa Sujeto + 很 + Adjetivo.",
+		"syllables": ["zhe", "yi", "fu", "hen", "pian", "yi"],
+		"tones": [4, 1, 0, 3, 2, 0],
+		"wordPool": [
+			{
+				"id": "w_zheyifu",
+				"characters": "这衣服",
+				"pinyin": "zhè yīfu",
+				"role": "subject",
+				"en": "These clothes",
+				"es": "Esta ropa"
+			},
+			{
+				"id": "w_hen",
+				"characters": "很",
+				"pinyin": "hěn",
+				"role": "negation",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"id": "w_pianyi",
+				"characters": "便宜",
+				"pinyin": "piányi",
+				"role": "verb",
+				"en": "Cheap",
+				"es": "Barato"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"id": "w_gui",
+				"characters": "贵",
+				"pinyin": "guì",
+				"role": "verb",
+				"en": "Expensive",
+				"es": "Caro"
+			}
+		]
+	},
+	{
+		"id": "sent_21",
+		"unitId": "unit_07",
+		"promptEn": "She buys apples at the store today.",
+		"promptEs": "Hoy ella compra manzanas en la tienda.",
+		"targetCharacters": "她今天在商店买苹果",
+		"targetOrder": [
+			"w_ta_she",
+			"w_jintian",
+			"w_zaishangdian",
+			"w_mai",
+			"w_pingguo"
+		],
+		"allowedAlternatives": [
+			["w_jintian", "w_ta_she", "w_zaishangdian", "w_mai", "w_pingguo"]
+		],
+		"grammarNoteEn": "Stack Subject + Time + Location + Verb + Object in strict order.",
+		"grammarNoteEs": "Apila Sujeto + Tiempo + Lugar + Verbo + Objeto en orden estricto.",
+		"syllables": [
+			"ta",
+			"jin",
+			"tian",
+			"zai",
+			"shang",
+			"dian",
+			"mai",
+			"ping",
+			"guo"
+		],
+		"tones": [1, 1, 1, 4, 1, 4, 3, 2, 3],
+		"wordPool": [
+			{
+				"id": "w_ta_she",
+				"characters": "她",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "She",
+				"es": "Ella"
+			},
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "time",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_zaishangdian",
+				"characters": "在商店",
+				"pinyin": "zài shāngdiàn",
+				"role": "location",
+				"en": "At the store",
+				"es": "En la tienda"
+			},
+			{
+				"id": "w_mai",
+				"characters": "买",
+				"pinyin": "mǎi",
+				"role": "verb",
+				"en": "To buy",
+				"es": "Comprar"
+			},
+			{
+				"id": "w_pingguo",
+				"characters": "苹果",
+				"pinyin": "píngguǒ",
+				"role": "object",
+				"en": "Apples",
+				"es": "Manzanas"
+			}
+		]
+	},
+	{
+		"id": "sent_22",
+		"unitId": "unit_08",
+		"promptEn": "Today the weather is very hot.",
+		"promptEs": "Hoy el clima está muy caliente.",
+		"targetCharacters": "今天天气很热",
+		"targetOrder": ["w_jintian", "w_tianqi", "w_hen", "w_re"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Time (今天) + Subject (天气) + 很 + Adjective (热) describes weather naturally.",
+		"grammarNoteEs": "Tiempo (今天) + Sujeto (天气) + 很 + Adjetivo (热) describe el clima.",
+		"syllables": ["jin", "tian", "tian", "qi", "hen", "re"],
+		"tones": [1, 1, 1, 4, 3, 4],
+		"wordPool": [
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "time",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_tianqi",
+				"characters": "天气",
+				"pinyin": "tiānqì",
+				"role": "subject",
+				"en": "Weather",
+				"es": "Clima"
+			},
+			{
+				"id": "w_hen",
+				"characters": "很",
+				"pinyin": "hěn",
+				"role": "negation",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"id": "w_re",
+				"characters": "热",
+				"pinyin": "rè",
+				"role": "verb",
+				"en": "Hot",
+				"es": "Caliente"
+			},
+			{
+				"id": "w_leng",
+				"characters": "冷",
+				"pinyin": "lěng",
+				"role": "verb",
+				"en": "Cold",
+				"es": "Frío"
+			}
+		]
+	},
+	{
+		"id": "sent_23",
+		"unitId": "unit_08",
+		"promptEn": "We watch a movie together tomorrow.",
+		"promptEs": "Mañana vemos una película juntos.",
+		"targetCharacters": "我们明天一起看电影",
+		"targetOrder": ["w_women", "w_mingtian", "w_yiqi", "w_kan", "w_dianying"],
+		"allowedAlternatives": [
+			["w_mingtian", "w_women", "w_yiqi", "w_kan", "w_dianying"]
+		],
+		"grammarNoteEn": "Adverbs like 一起 (together) go right before the verb phrase.",
+		"grammarNoteEs": "Adverbios como 一起 (juntos) van justo antes del verbo.",
+		"syllables": [
+			"wo",
+			"men",
+			"ming",
+			"tian",
+			"yi",
+			"qi",
+			"kan",
+			"dian",
+			"ying"
+		],
+		"tones": [3, 0, 2, 1, 4, 3, 4, 4, 3],
+		"wordPool": [
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_mingtian",
+				"characters": "明天",
+				"pinyin": "míngtiān",
+				"role": "time",
+				"en": "Tomorrow",
+				"es": "Mañana"
+			},
+			{
+				"id": "w_yiqi",
+				"characters": "一起",
+				"pinyin": "yìqǐ",
+				"role": "location",
+				"en": "Together",
+				"es": "Juntos"
+			},
+			{
+				"id": "w_kan",
+				"characters": "看",
+				"pinyin": "kàn",
+				"role": "verb",
+				"en": "To watch",
+				"es": "Ver"
+			},
+			{
+				"id": "w_dianying",
+				"characters": "电影",
+				"pinyin": "diànyǐng",
+				"role": "object",
+				"en": "Movie",
+				"es": "Película"
+			}
+		]
+	},
+	{
+		"id": "sent_24",
+		"unitId": "unit_08",
+		"promptEn": "We are all very happy today.",
+		"promptEs": "Hoy todos estamos muy felices.",
+		"targetCharacters": "我们今天都很高兴",
+		"targetOrder": ["w_women", "w_jintian", "w_dou", "w_hengaoxing"],
+		"allowedAlternatives": [["w_jintian", "w_women", "w_dou", "w_hengaoxing"]],
+		"grammarNoteEn": "都 (all) always follows the plural subject and precedes the verb/adjective.",
+		"grammarNoteEs": "都 (todos) siempre sigue al sujeto plural y precede al verbo o adjetivo.",
+		"syllables": ["wo", "men", "jin", "tian", "dou", "hen", "gao", "xing"],
+		"tones": [3, 0, 1, 1, 1, 3, 1, 4],
+		"wordPool": [
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "time",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_dou",
+				"characters": "都",
+				"pinyin": "dōu",
+				"role": "negation",
+				"en": "All / both",
+				"es": "Todos"
+			},
+			{
+				"id": "w_hengaoxing",
+				"characters": "很高兴",
+				"pinyin": "hěn gāoxìng",
+				"role": "verb",
+				"en": "Very happy",
+				"es": "Muy felices"
+			},
+			{
+				"id": "w_lei",
+				"characters": "累",
+				"pinyin": "lèi",
+				"role": "verb",
+				"en": "Tired",
+				"es": "Cansado"
+			}
+		]
+	},
+	{
+		"id": "sent_25",
+		"unitId": "unit_09",
+		"promptEn": "Summer in Beijing is very hot.",
+		"promptEs": "El verano en Pekín es muy caluroso.",
+		"targetCharacters": "北京的夏天很热",
+		"targetOrder": ["w_beijingde", "w_xiatian", "w_henre"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 的 after a place name to modify a season noun: 北京的夏天.",
+		"grammarNoteEs": "Usa 的 después de un lugar para modificar la estación: 北京的夏天.",
+		"syllables": ["bei", "jing", "de", "xia", "tian", "hen", "re"],
+		"tones": [3, 1, 0, 4, 1, 3, 4],
+		"wordPool": [
+			{
+				"id": "w_beijingde",
+				"characters": "北京的",
+				"pinyin": "Běijīng de",
+				"role": "location",
+				"en": "Beijing's",
+				"es": "De Pekín"
+			},
+			{
+				"id": "w_xiatian",
+				"characters": "夏天",
+				"pinyin": "xiàtiān",
+				"role": "time",
+				"en": "Summer",
+				"es": "Verano"
+			},
+			{
+				"id": "w_henre",
+				"characters": "很热",
+				"pinyin": "hěn rè",
+				"role": "verb",
+				"en": "Very hot",
+				"es": "Muy caluroso"
+			},
+			{
+				"id": "w_dongtian",
+				"characters": "冬天",
+				"pinyin": "dōngtiān",
+				"role": "time",
+				"en": "Winter",
+				"es": "Invierno"
+			}
+		]
+	},
+	{
+		"id": "sent_26",
+		"unitId": "unit_09",
+		"promptEn": "Outside it is already snowing today.",
+		"promptEs": "Hoy ya está nevando afuera.",
+		"targetCharacters": "今天外面已经下雪了",
+		"targetOrder": ["w_jintian", "w_waimian", "w_yijing", "w_xiaxuele"],
+		"allowedAlternatives": [
+			["w_waimian", "w_jintian", "w_yijing", "w_xiaxuele"]
+		],
+		"grammarNoteEn": "已经...了 marks a new state that has already started.",
+		"grammarNoteEs": "已经...了 indica un nuevo estado que ya comenzó.",
+		"syllables": [
+			"jin",
+			"tian",
+			"wai",
+			"mian",
+			"yi",
+			"jing",
+			"xia",
+			"xue",
+			"le"
+		],
+		"tones": [1, 1, 4, 4, 3, 1, 4, 3, 0],
+		"wordPool": [
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "time",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_waimian",
+				"characters": "外面",
+				"pinyin": "wàimiàn",
+				"role": "location",
+				"en": "Outside",
+				"es": "Afuera"
+			},
+			{
+				"id": "w_yijing",
+				"characters": "已经",
+				"pinyin": "yǐjīng",
+				"role": "negation",
+				"en": "Already",
+				"es": "Ya"
+			},
+			{
+				"id": "w_xiaxuele",
+				"characters": "下雪了",
+				"pinyin": "xià xuě le",
+				"role": "verb",
+				"en": "Started snowing",
+				"es": "Empezó a nevar"
+			},
+			{
+				"id": "w_qingtian",
+				"characters": "晴天",
+				"pinyin": "qíngtiān",
+				"role": "object",
+				"en": "Sunny day",
+				"es": "Día soleado"
+			}
+		]
+	},
+	{
+		"id": "sent_27",
+		"unitId": "unit_09",
+		"promptEn": "Autumn weather is very cool and comfortable.",
+		"promptEs": "El clima de otoño es muy fresco y cómodo.",
+		"targetCharacters": "秋天的天气很凉快",
+		"targetOrder": ["w_qiutian", "w_de", "w_tianqi", "w_henliangkuai"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Pair 很 before two-syllable weather adjectives like 凉快 (cool).",
+		"grammarNoteEs": "Coloca 很 antes de adjetivos climáticos de dos sílabas como 凉快 (fresco).",
+		"syllables": ["qiu", "tian", "de", "tian", "qi", "hen", "liang", "kuai"],
+		"tones": [1, 1, 0, 1, 4, 3, 2, 0],
+		"wordPool": [
+			{
+				"id": "w_qiutian",
+				"characters": "秋天",
+				"pinyin": "qiūtiān",
+				"role": "time",
+				"en": "Autumn",
+				"es": "Otoño"
+			},
+			{
+				"id": "w_de",
+				"characters": "的",
+				"pinyin": "de",
+				"role": "negation",
+				"en": "Possessive / modifier",
+				"es": "De"
+			},
+			{
+				"id": "w_tianqi",
+				"characters": "天气",
+				"pinyin": "tiānqì",
+				"role": "subject",
+				"en": "Weather",
+				"es": "Clima"
+			},
+			{
+				"id": "w_henliangkuai",
+				"characters": "很凉快",
+				"pinyin": "hěn liángkuai",
+				"role": "verb",
+				"en": "Very cool",
+				"es": "Muy fresco"
+			},
+			{
+				"id": "w_nuanhuo",
+				"characters": "暖和",
+				"pinyin": "nuǎnhuo",
+				"role": "verb",
+				"en": "Warm",
+				"es": "Cálido"
+			}
+		]
+	},
+	{
+		"id": "sent_28",
+		"unitId": "unit_10",
+		"promptEn": "I go to the supermarket to buy fruit.",
+		"promptEs": "Voy al supermercado a comprar fruta.",
+		"targetCharacters": "我去超市买水果",
+		"targetOrder": ["w_wo", "w_quchaoshi", "w_mai", "w_shuiguo"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Serial verb structure: 去 + Place + Action (去超市买...).",
+		"grammarNoteEs": "Estructura de verbos en serie: 去 + Lugar + Acción (去超市买...).",
+		"syllables": ["wo", "qu", "chao", "shi", "mai", "shui", "guo"],
+		"tones": [3, 4, 1, 4, 3, 3, 3],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_quchaoshi",
+				"characters": "去超市",
+				"pinyin": "qù chāoshì",
+				"role": "location",
+				"en": "Go to supermarket",
+				"es": "Ir al supermercado"
+			},
+			{
+				"id": "w_mai",
+				"characters": "买",
+				"pinyin": "mǎi",
+				"role": "verb",
+				"en": "Buy",
+				"es": "Comprar"
+			},
+			{
+				"id": "w_shuiguo",
+				"characters": "水果",
+				"pinyin": "shuǐguǒ",
+				"role": "object",
+				"en": "Fruit",
+				"es": "Fruta"
+			},
+			{
+				"id": "w_shichang",
+				"characters": "市场",
+				"pinyin": "shìchǎng",
+				"role": "location",
+				"en": "Market",
+				"es": "Mercado"
+			}
+		]
+	},
+	{
+		"id": "sent_29",
+		"unitId": "unit_10",
+		"promptEn": "This white shirt is not expensive.",
+		"promptEs": "Esta camisa blanca no es cara.",
+		"targetCharacters": "这件白色的衬衫不贵",
+		"targetOrder": ["w_zhejian", "w_baisede", "w_chenshan", "w_bugui"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Measure word 件 pairs with shirts and coats before color + 的 + noun.",
+		"grammarNoteEs": "El clasificador 件 acompaña camisas y abrigos antes de color + 的 + sustantivo.",
+		"syllables": [
+			"zhe",
+			"jian",
+			"bai",
+			"se",
+			"de",
+			"chen",
+			"shan",
+			"bu",
+			"gui"
+		],
+		"tones": [4, 4, 2, 4, 0, 4, 1, 4, 4],
+		"wordPool": [
+			{
+				"id": "w_zhejian",
+				"characters": "这件",
+				"pinyin": "zhè jiàn",
+				"role": "subject",
+				"en": "This (garment)",
+				"es": "Esta (prenda)"
+			},
+			{
+				"id": "w_baisede",
+				"characters": "白色的",
+				"pinyin": "báisè de",
+				"role": "time",
+				"en": "White",
+				"es": "Blanca"
+			},
+			{
+				"id": "w_chenshan",
+				"characters": "衬衫",
+				"pinyin": "chènshān",
+				"role": "object",
+				"en": "Shirt",
+				"es": "Camisa"
+			},
+			{
+				"id": "w_bugui",
+				"characters": "不贵",
+				"pinyin": "bù guì",
+				"role": "verb",
+				"en": "Not expensive",
+				"es": "No es cara"
+			},
+			{
+				"id": "w_heise",
+				"characters": "黑色的",
+				"pinyin": "hēisè de",
+				"role": "time",
+				"en": "Black",
+				"es": "Negra"
+			}
+		]
+	},
+	{
+		"id": "sent_30",
+		"unitId": "unit_10",
+		"promptEn": "Can I pay with a bank card here?",
+		"promptEs": "¿Puedo pagar con tarjeta bancaria aquí?",
+		"targetCharacters": "这里可以用银行卡付钱吗",
+		"targetOrder": ["w_zheli", "w_keyi", "w_yongcard", "w_fuqianma"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 用 + tool/method before the main verb (用银行卡付钱 = pay by card).",
+		"grammarNoteEs": "Usa 用 + método antes del verbo principal (用银行卡付钱 = pagar con tarjeta).",
+		"syllables": [
+			"zhe",
+			"li",
+			"ke",
+			"yi",
+			"yong",
+			"yin",
+			"hang",
+			"ka",
+			"fu",
+			"qian",
+			"ma"
+		],
+		"tones": [4, 3, 3, 3, 4, 2, 2, 3, 4, 2, 0],
+		"wordPool": [
+			{
+				"id": "w_zheli",
+				"characters": "这里",
+				"pinyin": "zhèlǐ",
+				"role": "location",
+				"en": "Here",
+				"es": "Aquí"
+			},
+			{
+				"id": "w_keyi",
+				"characters": "可以",
+				"pinyin": "kěyǐ",
+				"role": "negation",
+				"en": "Can / may",
+				"es": "Poder"
+			},
+			{
+				"id": "w_yongcard",
+				"characters": "用银行卡",
+				"pinyin": "yòng yínhángkǎ",
+				"role": "verb",
+				"en": "Use a bank card",
+				"es": "Usar tarjeta bancaria"
+			},
+			{
+				"id": "w_fuqianma",
+				"characters": "付钱吗",
+				"pinyin": "fù qián ma",
+				"role": "object",
+				"en": "Pay?",
+				"es": "¿Pagar?"
+			},
+			{
+				"id": "w_zhaoling",
+				"characters": "找零",
+				"pinyin": "zhǎolíng",
+				"role": "verb",
+				"en": "Give change",
+				"es": "Dar cambio"
+			}
+		]
+	},
+	{
+		"id": "sent_31",
+		"unitId": "unit_11",
+		"promptEn": "The subway station is next to the hospital.",
+		"promptEs": "La estación de metro está al lado del hospital.",
+		"targetCharacters": "地铁站在医院旁边",
+		"targetOrder": ["w_ditiezhan", "w_zai", "w_yiyuan", "w_pangbian"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Location frame: Subject + 在 + Reference Place + Position Word (旁边).",
+		"grammarNoteEs": "Estructura espacial: Sujeto + 在 + Lugar de referencia + Posición (旁边).",
+		"syllables": ["di", "tie", "zhan", "zai", "yi", "yuan", "pang", "bian"],
+		"tones": [4, 3, 4, 4, 1, 4, 2, 1],
+		"wordPool": [
+			{
+				"id": "w_ditiezhan",
+				"characters": "地铁站",
+				"pinyin": "dìtiězhàn",
+				"role": "subject",
+				"en": "Subway station",
+				"es": "Estación de metro"
+			},
+			{
+				"id": "w_zai",
+				"characters": "在",
+				"pinyin": "zài",
+				"role": "verb",
+				"en": "Is at",
+				"es": "Está en"
+			},
+			{
+				"id": "w_yiyuan",
+				"characters": "医院",
+				"pinyin": "yīyuàn",
+				"role": "location",
+				"en": "Hospital",
+				"es": "Hospital"
+			},
+			{
+				"id": "w_pangbian",
+				"characters": "旁边",
+				"pinyin": "pángbiān",
+				"role": "object",
+				"en": "Beside / next to",
+				"es": "Al lado"
+			},
+			{
+				"id": "w_fujin",
+				"characters": "附近",
+				"pinyin": "fùjìn",
+				"role": "object",
+				"en": "Nearby",
+				"es": "Cerca"
+			}
+		]
+	},
+	{
+		"id": "sent_32",
+		"unitId": "unit_11",
+		"promptEn": "Go straight ahead and turn left at the intersection.",
+		"promptEs": "Sigue recto y gira a la izquierda en el cruce.",
+		"targetCharacters": "一直往前走在路口左转",
+		"targetOrder": ["w_yizhi", "w_wangqian", "w_zailukou", "w_zuozhuan"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 往 + direction + verb (往前走 = walk forward; 在路口左转 = turn left at intersection).",
+		"grammarNoteEs": "Usa 往 + dirección + verbo (往前走 = caminar hacia adelante; 在路口左转 = girar a la izquierda).",
+		"syllables": [
+			"yi",
+			"zhi",
+			"wang",
+			"qian",
+			"zou",
+			"zai",
+			"lu",
+			"kou",
+			"zuo",
+			"zhuan"
+		],
+		"tones": [1, 2, 3, 2, 3, 4, 4, 3, 3, 3],
+		"wordPool": [
+			{
+				"id": "w_yizhi",
+				"characters": "一直",
+				"pinyin": "yīzhí",
+				"role": "time",
+				"en": "Straight / continuously",
+				"es": "Recto"
+			},
+			{
+				"id": "w_wangqian",
+				"characters": "往前走",
+				"pinyin": "wǎng qián zǒu",
+				"role": "verb",
+				"en": "Walk forward",
+				"es": "Camina adelante"
+			},
+			{
+				"id": "w_zailukou",
+				"characters": "在路口",
+				"pinyin": "zài lùkǒu",
+				"role": "location",
+				"en": "At the intersection",
+				"es": "En el cruce"
+			},
+			{
+				"id": "w_zuozhuan",
+				"characters": "左转",
+				"pinyin": "zuǒ zhuǎn",
+				"role": "object",
+				"en": "Turn left",
+				"es": "Gira a la izquierda"
+			},
+			{
+				"id": "w_youzhuan",
+				"characters": "右转",
+				"pinyin": "yòu zhuǎn",
+				"role": "object",
+				"en": "Turn right",
+				"es": "Gira a la derecha"
+			}
+		]
+	},
+	{
+		"id": "sent_33",
+		"unitId": "unit_11",
+		"promptEn": "I take the train to Shanghai tomorrow morning.",
+		"promptEs": "Mañana por la mañana tomo el tren a Shanghái.",
+		"targetCharacters": "我明天早上坐火车去上海",
+		"targetOrder": ["w_wo", "w_mingtianzao", "w_zuohuoche", "w_qushanghai"],
+		"allowedAlternatives": [
+			["w_mingtianzao", "w_wo", "w_zuohuoche", "w_qushanghai"]
+		],
+		"grammarNoteEn": "Transport + destination: Subject + Time + 坐 + Vehicle + 去 + City.",
+		"grammarNoteEs": "Transporte + destino: Sujeto + Tiempo + 坐 + Vehículo + 去 + Ciudad.",
+		"syllables": [
+			"wo",
+			"ming",
+			"tian",
+			"zao",
+			"shang",
+			"zuo",
+			"huo",
+			"che",
+			"qu",
+			"shang",
+			"hai"
+		],
+		"tones": [3, 2, 1, 3, 0, 4, 3, 1, 4, 4, 3],
+		"wordPool": [
+			{
+				"id": "w_wo",
+				"characters": "我",
+				"pinyin": "wǒ",
+				"role": "subject",
+				"en": "I",
+				"es": "Yo"
+			},
+			{
+				"id": "w_mingtianzao",
+				"characters": "明天早上",
+				"pinyin": "míngtiān zǎoshang",
+				"role": "time",
+				"en": "Tomorrow morning",
+				"es": "Mañana por la mañana"
+			},
+			{
+				"id": "w_zuohuoche",
+				"characters": "坐火车",
+				"pinyin": "zuò huǒchē",
+				"role": "verb",
+				"en": "Take the train",
+				"es": "Tomar el tren"
+			},
+			{
+				"id": "w_qushanghai",
+				"characters": "去上海",
+				"pinyin": "qù Shànghǎi",
+				"role": "location",
+				"en": "Go to Shanghai",
+				"es": "Ir a Shanghái"
+			},
+			{
+				"id": "w_feiji",
+				"characters": "坐飞机",
+				"pinyin": "zuò fēijī",
+				"role": "verb",
+				"en": "Take a plane",
+				"es": "Tomar avión"
+			}
+		]
+	},
+	{
+		"id": "sent_34",
+		"unitId": "unit_12",
+		"promptEn": "My younger brother caught a cold and has a fever.",
+		"promptEs": "Mi hermano menor se resfrió y tiene fiebre.",
+		"targetCharacters": "我弟弟感冒发烧了",
+		"targetOrder": ["w_wodidi", "w_ganmao", "w_fashaole"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Join consecutive symptoms directly with 了 at the clause end.",
+		"grammarNoteEs": "Une síntomas seguidos directamente con 了 al final de la cláusula.",
+		"syllables": ["wo", "di", "di", "gan", "mao", "fa", "shao", "le"],
+		"tones": [3, 4, 0, 3, 4, 1, 1, 0],
+		"wordPool": [
+			{
+				"id": "w_wodidi",
+				"characters": "我弟弟",
+				"pinyin": "wǒ dìdi",
+				"role": "subject",
+				"en": "My younger brother",
+				"es": "Mi hermano menor"
+			},
+			{
+				"id": "w_ganmao",
+				"characters": "感冒",
+				"pinyin": "gǎnmào",
+				"role": "verb",
+				"en": "Caught a cold",
+				"es": "Se resfrió"
+			},
+			{
+				"id": "w_fashaole",
+				"characters": "发烧了",
+				"pinyin": "fā shāo le",
+				"role": "object",
+				"en": "Developed a fever",
+				"es": "Tiene fiebre"
+			},
+			{
+				"id": "w_touteng",
+				"characters": "头疼",
+				"pinyin": "tóuténg",
+				"role": "object",
+				"en": "Headache",
+				"es": "Dolor de cabeza"
+			}
+		]
+	},
+	{
+		"id": "sent_35",
+		"unitId": "unit_12",
+		"promptEn": "The doctor told me to take medicine on time.",
+		"promptEs": "El médico me dijo que tome la medicina a tiempo.",
+		"targetCharacters": "医生让我按时吃药",
+		"targetOrder": ["w_yisheng", "w_rangwo", "w_anshi", "w_chiyao"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Pivotal verb 让: Subject + 让 + Person + Action.",
+		"grammarNoteEs": "Verbo pivote 让: Sujeto + 让 + Persona + Acción.",
+		"syllables": ["yi", "sheng", "rang", "wo", "an", "shi", "chi", "yao"],
+		"tones": [1, 1, 4, 3, 4, 2, 1, 4],
+		"wordPool": [
+			{
+				"id": "w_yisheng",
+				"characters": "医生",
+				"pinyin": "yīshēng",
+				"role": "subject",
+				"en": "Doctor",
+				"es": "Médico"
+			},
+			{
+				"id": "w_rangwo",
+				"characters": "让我",
+				"pinyin": "ràng wǒ",
+				"role": "verb",
+				"en": "Told me to",
+				"es": "Me pidió"
+			},
+			{
+				"id": "w_anshi",
+				"characters": "按时",
+				"pinyin": "ànshí",
+				"role": "time",
+				"en": "On time",
+				"es": "A tiempo"
+			},
+			{
+				"id": "w_chiyao",
+				"characters": "吃药",
+				"pinyin": "chī yào",
+				"role": "object",
+				"en": "Take medicine",
+				"es": "Tomar medicina"
+			},
+			{
+				"id": "w_chuan",
+				"characters": "穿衣服",
+				"pinyin": "chuān yīfu",
+				"role": "object",
+				"en": "Put on clothes",
+				"es": "Ponerse ropa"
+			}
+		]
+	},
+	{
+		"id": "sent_36",
+		"unitId": "unit_12",
+		"promptEn": "Exercising every day keeps the body healthy.",
+		"promptEs": "Hacer ejercicio cada día mantiene el cuerpo sano.",
+		"targetCharacters": "每天锻炼身体很健康",
+		"targetOrder": ["w_meitian", "w_duanlian", "w_shenti", "w_henjiankang"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "A verb phrase like 每天锻炼 (exercising daily) can stand before the result clause.",
+		"grammarNoteEs": "Una frase verbal como 每天锻炼 puede iniciar la oración antes del resultado.",
+		"syllables": [
+			"mei",
+			"tian",
+			"duan",
+			"lian",
+			"shen",
+			"ti",
+			"hen",
+			"jian",
+			"kang"
+		],
+		"tones": [3, 1, 4, 4, 1, 3, 3, 4, 1],
+		"wordPool": [
+			{
+				"id": "w_meitian",
+				"characters": "每天",
+				"pinyin": "měitiān",
+				"role": "time",
+				"en": "Every day",
+				"es": "Cada día"
+			},
+			{
+				"id": "w_duanlian",
+				"characters": "锻炼",
+				"pinyin": "duànliàn",
+				"role": "verb",
+				"en": "Exercise",
+				"es": "Hacer ejercicio"
+			},
+			{
+				"id": "w_shenti",
+				"characters": "身体",
+				"pinyin": "shēntǐ",
+				"role": "subject",
+				"en": "Body",
+				"es": "Cuerpo"
+			},
+			{
+				"id": "w_henjiankang",
+				"characters": "很健康",
+				"pinyin": "hěn jiànkāng",
+				"role": "object",
+				"en": "Very healthy",
+				"es": "Muy saludable"
+			},
+			{
+				"id": "w_shufu",
+				"characters": "不舒服",
+				"pinyin": "bù shūfu",
+				"role": "object",
+				"en": "Unwell",
+				"es": "Incómodo"
+			}
+		]
+	},
+	{
+		"id": "sent_37",
+		"unitId": "unit_13",
+		"promptEn": "We have an important meeting this afternoon.",
+		"promptEs": "Esta tarde tenemos una reunión importante.",
+		"targetCharacters": "我们今天下午有重要会议",
+		"targetOrder": ["w_women", "w_jinxia", "w_you", "w_huiyi"],
+		"allowedAlternatives": [["w_jinxia", "w_women", "w_you", "w_huiyi"]],
+		"grammarNoteEn": "Modifiers precede nouns: 重要会议 (important meeting).",
+		"grammarNoteEs": "Los modificadores preceden al sustantivo: 重要会议 (reunión importante).",
+		"syllables": [
+			"wo",
+			"men",
+			"jin",
+			"tian",
+			"xia",
+			"wu",
+			"you",
+			"zhong",
+			"yao",
+			"hui",
+			"yi"
+		],
+		"tones": [3, 0, 1, 1, 4, 3, 3, 4, 4, 4, 4],
+		"wordPool": [
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_jinxia",
+				"characters": "今天下午",
+				"pinyin": "jīntiān xiàwǔ",
+				"role": "time",
+				"en": "This afternoon",
+				"es": "Esta tarde"
+			},
+			{
+				"id": "w_you",
+				"characters": "有",
+				"pinyin": "yǒu",
+				"role": "verb",
+				"en": "Have",
+				"es": "Tener"
+			},
+			{
+				"id": "w_huiyi",
+				"characters": "重要会议",
+				"pinyin": "zhòngyào huìyì",
+				"role": "object",
+				"en": "Important meeting",
+				"es": "Reunión importante"
+			},
+			{
+				"id": "w_kaoshi",
+				"characters": "考试",
+				"pinyin": "kǎoshì",
+				"role": "object",
+				"en": "Exam",
+				"es": "Examen"
+			}
+		]
+	},
+	{
+		"id": "sent_38",
+		"unitId": "unit_13",
+		"promptEn": "The colleague helps me prepare materials at the office.",
+		"promptEs": "El colega me ayuda a preparar materiales en la oficina.",
+		"targetCharacters": "同事在办公室帮我准备资料",
+		"targetOrder": ["w_tongshi", "w_zaibgs", "w_bangwo", "w_zhunbei"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Location 在办公室 comes before the verb phrase 帮我准备.",
+		"grammarNoteEs": "El lugar 在办公室 precede a la frase verbal 帮我准备.",
+		"syllables": [
+			"tong",
+			"shi",
+			"zai",
+			"ban",
+			"gong",
+			"shi",
+			"bang",
+			"wo",
+			"zhun",
+			"bei",
+			"zi",
+			"liao"
+		],
+		"tones": [2, 4, 4, 4, 1, 4, 1, 3, 3, 4, 1, 4],
+		"wordPool": [
+			{
+				"id": "w_tongshi",
+				"characters": "同事",
+				"pinyin": "tóngshì",
+				"role": "subject",
+				"en": "Colleague",
+				"es": "Colega"
+			},
+			{
+				"id": "w_zaibgs",
+				"characters": "在办公室",
+				"pinyin": "zài bàngōngshì",
+				"role": "location",
+				"en": "At the office",
+				"es": "En la oficina"
+			},
+			{
+				"id": "w_bangwo",
+				"characters": "帮我",
+				"pinyin": "bāng wǒ",
+				"role": "verb",
+				"en": "Helps me",
+				"es": "Me ayuda"
+			},
+			{
+				"id": "w_zhunbei",
+				"characters": "准备资料",
+				"pinyin": "zhǔnbèi zīliào",
+				"role": "object",
+				"en": "Prepare materials",
+				"es": "Preparar materiales"
+			},
+			{
+				"id": "w_huida",
+				"characters": "回答问题",
+				"pinyin": "huídá wèntí",
+				"role": "object",
+				"en": "Answer questions",
+				"es": "Responder preguntas"
+			}
+		]
+	},
+	{
+		"id": "sent_39",
+		"unitId": "unit_13",
+		"promptEn": "My Chinese exam score was very good.",
+		"promptEs": "Mi calificación en el examen de chino fue muy buena.",
+		"targetCharacters": "我的汉语考试成绩很好",
+		"targetOrder": ["w_wode", "w_hanyu", "w_kaoshi", "w_chengji"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Stack noun modifiers from broad to specific: 我的 + 汉语 + 考试 + 成绩.",
+		"grammarNoteEs": "Apila modificadores de lo general a lo específico: 我的 + 汉语 + 考试 + 成绩.",
+		"syllables": [
+			"wo",
+			"de",
+			"han",
+			"yu",
+			"kao",
+			"shi",
+			"cheng",
+			"ji",
+			"hen",
+			"hao"
+		],
+		"tones": [3, 0, 4, 3, 3, 4, 2, 4, 3, 3],
+		"wordPool": [
+			{
+				"id": "w_wode",
+				"characters": "我的",
+				"pinyin": "wǒ de",
+				"role": "subject",
+				"en": "My",
+				"es": "Mi"
+			},
+			{
+				"id": "w_hanyu",
+				"characters": "汉语",
+				"pinyin": "Hànyǔ",
+				"role": "time",
+				"en": "Chinese",
+				"es": "Chino"
+			},
+			{
+				"id": "w_kaoshi",
+				"characters": "考试",
+				"pinyin": "kǎoshì",
+				"role": "location",
+				"en": "Exam",
+				"es": "Examen"
+			},
+			{
+				"id": "w_chengji",
+				"characters": "成绩很好",
+				"pinyin": "chéngjì hěn hǎo",
+				"role": "verb",
+				"en": "Score is very good",
+				"es": "Nota muy buena"
+			},
+			{
+				"id": "w_zuoye",
+				"characters": "作业",
+				"pinyin": "zuòyè",
+				"role": "object",
+				"en": "Homework",
+				"es": "Tarea"
+			}
+		]
+	},
+	{
+		"id": "sent_40",
+		"unitId": "unit_14",
+		"promptEn": "My hobbies are listening to music and swimming.",
+		"promptEs": "Mis pasatiempos son escuchar música y nadar.",
+		"targetCharacters": "我的爱好是听音乐和游泳",
+		"targetOrder": ["w_wodeaihao", "w_shi", "w_tingyinyue", "w_heyouyong"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 是 to equate 爱好 (hobby) with verb-object activities joined by 和.",
+		"grammarNoteEs": "Usa 是 para equiparar 爱好 (afición) con actividades unidas por 和.",
+		"syllables": [
+			"wo",
+			"de",
+			"ai",
+			"hao",
+			"shi",
+			"ting",
+			"yin",
+			"yue",
+			"he",
+			"you",
+			"yong"
+		],
+		"tones": [3, 0, 4, 4, 4, 1, 1, 4, 2, 2, 3],
+		"wordPool": [
+			{
+				"id": "w_wodeaihao",
+				"characters": "我的爱好",
+				"pinyin": "wǒ de àihào",
+				"role": "subject",
+				"en": "My hobby",
+				"es": "Mi pasatiempo"
+			},
+			{
+				"id": "w_shi",
+				"characters": "是",
+				"pinyin": "shì",
+				"role": "verb",
+				"en": "Is",
+				"es": "Es"
+			},
+			{
+				"id": "w_tingyinyue",
+				"characters": "听音乐",
+				"pinyin": "tīng yīnyuè",
+				"role": "object",
+				"en": "Listen to music",
+				"es": "Escuchar música"
+			},
+			{
+				"id": "w_heyouyong",
+				"characters": "和游泳",
+				"pinyin": "hé yóuyǒng",
+				"role": "location",
+				"en": "And swimming",
+				"es": "Y nadar"
+			},
+			{
+				"id": "w_tiaowu",
+				"characters": "跳舞",
+				"pinyin": "tiàowǔ",
+				"role": "object",
+				"en": "Dance",
+				"es": "Bailar"
+			}
+		]
+	},
+	{
+		"id": "sent_41",
+		"unitId": "unit_14",
+		"promptEn": "He likes taking photos of the park with his phone.",
+		"promptEs": "A él le gusta tomar fotos del parque con su teléfono.",
+		"targetCharacters": "他喜欢用手机在公园照相",
+		"targetOrder": ["w_ta", "w_xihuan", "w_yongshouji", "w_zhaoxiang"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Instrument (用手机) + Place (在公园) both precede the verb 照相.",
+		"grammarNoteEs": "Tanto el medio (用手机) como el lugar (在公园) preceden al verbo 照相.",
+		"syllables": [
+			"ta",
+			"xi",
+			"huan",
+			"yong",
+			"shou",
+			"ji",
+			"zai",
+			"gong",
+			"yuan",
+			"zhao",
+			"xiang"
+		],
+		"tones": [1, 3, 0, 4, 3, 1, 4, 1, 2, 4, 4],
+		"wordPool": [
+			{
+				"id": "w_ta",
+				"characters": "他",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "He",
+				"es": "Él"
+			},
+			{
+				"id": "w_xihuan",
+				"characters": "喜欢",
+				"pinyin": "xǐhuan",
+				"role": "verb",
+				"en": "Likes",
+				"es": "Le gusta"
+			},
+			{
+				"id": "w_yongshouji",
+				"characters": "用手机",
+				"pinyin": "yòng shǒujī",
+				"role": "negation",
+				"en": "Use a phone",
+				"es": "Con el teléfono"
+			},
+			{
+				"id": "w_zhaoxiang",
+				"characters": "在公园照相",
+				"pinyin": "zài gōngyuán zhàoxiàng",
+				"role": "location",
+				"en": "Take photos at the park",
+				"es": "Tomar fotos en el parque"
+			},
+			{
+				"id": "w_huahua",
+				"characters": "画画",
+				"pinyin": "huàhuà",
+				"role": "object",
+				"en": "Paint",
+				"es": "Pintar"
+			}
+		]
+	},
+	{
+		"id": "sent_42",
+		"unitId": "unit_14",
+		"promptEn": "On weekends we often watch soccer matches.",
+		"promptEs": "Los fines de semana solemos ver partidos de fútbol.",
+		"targetCharacters": "周末我们经常看足球比赛",
+		"targetOrder": ["w_zhoumo", "w_women", "w_jingchang", "w_kanbisai"],
+		"allowedAlternatives": [
+			["w_women", "w_zhoumo", "w_jingchang", "w_kanbisai"]
+		],
+		"grammarNoteEn": "Frequency adverbs like 经常 always sit between the subject and the verb.",
+		"grammarNoteEs": "Adverbios de frecuencia como 经常 siempre van entre el sujeto y el verbo.",
+		"syllables": [
+			"zhou",
+			"mo",
+			"wo",
+			"men",
+			"jing",
+			"chang",
+			"kan",
+			"zu",
+			"qiu",
+			"bi",
+			"sai"
+		],
+		"tones": [1, 4, 3, 0, 1, 2, 4, 2, 2, 3, 4],
+		"wordPool": [
+			{
+				"id": "w_zhoumo",
+				"characters": "周末",
+				"pinyin": "zhōumò",
+				"role": "time",
+				"en": "Weekend",
+				"es": "Fin de semana"
+			},
+			{
+				"id": "w_women",
+				"characters": "我们",
+				"pinyin": "wǒmen",
+				"role": "subject",
+				"en": "We",
+				"es": "Nosotros"
+			},
+			{
+				"id": "w_jingchang",
+				"characters": "经常",
+				"pinyin": "jīngcháng",
+				"role": "negation",
+				"en": "Often",
+				"es": "A menudo"
+			},
+			{
+				"id": "w_kanbisai",
+				"characters": "看足球比赛",
+				"pinyin": "kàn zúqiú bǐsài",
+				"role": "verb",
+				"en": "Watch soccer match",
+				"es": "Ver partido de fútbol"
+			},
+			{
+				"id": "w_paobu",
+				"characters": "跑步",
+				"pinyin": "pǎobù",
+				"role": "verb",
+				"en": "Run / jog",
+				"es": "Correr"
+			}
+		]
+	},
+	{
+		"id": "sent_43",
+		"unitId": "unit_15",
+		"promptEn": "Today is even warmer than yesterday.",
+		"promptEs": "Hoy hace aún más calor que ayer.",
+		"targetCharacters": "今天比昨天更暖和",
+		"targetOrder": ["w_jintian", "w_bi", "w_zuotian", "w_gengnuanhuo"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Comparison pattern: A + 比 + B + (更/还) + Adjective.",
+		"grammarNoteEs": "Patrón comparativo: A + 比 + B + (更/还) + Adjetivo.",
+		"syllables": ["jin", "tian", "bi", "zuo", "tian", "geng", "nuan", "huo"],
+		"tones": [1, 1, 3, 2, 1, 4, 3, 0],
+		"wordPool": [
+			{
+				"id": "w_jintian",
+				"characters": "今天",
+				"pinyin": "jīntiān",
+				"role": "subject",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"id": "w_bi",
+				"characters": "比",
+				"pinyin": "bǐ",
+				"role": "verb",
+				"en": "Compared to",
+				"es": "Que / comparado con"
+			},
+			{
+				"id": "w_zuotian",
+				"characters": "昨天",
+				"pinyin": "zuótiān",
+				"role": "time",
+				"en": "Yesterday",
+				"es": "Ayer"
+			},
+			{
+				"id": "w_gengnuanhuo",
+				"characters": "更暖和",
+				"pinyin": "gèng nuǎnhuo",
+				"role": "object",
+				"en": "Even warmer",
+				"es": "Más cálido"
+			},
+			{
+				"id": "w_gengleng",
+				"characters": "更冷",
+				"pinyin": "gèng lěng",
+				"role": "object",
+				"en": "Even colder",
+				"es": "Más frío"
+			}
+		]
+	},
+	{
+		"id": "sent_44",
+		"unitId": "unit_15",
+		"promptEn": "She is currently reading a novel at home.",
+		"promptEs": "Ella está leyendo una novela en casa ahora mismo.",
+		"targetCharacters": "她正在家里看小说",
+		"targetOrder": ["w_ta", "w_zhengzai", "w_jiali", "w_kanxiaoshuo"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 正在 before the location/verb to show an action happening right now.",
+		"grammarNoteEs": "Usa 正在 antes del lugar/verbo para indicar una acción en curso.",
+		"syllables": ["ta", "zheng", "zai", "jia", "li", "kan", "xiao", "shuo"],
+		"tones": [1, 4, 4, 1, 3, 4, 3, 1],
+		"wordPool": [
+			{
+				"id": "w_ta",
+				"characters": "她",
+				"pinyin": "tā",
+				"role": "subject",
+				"en": "She",
+				"es": "Ella"
+			},
+			{
+				"id": "w_zhengzai",
+				"characters": "正在",
+				"pinyin": "zhèngzài",
+				"role": "time",
+				"en": "In the middle of",
+				"es": "Estar haciendo"
+			},
+			{
+				"id": "w_jiali",
+				"characters": "家里",
+				"pinyin": "jiālǐ",
+				"role": "location",
+				"en": "At home",
+				"es": "En casa"
+			},
+			{
+				"id": "w_kanxiaoshuo",
+				"characters": "看小说",
+				"pinyin": "kàn xiǎoshuō",
+				"role": "verb",
+				"en": "Read a novel",
+				"es": "Leer novela"
+			},
+			{
+				"id": "w_xiezi",
+				"characters": "写字",
+				"pinyin": "xiězì",
+				"role": "verb",
+				"en": "Write characters",
+				"es": "Escribir caracteres"
+			}
+		]
+	},
+	{
+		"id": "sent_45",
+		"unitId": "unit_15",
+		"promptEn": "Have you ever been to Beijing before?",
+		"promptEs": "¿Alguna vez has ido a Pekín?",
+		"targetCharacters": "你以前去过北京吗",
+		"targetOrder": ["w_ni", "w_yiqian", "w_quguo", "w_beijingma"],
+		"allowedAlternatives": [["w_yiqian", "w_ni", "w_quguo", "w_beijingma"]],
+		"grammarNoteEn": "Attach 过 right after a verb (去过) to ask about past life experience.",
+		"grammarNoteEs": "Añade 过 justo tras el verbo (去过) para preguntar por experiencias pasadas.",
+		"syllables": ["ni", "yi", "qian", "qu", "guo", "bei", "jing", "ma"],
+		"tones": [3, 3, 2, 4, 4, 3, 1, 0],
+		"wordPool": [
+			{
+				"id": "w_ni",
+				"characters": "你",
+				"pinyin": "nǐ",
+				"role": "subject",
+				"en": "You",
+				"es": "Tú"
+			},
+			{
+				"id": "w_yiqian",
+				"characters": "以前",
+				"pinyin": "yǐqián",
+				"role": "time",
+				"en": "Before / previously",
+				"es": "Antes"
+			},
+			{
+				"id": "w_quguo",
+				"characters": "去过",
+				"pinyin": "qù guò",
+				"role": "verb",
+				"en": "Have been to",
+				"es": "Has ido a"
+			},
+			{
+				"id": "w_beijingma",
+				"characters": "北京吗",
+				"pinyin": "Běijīng ma",
+				"role": "location",
+				"en": "Beijing?",
+				"es": "¿Pekín?"
+			},
+			{
+				"id": "w_chiguo",
+				"characters": "吃过",
+				"pinyin": "chī guò",
+				"role": "verb",
+				"en": "Have eaten",
+				"es": "Has comido"
+			}
+		]
+	},
+	{
+		"id": "sent_46",
+		"unitId": "unit_16",
+		"promptEn": "Although it is windy outside, we still go out.",
+		"promptEs": "Aunque hace viento afuera, igualmente salimos.",
+		"targetCharacters": "虽然外面刮风但是我们还出去",
+		"targetOrder": ["w_suiran", "w_waiguanfeng", "w_danshi", "w_haichuqu"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Contrast pair: 虽然 (although) in clause 1 pairs with 但是 (but) in clause 2.",
+		"grammarNoteEs": "Par contrastivo: 虽然 (aunque) en la primera cláusula va con 但是 (pero) en la segunda.",
+		"syllables": [
+			"sui",
+			"ran",
+			"wai",
+			"mian",
+			"gua",
+			"feng",
+			"dan",
+			"shi",
+			"wo",
+			"men",
+			"hai",
+			"chu",
+			"qu"
+		],
+		"tones": [1, 2, 4, 4, 1, 1, 4, 4, 3, 0, 2, 1, 4],
+		"wordPool": [
+			{
+				"id": "w_suiran",
+				"characters": "虽然",
+				"pinyin": "suīrán",
+				"role": "time",
+				"en": "Although",
+				"es": "Aunque"
+			},
+			{
+				"id": "w_waiguanfeng",
+				"characters": "外面刮风",
+				"pinyin": "wàimiàn guā fēng",
+				"role": "subject",
+				"en": "Windy outside",
+				"es": "Hace viento afuera"
+			},
+			{
+				"id": "w_danshi",
+				"characters": "但是",
+				"pinyin": "dànshì",
+				"role": "negation",
+				"en": "But / yet",
+				"es": "Pero"
+			},
+			{
+				"id": "w_haichuqu",
+				"characters": "我们还出去",
+				"pinyin": "wǒmen hái chūqù",
+				"role": "verb",
+				"en": "We still go out",
+				"es": "Aún salimos"
+			},
+			{
+				"id": "w_yinwei",
+				"characters": "因为",
+				"pinyin": "yīnwèi",
+				"role": "time",
+				"en": "Because",
+				"es": "Porque"
+			}
+		]
+	},
+	{
+		"id": "sent_47",
+		"unitId": "unit_16",
+		"promptEn": "Wash your hands first, then eat dinner.",
+		"promptEs": "Lávate las manos primero y luego cena.",
+		"targetCharacters": "先洗手再吃晚饭",
+		"targetOrder": ["w_xian", "w_xishou", "w_zai", "w_chiwanfan"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Sequence pattern: 先 + Action 1 + 再 + Action 2 (first..., then...).",
+		"grammarNoteEs": "Secuencia: 先 + Acción 1 + 再 + Acción 2 (primero..., luego...).",
+		"syllables": ["xian", "xi", "shou", "zai", "chi", "wan", "fan"],
+		"tones": [1, 3, 3, 4, 1, 3, 4],
+		"wordPool": [
+			{
+				"id": "w_xian",
+				"characters": "先",
+				"pinyin": "xiān",
+				"role": "time",
+				"en": "First",
+				"es": "Primero"
+			},
+			{
+				"id": "w_xishou",
+				"characters": "洗手",
+				"pinyin": "xǐ shǒu",
+				"role": "verb",
+				"en": "Wash hands",
+				"es": "Lavarse las manos"
+			},
+			{
+				"id": "w_zai",
+				"characters": "再",
+				"pinyin": "zài",
+				"role": "negation",
+				"en": "Then",
+				"es": "Luego"
+			},
+			{
+				"id": "w_chiwanfan",
+				"characters": "吃晚饭",
+				"pinyin": "chī wǎnfàn",
+				"role": "object",
+				"en": "Eat dinner",
+				"es": "Cenar"
+			},
+			{
+				"id": "w_shuijiao",
+				"characters": "睡觉",
+				"pinyin": "shuìjiào",
+				"role": "object",
+				"en": "Sleep",
+				"es": "Dormir"
+			}
+		]
+	},
+	{
+		"id": "sent_48",
+		"unitId": "unit_16",
+		"promptEn": "Do you want to drink coffee or hot tea?",
+		"promptEs": "¿Quieres beber café o té caliente?",
+		"targetCharacters": "你想喝咖啡还是喝热茶",
+		"targetOrder": ["w_nixiang", "w_hekafei", "w_haishi", "w_herecha"],
+		"allowedAlternatives": [],
+		"grammarNoteEn": "Use 还是 (or) in questions offering two choices: A 还是 B?",
+		"grammarNoteEs": "Usa 还是 (o) en preguntas con dos opciones: A 还是 B?",
+		"syllables": [
+			"ni",
+			"xiang",
+			"he",
+			"ka",
+			"fei",
+			"hai",
+			"shi",
+			"he",
+			"re",
+			"cha"
+		],
+		"tones": [3, 3, 1, 1, 1, 2, 4, 1, 4, 2],
+		"wordPool": [
+			{
+				"id": "w_nixiang",
+				"characters": "你想",
+				"pinyin": "nǐ xiǎng",
+				"role": "subject",
+				"en": "Do you want to",
+				"es": "¿Quieres"
+			},
+			{
+				"id": "w_hekafei",
+				"characters": "喝咖啡",
+				"pinyin": "hē kāfēi",
+				"role": "verb",
+				"en": "Drink coffee",
+				"es": "Beber café"
+			},
+			{
+				"id": "w_haishi",
+				"characters": "还是",
+				"pinyin": "háishi",
+				"role": "negation",
+				"en": "Or (in question)",
+				"es": "O (en pregunta)"
+			},
+			{
+				"id": "w_herecha",
+				"characters": "喝热茶",
+				"pinyin": "hē rè chá",
+				"role": "object",
+				"en": "Drink hot tea",
+				"es": "Beber té caliente"
+			},
+			{
+				"id": "w_huozhe",
+				"characters": "或者",
+				"pinyin": "huòzhě",
+				"role": "negation",
+				"en": "Or (in statement)",
+				"es": "O (afirmación)"
 			}
 		]
 	}

@@ -1,0 +1,667 @@
+[
+	{
+		"id": "wb16_shenti",
+		"characters": "身体",
+		"pinyin": "shēntǐ",
+		"syllables": ["shen", "ti"],
+		"tones": [1, 3],
+		"en": "Body, health",
+		"es": "Cuerpo, salud",
+		"breakdown": [
+			{
+				"character": "身",
+				"radical": "身",
+				"radicalMeaning": { "en": "body", "es": "cuerpo" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "体",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/body", "es": "cuerpo" },
+				"phonetic": "本",
+				"phoneticHint": "běn"
+			}
+		]
+	},
+	{
+		"id": "wb16_tou",
+		"characters": "头",
+		"pinyin": "tóu",
+		"syllables": ["tou"],
+		"tones": [2],
+		"en": "Head",
+		"es": "Cabeza",
+		"breakdown": [
+			{
+				"character": "头",
+				"radical": "大",
+				"radicalMeaning": { "en": "head", "es": "cabeza" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_yanjing",
+		"characters": "眼睛",
+		"pinyin": "yǎnjing",
+		"syllables": ["yan", "jing"],
+		"tones": [3, 1],
+		"en": "Eye",
+		"es": "Ojo",
+		"breakdown": [
+			{
+				"character": "眼",
+				"radical": "目",
+				"radicalMeaning": { "en": "eye", "es": "ojo" },
+				"phonetic": "艮",
+				"phoneticHint": "gèn"
+			},
+			{
+				"character": "睛",
+				"radical": "目",
+				"radicalMeaning": { "en": "eyeball", "es": "pupila" },
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			}
+		]
+	},
+	{
+		"id": "wb16_erduo",
+		"characters": "耳朵",
+		"pinyin": "ěrduo",
+		"syllables": ["er", "duo"],
+		"tones": [3, 3],
+		"en": "Ear",
+		"es": "Oreja",
+		"breakdown": [
+			{
+				"character": "耳",
+				"radical": "耳",
+				"radicalMeaning": { "en": "ear", "es": "oreja" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "朵",
+				"radical": "木",
+				"radicalMeaning": { "en": "petal/lobe", "es": "lóbulo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_bizi",
+		"characters": "鼻子",
+		"pinyin": "bízi",
+		"syllables": ["bi", "zi"],
+		"tones": [2, 0],
+		"en": "Nose",
+		"es": "Nariz",
+		"breakdown": [
+			{
+				"character": "鼻",
+				"radical": "鼻",
+				"radicalMeaning": { "en": "nose", "es": "nariz" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "子",
+				"radical": "子",
+				"radicalMeaning": { "en": "noun suffix", "es": "sufijo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_shou",
+		"characters": "手",
+		"pinyin": "shǒu",
+		"syllables": ["shou"],
+		"tones": [3],
+		"en": "Hand",
+		"es": "Mano",
+		"breakdown": [
+			{
+				"character": "手",
+				"radical": "手",
+				"radicalMeaning": { "en": "hand", "es": "mano" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_jiao",
+		"characters": "脚",
+		"pinyin": "jiǎo",
+		"syllables": ["jiao"],
+		"tones": [3],
+		"en": "Foot",
+		"es": "Pie",
+		"breakdown": [
+			{
+				"character": "脚",
+				"radical": "月",
+				"radicalMeaning": { "en": "flesh", "es": "carne" },
+				"phonetic": "却",
+				"phoneticHint": "què"
+			}
+		]
+	},
+	{
+		"id": "wb16_shengbing",
+		"characters": "生病",
+		"pinyin": "shēng bìng",
+		"syllables": ["sheng", "bing"],
+		"tones": [1, 4],
+		"en": "To fall sick",
+		"es": "Enfermarse",
+		"breakdown": [
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": { "en": "grow/arise", "es": "nacer" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "病",
+				"radical": "疒",
+				"radicalMeaning": { "en": "illness", "es": "enfermedad" },
+				"phonetic": "丙",
+				"phoneticHint": "bǐng"
+			}
+		]
+	},
+	{
+		"id": "wb16_fashao",
+		"characters": "发烧",
+		"pinyin": "fā shāo",
+		"syllables": ["fa", "shao"],
+		"tones": [1, 1],
+		"en": "To have a fever",
+		"es": "Tener fiebre",
+		"breakdown": [
+			{
+				"character": "发",
+				"radical": "又",
+				"radicalMeaning": { "en": "emit", "es": "desarrollar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "烧",
+				"radical": "火",
+				"radicalMeaning": { "en": "fire/burn", "es": "fuego" },
+				"phonetic": "尧",
+				"phoneticHint": "yáo"
+			}
+		]
+	},
+	{
+		"id": "wb16_ganmao",
+		"characters": "感冒",
+		"pinyin": "gǎnmào",
+		"syllables": ["gan", "mao"],
+		"tones": [3, 4],
+		"en": "To catch a cold",
+		"es": "Resfriarse",
+		"breakdown": [
+			{
+				"character": "感",
+				"radical": "心",
+				"radicalMeaning": { "en": "heart/feel", "es": "sentir" },
+				"phonetic": "咸",
+				"phoneticHint": "xián"
+			},
+			{
+				"character": "冒",
+				"radical": "冂",
+				"radicalMeaning": { "en": "cover", "es": "cubrir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_touteng",
+		"characters": "头疼",
+		"pinyin": "tóuténg",
+		"syllables": ["tou", "teng"],
+		"tones": [2, 2],
+		"en": "Headache",
+		"es": "Dolor de cabeza",
+		"breakdown": [
+			{
+				"character": "头",
+				"radical": "大",
+				"radicalMeaning": { "en": "head", "es": "cabeza" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "疼",
+				"radical": "疒",
+				"radicalMeaning": { "en": "illness/ache", "es": "dolor" },
+				"phonetic": "冬",
+				"phoneticHint": "dōng"
+			}
+		]
+	},
+	{
+		"id": "wb16_yao",
+		"characters": "药",
+		"pinyin": "yào",
+		"syllables": ["yao"],
+		"tones": [4],
+		"en": "Medicine",
+		"es": "Medicina",
+		"breakdown": [
+			{
+				"character": "药",
+				"radical": "艹",
+				"radicalMeaning": { "en": "herb/plant", "es": "hierba" },
+				"phonetic": "约",
+				"phoneticHint": "yuē"
+			}
+		]
+	},
+	{
+		"id": "wb16_chiyao",
+		"characters": "吃药",
+		"pinyin": "chī yào",
+		"syllables": ["chi", "yao"],
+		"tones": [1, 4],
+		"en": "To take medicine",
+		"es": "Tomar medicina",
+		"breakdown": [
+			{
+				"character": "吃",
+				"radical": "口",
+				"radicalMeaning": { "en": "mouth/take", "es": "boca/tomar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "药",
+				"radical": "艹",
+				"radicalMeaning": { "en": "herb", "es": "hierba" },
+				"phonetic": "约",
+				"phoneticHint": "yuē"
+			}
+		]
+	},
+	{
+		"id": "wb16_kanbing",
+		"characters": "看病",
+		"pinyin": "kàn bìng",
+		"syllables": ["kan", "bing"],
+		"tones": [4, 4],
+		"en": "To see a doctor",
+		"es": "Ir al médico",
+		"breakdown": [
+			{
+				"character": "看",
+				"radical": "目",
+				"radicalMeaning": { "en": "look", "es": "mirar" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "病",
+				"radical": "疒",
+				"radicalMeaning": { "en": "illness", "es": "enfermedad" },
+				"phonetic": "丙",
+				"phoneticHint": "bǐng"
+			}
+		]
+	},
+	{
+		"id": "wb16_jiancha",
+		"characters": "检查",
+		"pinyin": "jiǎnchá",
+		"syllables": ["jian", "cha"],
+		"tones": [3, 2],
+		"en": "To examine / check",
+		"es": "Examinar / revisar",
+		"breakdown": [
+			{
+				"character": "检",
+				"radical": "木",
+				"radicalMeaning": { "en": "wood/check", "es": "madera/revisar" },
+				"phonetic": "佥",
+				"phoneticHint": "qiān"
+			},
+			{
+				"character": "查",
+				"radical": "木",
+				"radicalMeaning": { "en": "wood/inspect", "es": "madera/inspeccionar" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_jiankang",
+		"characters": "健康",
+		"pinyin": "jiànkāng",
+		"syllables": ["jian", "kang"],
+		"tones": [4, 1],
+		"en": "Healthy",
+		"es": "Saludable",
+		"breakdown": [
+			{
+				"character": "健",
+				"radical": "亻",
+				"radicalMeaning": { "en": "person/strong", "es": "fuerte" },
+				"phonetic": "建",
+				"phoneticHint": "jiàn"
+			},
+			{
+				"character": "康",
+				"radical": "广",
+				"radicalMeaning": { "en": "healthy", "es": "sano" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_yundong",
+		"characters": "运动",
+		"pinyin": "yùndòng",
+		"syllables": ["yun", "dong"],
+		"tones": [4, 4],
+		"en": "Sports, exercise",
+		"es": "Deporte, ejercicio",
+		"breakdown": [
+			{
+				"character": "运",
+				"radical": "辶",
+				"radicalMeaning": { "en": "move", "es": "mover" },
+				"phonetic": "云",
+				"phoneticHint": "yún"
+			},
+			{
+				"character": "动",
+				"radical": "力",
+				"radicalMeaning": { "en": "force/move", "es": "fuerza" },
+				"phonetic": "云",
+				"phoneticHint": "yún"
+			}
+		]
+	},
+	{
+		"id": "wb16_paobu",
+		"characters": "跑步",
+		"pinyin": "pǎobù",
+		"syllables": ["pao", "bu"],
+		"tones": [3, 4],
+		"en": "To run, jog",
+		"es": "Correr",
+		"breakdown": [
+			{
+				"character": "跑",
+				"radical": "足",
+				"radicalMeaning": { "en": "foot", "es": "pie" },
+				"phonetic": "包",
+				"phoneticHint": "bāo"
+			},
+			{
+				"character": "步",
+				"radical": "止",
+				"radicalMeaning": { "en": "step", "es": "paso" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_youyong",
+		"characters": "游泳",
+		"pinyin": "yóuyǒng",
+		"syllables": ["you", "yong"],
+		"tones": [2, 3],
+		"en": "To swim",
+		"es": "Nadar",
+		"breakdown": [
+			{
+				"character": "游",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water", "es": "agua" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "泳",
+				"radical": "氵",
+				"radicalMeaning": { "en": "water", "es": "agua" },
+				"phonetic": "永",
+				"phoneticHint": "yǒng"
+			}
+		]
+	},
+	{
+		"id": "wb16_lei",
+		"characters": "累",
+		"pinyin": "lèi",
+		"syllables": ["lei"],
+		"tones": [4],
+		"en": "Tired",
+		"es": "Cansado",
+		"breakdown": [
+			{
+				"character": "累",
+				"radical": "糸",
+				"radicalMeaning": { "en": "bind/weary", "es": "cansado" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_shufu",
+		"characters": "舒服",
+		"pinyin": "shūfu",
+		"syllables": ["shu", "fu"],
+		"tones": [1, 0],
+		"en": "Comfortable",
+		"es": "Cómodo",
+		"breakdown": [
+			{
+				"character": "舒",
+				"radical": "舌",
+				"radicalMeaning": { "en": "relax", "es": "relajar" },
+				"phonetic": "予",
+				"phoneticHint": "yǔ"
+			},
+			{
+				"character": "服",
+				"radical": "月",
+				"radicalMeaning": { "en": "body/suit", "es": "cuerpo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_danxin",
+		"characters": "担心",
+		"pinyin": "dānxīn",
+		"syllables": ["dan", "xin"],
+		"tones": [1, 1],
+		"en": "To worry",
+		"es": "Preocuparse",
+		"breakdown": [
+			{
+				"character": "担",
+				"radical": "扌",
+				"radicalMeaning": { "en": "carry", "es": "llevar" },
+				"phonetic": "旦",
+				"phoneticHint": "dàn"
+			},
+			{
+				"character": "心",
+				"radical": "心",
+				"radicalMeaning": { "en": "heart", "es": "corazón" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_zhuyi",
+		"characters": "注意",
+		"pinyin": "zhùyì",
+		"syllables": ["zhu", "yi"],
+		"tones": [4, 4],
+		"en": "To pay attention",
+		"es": "Prestar atención",
+		"breakdown": [
+			{
+				"character": "注",
+				"radical": "氵",
+				"radicalMeaning": { "en": "pour/focus", "es": "enfocar" },
+				"phonetic": "主",
+				"phoneticHint": "zhǔ"
+			},
+			{
+				"character": "意",
+				"radical": "心",
+				"radicalMeaning": { "en": "mind", "es": "mente" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_yinggai",
+		"characters": "应该",
+		"pinyin": "yīnggāi",
+		"syllables": ["ying", "gai"],
+		"tones": [1, 1],
+		"en": "Should, ought to",
+		"es": "Deber",
+		"breakdown": [
+			{
+				"character": "应",
+				"radical": "广",
+				"radicalMeaning": { "en": "ought", "es": "deber" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "该",
+				"radical": "讠",
+				"radicalMeaning": { "en": "speech/ought", "es": "habla" },
+				"phonetic": "亥",
+				"phoneticHint": "hài"
+			}
+		]
+	},
+	{
+		"id": "wb16_duanlian",
+		"characters": "锻炼",
+		"pinyin": "duànliàn",
+		"syllables": ["duan", "lian"],
+		"tones": [4, 4],
+		"en": "To work out, exercise",
+		"es": "Hacer ejercicio",
+		"breakdown": [
+			{
+				"character": "锻",
+				"radical": "钅",
+				"radicalMeaning": { "en": "metal/forge", "es": "forjar" },
+				"phonetic": "段",
+				"phoneticHint": "duàn"
+			},
+			{
+				"character": "炼",
+				"radical": "火",
+				"radicalMeaning": { "en": "fire/train", "es": "entrenar" },
+				"phonetic": "东",
+				"phoneticHint": "dōng"
+			}
+		]
+	},
+	{
+		"id": "wb16_shuijiao",
+		"characters": "睡觉",
+		"pinyin": "shuì jiào",
+		"syllables": ["shui", "jiao"],
+		"tones": [4, 4],
+		"en": "To sleep",
+		"es": "Dormir",
+		"breakdown": [
+			{
+				"character": "睡",
+				"radical": "目",
+				"radicalMeaning": { "en": "eye", "es": "ojo" },
+				"phonetic": "垂",
+				"phoneticHint": "chuí"
+			},
+			{
+				"character": "觉",
+				"radical": "见",
+				"radicalMeaning": { "en": "sleep/feel", "es": "dormir" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_qichuang",
+		"characters": "起床",
+		"pinyin": "qǐ chuáng",
+		"syllables": ["qi", "chuang"],
+		"tones": [3, 2],
+		"en": "To get out of bed",
+		"es": "Levantarse",
+		"breakdown": [
+			{
+				"character": "起",
+				"radical": "走",
+				"radicalMeaning": { "en": "rise", "es": "levantar" },
+				"phonetic": "己",
+				"phoneticHint": "jǐ"
+			},
+			{
+				"character": "床",
+				"radical": "广",
+				"radicalMeaning": { "en": "bed/shelter", "es": "cama" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb16_shengqi",
+		"characters": "生气",
+		"pinyin": "shēng qì",
+		"syllables": ["sheng", "qi"],
+		"tones": [1, 4],
+		"en": "To get angry",
+		"es": "Enojarse",
+		"breakdown": [
+			{
+				"character": "生",
+				"radical": "生",
+				"radicalMeaning": { "en": "arise", "es": "nacer" },
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "气",
+				"radical": "气",
+				"radicalMeaning": { "en": "air/temper", "es": "ánimo" },
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	}
+]

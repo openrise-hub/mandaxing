@@ -3,10 +3,13 @@ import {
 	AudioUnavailableError,
 	fetchAudioBuffer,
 } from "#lib/audio/cdn-resolver";
-import { MicPitchTracker } from "#lib/audio/pitch-tracker";
 import {
+	MicPitchTracker,
+	MicrophoneUnavailableError,
+} from "#lib/audio/pitch-tracker";
+import {
+	AudioPlayer,
 	extractReferenceContour,
-	playSequence,
 } from "#lib/audio/reference-audio";
 import type { ContourPoint } from "#lib/audio/yin";
 import bank01 from "#lib/data/bank-01-pronouns.json";
@@ -15,6 +18,7 @@ import minimalPairs from "#lib/data/minimal-pairs.json";
 import tonePairs from "#lib/data/tone-pairs.json";
 import { db } from "#lib/db/database";
 import { evaluateContour, type ScoreResult } from "#lib/dsp/scoring";
+import { course } from "#lib/state/course.svelte";
 import type {
 	IsolatedToneItem,
 	MinimalPairItem,
@@ -30,8 +34,12 @@ export type LabStatus =
 	| "recording"
 	| "evaluating"
 	| "unavailable"
-	| "offline";
+	| "offline"
+	| "mic-denied"
+	| "mic-unavailable";
 export type BlindFeedback = "idle" | "correct" | "incorrect";
+
+const MAX_RECORDED_POINTS = 1500;
 
 export interface Stimulus {
 	id: string;
@@ -69,9 +77,9 @@ function buildPairStimuli(): Stimulus[] {
 		es: pair.es,
 		tones: pair.tones,
 		label: pair.pair,
-		syllables: pair.syllables.map((syllable, index) => ({
+		syllables: pair.syllables.map((syllable, idx) => ({
 			syllable,
-			tone: pair.tones[index] ?? 0,
+			tone: pair.tones[idx] ?? 0,
 		})),
 	}));
 }
@@ -109,6 +117,22 @@ function buildWordStimulus(item: WordBankItem): Stimulus {
 	};
 }
 
+function classifyMicError(error: unknown): "mic-denied" | "mic-unavailable" {
+	if (error instanceof MicrophoneUnavailableError) {
+		return "mic-unavailable";
+	}
+	if (error instanceof DOMException) {
+		if (
+			error.name === "NotAllowedError" ||
+			error.name === "PermissionDeniedError" ||
+			error.name === "SecurityError"
+		) {
+			return "mic-denied";
+		}
+	}
+	return "mic-unavailable";
+}
+
 class ToneLab {
 	mode = $state<LabMode>("single");
 	status = $state<LabStatus>("idle");
@@ -129,7 +153,10 @@ class ToneLab {
 	private minimalList = buildMinimalStimuli();
 	private referenceBuffers: AudioBuffer[] | null = null;
 	private tracker: MicPitchTracker | null = null;
+	private player = new AudioPlayer();
+	private requestToken = 0;
 	private promptStartedAt = 0;
+	private sessionDiscriminationWins = 0;
 
 	get list(): Stimulus[] {
 		if (this.mode === "single") return this.singleList;
@@ -151,6 +178,19 @@ class ToneLab {
 			this.status === "unavailable" ||
 			(!!stimulus && this.unavailableIds.includes(stimulus.id))
 		);
+	}
+
+	teardown(): void {
+		this.requestToken += 1;
+		this.tracker?.stop();
+		this.player.stop();
+		if (
+			this.status === "recording" ||
+			this.status === "playing" ||
+			this.status === "loading"
+		) {
+			this.status = "idle";
+		}
 	}
 
 	setMode(mode: LabMode): void {
@@ -184,6 +224,7 @@ class ToneLab {
 	}
 
 	private resetAttempt(): void {
+		this.teardown();
 		this.status = "idle";
 		this.reference = [];
 		this.user = [];
@@ -207,7 +248,10 @@ class ToneLab {
 		}
 	}
 
-	private async ensureReference(stimulus: Stimulus): Promise<boolean> {
+	private async ensureReference(
+		stimulus: Stimulus,
+		token: number,
+	): Promise<boolean> {
 		if (this.referenceBuffers) return true;
 		if (this.unavailableIds.includes(stimulus.id)) {
 			this.status = "unavailable";
@@ -216,15 +260,18 @@ class ToneLab {
 		this.status = "loading";
 		try {
 			const context = getAudioContext();
-			this.referenceBuffers = await Promise.all(
+			const buffers = await Promise.all(
 				stimulus.syllables.map(({ syllable, tone }) =>
 					fetchAudioBuffer(context, syllable, tone),
 				),
 			);
-			this.reference = extractReferenceContour(this.referenceBuffers);
+			if (token !== this.requestToken) return false;
+			this.referenceBuffers = buffers;
+			this.reference = extractReferenceContour(buffers);
 			this.status = "idle";
 			return true;
 		} catch (error) {
+			if (token !== this.requestToken) return false;
 			this.handleAudioFailure(error, stimulus.id);
 			return false;
 		}
@@ -232,29 +279,38 @@ class ToneLab {
 
 	async play(): Promise<void> {
 		const stimulus = this.currentStimulus;
-		if (!stimulus || this.status === "playing" || this.status === "recording")
-			return;
-		if (!(await this.ensureReference(stimulus))) return;
-		if (!this.referenceBuffers) return;
+		if (!stimulus || this.status === "recording") return;
+		this.player.stop();
+		const token = ++this.requestToken;
+		if (!(await this.ensureReference(stimulus, token))) return;
+		if (!this.referenceBuffers || token !== this.requestToken) return;
 		await resumeAudioContext();
+		if (token !== this.requestToken) return;
 		this.status = "playing";
-		await playSequence(getAudioContext(), this.referenceBuffers);
-		if (this.status === "playing") {
+		await this.player.playBuffers(this.referenceBuffers);
+		if (token === this.requestToken && this.status === "playing") {
 			this.status = "idle";
 		}
 	}
 
 	async playSyllable(syllable: string, tone: number): Promise<void> {
-		if (this.status === "playing" || this.status === "recording") return;
+		if (this.status === "recording") return;
+		this.player.stop();
+		const token = ++this.requestToken;
 		this.status = "loading";
 		try {
 			const context = getAudioContext();
 			const buffer = await fetchAudioBuffer(context, syllable, tone);
+			if (token !== this.requestToken) return;
 			await resumeAudioContext();
+			if (token !== this.requestToken) return;
 			this.status = "playing";
-			await playSequence(context, [buffer]);
-			this.status = "idle";
+			await this.player.playBuffers([buffer]);
+			if (token === this.requestToken && this.status === "playing") {
+				this.status = "idle";
+			}
 		} catch (error) {
+			if (token !== this.requestToken) return;
 			this.handleAudioFailure(error, `syl_${syllable}-${tone}`);
 		}
 	}
@@ -262,24 +318,39 @@ class ToneLab {
 	async startRecording(): Promise<void> {
 		const stimulus = this.currentStimulus;
 		if (!stimulus || this.status === "recording") return;
-		if (!(await this.ensureReference(stimulus))) return;
-		await resumeAudioContext();
+		this.player.stop();
+		const token = ++this.requestToken;
+		if (!(await this.ensureReference(stimulus, token))) return;
+		if (token !== this.requestToken) return;
 		this.user = [];
 		this.result = null;
 		const startedAt = performance.now();
 		this.tracker ??= new MicPitchTracker();
 		try {
-			await this.tracker.start((frame) => {
-				if (frame.frequency > 0) {
-					this.user = [
-						...this.user,
-						{ timeMs: frame.timestamp - startedAt, frequency: frame.frequency },
-					];
-				}
-			});
+			await this.tracker.start(
+				(frame) => {
+					if (token !== this.requestToken) return;
+					if (frame.frequency > 0 && this.user.length < MAX_RECORDED_POINTS) {
+						this.user.push({
+							timeMs: frame.timestamp - startedAt,
+							frequency: frame.frequency,
+						});
+					}
+				},
+				() => {
+					if (token === this.requestToken) {
+						this.status = "mic-unavailable";
+					}
+				},
+			);
+			if (token !== this.requestToken) {
+				this.tracker.stop();
+				return;
+			}
 			this.status = "recording";
-		} catch {
-			this.status = "offline";
+		} catch (error) {
+			if (token !== this.requestToken) return;
+			this.status = classifyMicError(error);
 		}
 	}
 
@@ -290,26 +361,38 @@ class ToneLab {
 		this.result = evaluateContour(this.user, this.reference);
 		this.status = "idle";
 		await this.persistCalibration();
+		if (this.result?.passed && course.activeStep?.step === "tones") {
+			await course.markStepComplete(course.activeStep.unitId, "tones");
+		}
 	}
 
 	async playMinimalPrompt(): Promise<void> {
 		const item = (minimalPairs as MinimalPairItem[])[this.index];
 		if (!item) return;
+		this.player.stop();
+		const token = ++this.requestToken;
 		this.minimalTarget = Math.random() < 0.5 ? "A" : "B";
 		this.minimalAnswered = null;
 		const chosen = this.minimalTarget === "A" ? item.itemA : item.itemB;
 		this.status = "loading";
 		try {
 			const context = getAudioContext();
-			const buffers = [
-				await fetchAudioBuffer(context, chosen.syllable, chosen.tone),
-			];
+			const buffer = await fetchAudioBuffer(
+				context,
+				chosen.syllable,
+				chosen.tone,
+			);
+			if (token !== this.requestToken) return;
 			await resumeAudioContext();
+			if (token !== this.requestToken) return;
 			this.status = "playing";
 			this.promptStartedAt = performance.now();
-			await playSequence(context, buffers);
-			this.status = "idle";
+			await this.player.playBuffers([buffer]);
+			if (token === this.requestToken && this.status === "playing") {
+				this.status = "idle";
+			}
 		} catch (error) {
+			if (token !== this.requestToken) return;
 			this.handleAudioFailure(error, item.id);
 		}
 	}
@@ -327,6 +410,9 @@ class ToneLab {
 			selected.pinyin,
 			choice === this.minimalTarget,
 		);
+		if (choice === this.minimalTarget) {
+			await this.maybeCompleteTonesStep();
+		}
 	}
 
 	get minimalResult(): boolean | null {
@@ -340,6 +426,8 @@ class ToneLab {
 		);
 		const target = candidates[Math.floor(Math.random() * candidates.length)];
 		if (!target) return;
+		this.player.stop();
+		const token = ++this.requestToken;
 		this.blindTarget = target;
 		this.blindFeedback = "idle";
 		this.status = "loading";
@@ -350,12 +438,17 @@ class ToneLab {
 					fetchAudioBuffer(context, syllable, tone),
 				),
 			);
+			if (token !== this.requestToken) return;
 			await resumeAudioContext();
+			if (token !== this.requestToken) return;
 			this.status = "playing";
 			this.promptStartedAt = performance.now();
-			await playSequence(context, buffers);
-			this.status = "idle";
+			await this.player.playBuffers(buffers);
+			if (token === this.requestToken && this.status === "playing") {
+				this.status = "idle";
+			}
 		} catch (error) {
+			if (token !== this.requestToken) return;
 			this.handleAudioFailure(error, target.id);
 		}
 	}
@@ -371,6 +464,19 @@ class ToneLab {
 			String(tone),
 			this.blindFeedback === "correct",
 		);
+		if (this.blindFeedback === "correct") {
+			await this.maybeCompleteTonesStep();
+		}
+	}
+
+	private async maybeCompleteTonesStep(): Promise<void> {
+		this.sessionDiscriminationWins += 1;
+		if (
+			this.sessionDiscriminationWins >= 3 &&
+			course.activeStep?.step === "tones"
+		) {
+			await course.markStepComplete(course.activeStep.unitId, "tones");
+		}
 	}
 
 	private async persistCalibration(): Promise<void> {
@@ -385,7 +491,7 @@ class ToneLab {
 				passed: this.result.passed,
 			});
 		} catch {
-			// persistence is best-effort; the score stays visible for the session
+			return;
 		}
 	}
 
@@ -405,7 +511,7 @@ class ToneLab {
 				responseTimeMs: Math.round(performance.now() - this.promptStartedAt),
 			});
 		} catch {
-			// persistence is best-effort
+			return;
 		}
 	}
 }

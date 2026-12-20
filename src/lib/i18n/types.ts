@@ -25,6 +25,8 @@ export interface TranslationSchema {
 		singleTones: string;
 		tonePairs: string;
 		minimalPairs: string;
+		pinyinChart: string;
+		toneSandhi: string;
 	};
 	toneLab: {
 		title: string;
@@ -32,7 +34,10 @@ export interface TranslationSchema {
 		playReference: string;
 		recordVoice: string;
 		stopVoice: string;
+		micDenied: string;
+		micUnavailable: string;
 		listeningPadTitle: string;
+		pitchCanvasLabel: string;
 		pitchAnchors: {
 			high: string;
 			low: string;
@@ -54,7 +59,6 @@ export interface TranslationSchema {
 		syllableColumn: string;
 		syllablesCount: string;
 		baseSyllablesCount: string;
-		allTones: string;
 		allInitials: string;
 		initialsLabel: string;
 		toneGuideTitle: string;
@@ -99,11 +103,37 @@ export interface TranslationSchema {
 			finals: string;
 			tones: string;
 		};
-	};
-	wordBank: {
-		title: string;
-		pronouns: string;
-		greetings: string;
+		noResults: string;
+		minimalListenPrompt: string;
+		chartTitle: string;
+		chartSubtitle: string;
+		chartActiveTone: string;
+		chartFocusGroup: string;
+		chartSelectedSyllable: string;
+		chartClickPrompt: string;
+		chartInitialHeader: string;
+		sandhiTitle: string;
+		sandhiSubtitle: string;
+		sandhiStudyMode: string;
+		sandhiQuizMode: string;
+		sandhiListenSpoken: string;
+		sandhiUnderlyingLabel: string;
+		sandhiSpokenLabel: string;
+		sandhiQuizPrompt: string;
+		sandhiCorrect: string;
+		sandhiIncorrect: string;
+		sandhiRules: {
+			all: string;
+			thirdTone: string;
+			bu: string;
+			yi: string;
+		};
+		sandhiExplanations: {
+			all: string;
+			thirdTone: string;
+			bu: string;
+			yi: string;
+		};
 	};
 	hanziStudio: {
 		title: string;
@@ -119,6 +149,16 @@ export interface TranslationSchema {
 		strokeHintEnd: string;
 		strokeHintDeviation: string;
 		unavailable: string;
+		characterPicker: string;
+		masteryProgress: string;
+		allCharacters: string;
+		unitCharacters: string;
+		byRadical: string;
+		watchDemo: string;
+		stopDemo: string;
+		blindRecall: string;
+		showHint: string;
+		practiceBlind: string;
 	};
 	srs: {
 		title: string;
@@ -133,9 +173,14 @@ export interface TranslationSchema {
 			easy: string;
 		};
 		minutesUnit: string;
+		hourUnit: string;
+		hoursUnit: string;
+		dayUnit: string;
 		daysUnit: string;
 		lessThanAMinute: string;
 		shortcutsHint: string;
+		allCategories: string;
+		openCourseCta: string;
 	};
 	backup: {
 		title: string;
@@ -144,23 +189,19 @@ export interface TranslationSchema {
 		importSuccess: string;
 		importError: string;
 		exportError: string;
+		confirmTitle: string;
+		confirmDescription: string;
+		confirmAction: string;
+		cancelAction: string;
 	};
 	dashboard: {
 		tonesTitle: string;
-		tonesSubtitle: string;
 		hanziTitle: string;
-		hanziSubtitle: string;
 		sentencesTitle: string;
-		sentencesSubtitle: string;
 		vocabularyTitle: string;
-		vocabularySubtitle: string;
 		reviewTitle: string;
-		reviewSubtitle: string;
 		dueBadge: string;
-		currentBadge: string;
 		readerTitle: string;
-		readerSubtitle: string;
-		storiesBadge: string;
 	};
 	matrix: {
 		title: string;
@@ -177,7 +218,6 @@ export interface TranslationSchema {
 		flashcards: string;
 		learn: string;
 		match: string;
-		test: string;
 		wordList: string;
 		flipHint: string;
 		score: string;
@@ -191,6 +231,21 @@ export interface TranslationSchema {
 		finishTest: string;
 		testResult: string;
 		flip: string;
+		dictation: string;
+		dictationTypePinyin: string;
+		dictationPickHanzi: string;
+		dictationPlaySlow: string;
+		dictationInputPlaceholder: string;
+		dictationLivePreview: string;
+		dictationCheck: string;
+		dictationShowHint: string;
+		dictationExactMatch: string;
+		dictationWrongTones: string;
+		dictationMismatch: string;
+		dictationPromptHanzi: string;
+		levelAll: string;
+		levelHsk1: string;
+		levelHsk2: string;
 	};
 	sentenceBuilder: {
 		title: string;
@@ -206,6 +261,30 @@ export interface TranslationSchema {
 		slotNext: string;
 		wordsPlaced: string;
 		tapToPlace: string;
+		listenSentence: string;
+		grammarTip: string;
+		allUnits: string;
+		roles: {
+			subject: string;
+			time: string;
+			location: string;
+			negation: string;
+			verb: string;
+			object: string;
+		};
+		validation: {
+			empty: string;
+			correct: string;
+			correctAlternative: string;
+			partialValid: string;
+			mismatch: string;
+			validOrder: string;
+			validCanonical: string;
+			validTimeFronted: string;
+			timeBeforeVerb: string;
+			locationBeforeVerb: string;
+			defaultOrder: string;
+		};
 	};
 	reader: {
 		title: string;
@@ -218,6 +297,96 @@ export interface TranslationSchema {
 		traceInStudio: string;
 		playSentence: string;
 		characterLookup: string;
+		characterFallback: string;
+		storyPicker: string;
+		comprehensionTitle: string;
+		comprehensionSubtitle: string;
+		comprehensionCorrect: string;
+		comprehensionIncorrect: string;
+		storiesTab: string;
+		roleplayTab: string;
+		roleplaySubtitle: string;
+		roleplayReplay: string;
+		roleplayChooseReply: string;
+		roleplayNatural: string;
+		roleplayOffTopic: string;
+		roleplayComplete: string;
+		roleplayRestart: string;
+		roleplayNextScene: string;
+	};
+	course: {
+		navLabel: string;
+		title: string;
+		subtitle: string;
+		bannerLabel: string;
+		startCourse: string;
+		continueStep: string;
+		viewCourse: string;
+		unitLabel: string;
+		stepsCompleted: string;
+		overallProgress: string;
+		grammarTitle: string;
+		markComplete: string;
+		completed: string;
+		openStep: string;
+		nextStep: string;
+		backToCourse: string;
+		stepLabels: {
+			grammar: string;
+			tones: string;
+			vocabulary: string;
+			hanzi: string;
+			sentences: string;
+			reader: string;
+		};
+		levelAll: string;
+		levelHsk1: string;
+		levelHsk2: string;
+		howItWorks: string;
+		guides: {
+			lab: { summary: string; steps: [string, string, string] };
+			studio: { summary: string; steps: [string, string, string] };
+			sentences: { summary: string; steps: [string, string, string] };
+			matrix: { summary: string; steps: [string, string, string] };
+			reader: { summary: string; steps: [string, string, string] };
+			review: { summary: string; steps: [string, string, string] };
+		};
+		tabs: {
+			curriculum: string;
+			insights: string;
+		};
+		checkpoint: {
+			launchButton: string;
+			retakeButton: string;
+			passedBadge: string;
+			title: string;
+			subtitle: string;
+			questionLabel: string;
+			passThreshold: string;
+			finishButton: string;
+			passedTitle: string;
+			retryTitle: string;
+			closeButton: string;
+			listenButton: string;
+		};
+		insights: {
+			streakCurrent: string;
+			streakLongest: string;
+			daysUnit: string;
+			stepsLabel: string;
+			checkpointsLabel: string;
+			hanziLabel: string;
+			reviewsLabel: string;
+			activityTitle: string;
+			activitySubtitle: string;
+			toneAccuracyTitle: string;
+			earAccuracyLabel: string;
+			attemptsLabel: string;
+			noToneData: string;
+			weakSpotsTitle: string;
+			weakSpotsEmpty: string;
+			practiceNow: string;
+		};
 	};
 	settings: {
 		title: string;

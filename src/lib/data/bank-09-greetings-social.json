@@ -1,0 +1,508 @@
+[
+	{
+		"id": "wb9_qing",
+		"characters": "请",
+		"pinyin": "qǐng",
+		"syllables": ["qing"],
+		"tones": [3],
+		"en": "Please, to invite",
+		"es": "Por favor, invitar",
+		"breakdown": [
+			{
+				"character": "请",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			}
+		]
+	},
+	{
+		"id": "wb9_duibuqi",
+		"characters": "对不起",
+		"pinyin": "duìbuqǐ",
+		"syllables": ["dui", "bu", "qi"],
+		"tones": [4, 4, 3],
+		"en": "Sorry, excuse me",
+		"es": "Lo siento, disculpa",
+		"breakdown": [
+			{
+				"character": "对",
+				"radical": "寸",
+				"radicalMeaning": {
+					"en": "hand/correct",
+					"es": "mano/correcto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "不",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "not",
+					"es": "no"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "起",
+				"radical": "走",
+				"radicalMeaning": {
+					"en": "walk/rise",
+					"es": "caminar/levantar"
+				},
+				"phonetic": "己",
+				"phoneticHint": "jǐ"
+			}
+		]
+	},
+	{
+		"id": "wb9_meiguanxi",
+		"characters": "没关系",
+		"pinyin": "méi guānxi",
+		"syllables": ["mei", "guan", "xi"],
+		"tones": [2, 1, 4],
+		"en": "It does not matter, no problem",
+		"es": "No importa, no hay problema",
+		"breakdown": [
+			{
+				"character": "没",
+				"radical": "氵",
+				"radicalMeaning": {
+					"en": "water/without",
+					"es": "agua/sin"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "关",
+				"radical": "八",
+				"radicalMeaning": {
+					"en": "close/relate",
+					"es": "cerrar/relacionar"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "系",
+				"radical": "糸",
+				"radicalMeaning": {
+					"en": "silk/tie",
+					"es": "seda/vínculo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb9_qingwen",
+		"characters": "请问",
+		"pinyin": "qǐngwèn",
+		"syllables": ["qing", "wen"],
+		"tones": [3, 4],
+		"en": "Excuse me, may I ask",
+		"es": "Disculpe, ¿puedo preguntar?",
+		"breakdown": [
+			{
+				"character": "请",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			},
+			{
+				"character": "问",
+				"radical": "门",
+				"radicalMeaning": {
+					"en": "gate",
+					"es": "puerta"
+				},
+				"phonetic": "口",
+				"phoneticHint": "kǒu"
+			}
+		]
+	},
+	{
+		"id": "wb9_zaoan",
+		"characters": "早安",
+		"pinyin": "zǎoān",
+		"syllables": ["zao", "an"],
+		"tones": [3, 1],
+		"en": "Good morning",
+		"es": "Buenos días",
+		"breakdown": [
+			{
+				"character": "早",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/early",
+					"es": "sol/temprano"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "安",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof/peace",
+					"es": "techo/paz"
+				},
+				"phonetic": "女",
+				"phoneticHint": "nǚ"
+			}
+		]
+	},
+	{
+		"id": "wb9_wanan",
+		"characters": "晚安",
+		"pinyin": "wǎnān",
+		"syllables": ["wan", "an"],
+		"tones": [3, 1],
+		"en": "Good night",
+		"es": "Buenas noches",
+		"breakdown": [
+			{
+				"character": "晚",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/late",
+					"es": "sol/tarde"
+				},
+				"phonetic": "免",
+				"phoneticHint": "miǎn"
+			},
+			{
+				"character": "安",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof/peace",
+					"es": "techo/paz"
+				},
+				"phonetic": "女",
+				"phoneticHint": "nǚ"
+			}
+		]
+	},
+	{
+		"id": "wb9_huanying",
+		"characters": "欢迎",
+		"pinyin": "huānyíng",
+		"syllables": ["huan", "ying"],
+		"tones": [1, 2],
+		"en": "Welcome",
+		"es": "Bienvenido",
+		"breakdown": [
+			{
+				"character": "欢",
+				"radical": "欠",
+				"radicalMeaning": {
+					"en": "breath/joy",
+					"es": "aliento/alegría"
+				},
+				"phonetic": "又",
+				"phoneticHint": "yòu"
+			},
+			{
+				"character": "迎",
+				"radical": "辶",
+				"radicalMeaning": {
+					"en": "walk/welcome",
+					"es": "caminar/recibir"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb9_qingzuo",
+		"characters": "请坐",
+		"pinyin": "qǐng zuò",
+		"syllables": ["qing", "zuo"],
+		"tones": [3, 4],
+		"en": "Please have a seat",
+		"es": "Por favor siéntese",
+		"breakdown": [
+			{
+				"character": "请",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			},
+			{
+				"character": "坐",
+				"radical": "土",
+				"radicalMeaning": {
+					"en": "earth/sit",
+					"es": "tierra/sentar"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb9_qingjin",
+		"characters": "请进",
+		"pinyin": "qǐng jìn",
+		"syllables": ["qing", "jin"],
+		"tones": [3, 4],
+		"en": "Please come in",
+		"es": "Por favor pase",
+		"breakdown": [
+			{
+				"character": "请",
+				"radical": "讠",
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
+				"phonetic": "青",
+				"phoneticHint": "qīng"
+			},
+			{
+				"character": "进",
+				"radical": "辶",
+				"radicalMeaning": {
+					"en": "walk/enter",
+					"es": "caminar/entrar"
+				},
+				"phonetic": "井",
+				"phoneticHint": "jǐng"
+			}
+		]
+	},
+	{
+		"id": "wb9_haode",
+		"characters": "好的",
+		"pinyin": "hǎode",
+		"syllables": ["hao", "de"],
+		"tones": [3, 0],
+		"en": "Okay, sounds good",
+		"es": "Está bien, de acuerdo",
+		"breakdown": [
+			{
+				"character": "好",
+				"radical": "女",
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
+				"phonetic": "子",
+				"phoneticHint": "zǐ"
+			},
+			{
+				"character": "的",
+				"radical": "白",
+				"radicalMeaning": {
+					"en": "white",
+					"es": "blanco"
+				},
+				"phonetic": "勺",
+				"phoneticHint": "sháo"
+			}
+		]
+	},
+	{
+		"id": "wb9_manzou",
+		"characters": "慢走",
+		"pinyin": "màn zǒu",
+		"syllables": ["man", "zou"],
+		"tones": [4, 3],
+		"en": "Take care (leaving)",
+		"es": "Vaya con cuidado",
+		"breakdown": [
+			{
+				"character": "慢",
+				"radical": "忄",
+				"radicalMeaning": {
+					"en": "heart/slow",
+					"es": "corazón/lento"
+				},
+				"phonetic": "曼",
+				"phoneticHint": "màn"
+			},
+			{
+				"character": "走",
+				"radical": "走",
+				"radicalMeaning": {
+					"en": "walk",
+					"es": "caminar"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb9_baozhong",
+		"characters": "保重",
+		"pinyin": "bǎozhòng",
+		"syllables": ["bao", "zhong"],
+		"tones": [3, 4],
+		"en": "Take care of yourself",
+		"es": "Cuídate mucho",
+		"breakdown": [
+			{
+				"character": "保",
+				"radical": "亻",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "呆",
+				"phoneticHint": "dāi"
+			},
+			{
+				"character": "重",
+				"radical": "里",
+				"radicalMeaning": {
+					"en": "heavy/value",
+					"es": "pesado/valor"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb9_jiayou",
+		"characters": "加油",
+		"pinyin": "jiāyóu",
+		"syllables": ["jia", "you"],
+		"tones": [1, 2],
+		"en": "Keep going, you got this",
+		"es": "Ánimo, tú puedes",
+		"breakdown": [
+			{
+				"character": "加",
+				"radical": "力",
+				"radicalMeaning": {
+					"en": "strength",
+					"es": "fuerza"
+				},
+				"phonetic": "口",
+				"phoneticHint": "kǒu"
+			},
+			{
+				"character": "油",
+				"radical": "氵",
+				"radicalMeaning": {
+					"en": "water/oil",
+					"es": "agua/aceite"
+				},
+				"phonetic": "由",
+				"phoneticHint": "yóu"
+			}
+		]
+	},
+	{
+		"id": "wb9_bangmang",
+		"characters": "帮忙",
+		"pinyin": "bāngmáng",
+		"syllables": ["bang", "mang"],
+		"tones": [1, 2],
+		"en": "To help out",
+		"es": "Ayudar",
+		"breakdown": [
+			{
+				"character": "帮",
+				"radical": "巾",
+				"radicalMeaning": {
+					"en": "cloth/help",
+					"es": "tela/ayudar"
+				},
+				"phonetic": "邦",
+				"phoneticHint": "bāng"
+			},
+			{
+				"character": "忙",
+				"radical": "忄",
+				"radicalMeaning": {
+					"en": "heart/busy",
+					"es": "corazón/ocupado"
+				},
+				"phonetic": "亡",
+				"phoneticHint": "wáng"
+			}
+		]
+	},
+	{
+		"id": "wb9_wenti",
+		"characters": "问题",
+		"pinyin": "wèntí",
+		"syllables": ["wen", "ti"],
+		"tones": [4, 2],
+		"en": "Question, problem",
+		"es": "Pregunta, problema",
+		"breakdown": [
+			{
+				"character": "问",
+				"radical": "门",
+				"radicalMeaning": {
+					"en": "gate",
+					"es": "puerta"
+				},
+				"phonetic": "口",
+				"phoneticHint": "kǒu"
+			},
+			{
+				"character": "题",
+				"radical": "页",
+				"radicalMeaning": {
+					"en": "head/topic",
+					"es": "cabeza/tema"
+				},
+				"phonetic": "是",
+				"phoneticHint": "shì"
+			}
+		]
+	},
+	{
+		"id": "wb9_yisi",
+		"characters": "意思",
+		"pinyin": "yìsi",
+		"syllables": ["yi", "si"],
+		"tones": [4, 0],
+		"en": "Meaning, idea",
+		"es": "Significado, sentido",
+		"breakdown": [
+			{
+				"character": "意",
+				"radical": "心",
+				"radicalMeaning": {
+					"en": "heart/thought",
+					"es": "corazón/idea"
+				},
+				"phonetic": "音",
+				"phoneticHint": "yīn"
+			},
+			{
+				"character": "思",
+				"radical": "心",
+				"radicalMeaning": {
+					"en": "heart/think",
+					"es": "corazón/pensar"
+				},
+				"phonetic": "田",
+				"phoneticHint": "tián"
+			}
+		]
+	}
+]

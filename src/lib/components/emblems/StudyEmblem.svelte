@@ -1,0 +1,49 @@
+<script lang="ts">
+	import type { Component } from "svelte";
+
+	interface Props {
+		title: string;
+		badge?: string | null | undefined;
+		visual: Component<{ class?: string }>;
+		onclick?: () => void;
+		class?: string;
+	}
+
+	let {
+		title,
+		badge = null,
+		visual: Visual,
+		onclick,
+		class: className = "",
+	}: Props = $props();
+
+	const uid = $props.id();
+	const titleId = `${uid}-title`;
+	const badgeId = `${uid}-badge`;
+</script>
+
+<button
+	type="button"
+	{onclick}
+	class="retro-badge-card relative flex flex-col justify-between p-0 cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-offset-2 w-full max-w-[178px] mx-auto rounded-t-none rounded-b-[24px] overflow-hidden {className}"
+	aria-labelledby={titleId}
+	aria-describedby={badge ? badgeId : undefined}
+>
+	<div class="w-full bg-card border-b-[1.5px] border-ink px-2 py-2.5 text-center">
+		<span id={titleId} class="font-display text-sm md:text-base font-extrabold text-ink tracking-tight block text-center uppercase leading-tight">
+			{title}
+		</span>
+	</div>
+
+	<div class="relative w-full aspect-square bg-ink flex items-center justify-center p-3 sm:p-4 rounded-b-[22px] overflow-hidden">
+		{#if badge}
+			<span
+				id={badgeId}
+				class="data-pill absolute top-2 right-2 z-10 px-2 py-0.5 text-[11px] font-bold text-card bg-tone-2-strong shadow-[2px_2px_0_0_var(--color-ink)] tabular-nums"
+			>
+				{badge}
+			</span>
+		{/if}
+		<Visual class="w-full h-full" />
+	</div>
+</button>

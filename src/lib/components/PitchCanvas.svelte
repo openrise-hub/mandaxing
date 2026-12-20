@@ -35,7 +35,6 @@
 		dashed: boolean,
 		width: number,
 		height: number,
-		scale: number,
 	): void {
 		const voiced = contour.filter((point) => point.frequency > 0);
 		if (voiced.length < 2) return;
@@ -45,9 +44,9 @@
 
 		context.save();
 		context.strokeStyle = color;
-		context.lineWidth = 2 * scale;
+		context.lineWidth = 2;
 		if (dashed) {
-			context.setLineDash([6 * scale, 5 * scale]);
+			context.setLineDash([6, 5]);
 		}
 		context.beginPath();
 		let started = false;
@@ -107,13 +106,13 @@
 		}
 		context.setLineDash([]);
 
-		drawCurve(context, reference, cssVar("--color-ink", canvas), true, width, height, scale);
-		drawCurve(context, user, cssVar("--color-action", canvas), false, width, height, scale);
+		drawCurve(context, reference, cssVar("--color-ink", canvas), true, width, height);
+		drawCurve(context, user, cssVar("--color-action", canvas), false, width, height);
 	}
 
 	$effect(() => {
-		void reference;
-		void user;
+		void reference.length;
+		void user.length;
 		void highlightTones;
 		draw();
 	});
@@ -126,9 +125,14 @@
 	});
 </script>
 
-<div class="mech-card bg-[var(--color-paper)] p-2">
+<div
+	class="mech-card bg-[var(--color-paper)] p-2"
+	role="img"
+	aria-label={t().toneLab.pitchCanvasLabel}
+	data-samples={user.length}
+>
 	<div bind:this={container} class="relative h-64 w-full md:h-72">
-		<canvas bind:this={canvas} class="h-full w-full"></canvas>
+		<canvas bind:this={canvas} aria-hidden="true" class="h-full w-full"></canvas>
 		<span class="data-pill absolute top-2 left-2 px-2 py-0.5 text-xs">
 			{t().toneLab.pitchAnchors.high}
 		</span>

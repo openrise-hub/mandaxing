@@ -66,7 +66,12 @@
 			}
 		],
 		"vocabulary": [
-			{ "character": "我", "pinyin": "wǒ", "en": "I, me", "es": "Yo" },
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
 			{
 				"character": "叫",
 				"pinyin": "jiào",
@@ -85,15 +90,30 @@
 				"en": "Bright",
 				"es": "Brillante, claro"
 			},
-			{ "character": "他", "pinyin": "tā", "en": "He, him", "es": "Él" },
-			{ "character": "是", "pinyin": "shì", "en": "To be", "es": "Ser" },
+			{
+				"character": "他",
+				"pinyin": "tā",
+				"en": "He, him",
+				"es": "Él"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
 			{
 				"character": "的",
 				"pinyin": "de",
 				"en": "Possessive particle",
 				"es": "Partícula posesiva"
 			},
-			{ "character": "朋", "pinyin": "péng", "en": "Friend", "es": "Amigo" },
+			{
+				"character": "朋",
+				"pinyin": "péng",
+				"en": "Friend",
+				"es": "Amigo"
+			},
 			{
 				"character": "友",
 				"pinyin": "yǒu",
@@ -118,7 +138,12 @@
 				"en": "Day, sky",
 				"es": "Día, cielo"
 			},
-			{ "character": "去", "pinyin": "qù", "en": "To go", "es": "Ir" },
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
 			{
 				"character": "饭",
 				"pinyin": "fàn",
@@ -137,20 +162,79 @@
 				"en": "To be located at",
 				"es": "Estar en"
 			},
-			{ "character": "吃", "pinyin": "chī", "en": "To eat", "es": "Comer" },
-			{ "character": "喝", "pinyin": "hē", "en": "To drink", "es": "Beber" },
-			{ "character": "水", "pinyin": "shuǐ", "en": "Water", "es": "Agua" },
-			{ "character": "这", "pinyin": "zhè", "en": "This", "es": "Este, esta" },
+			{
+				"character": "吃",
+				"pinyin": "chī",
+				"en": "To eat",
+				"es": "Comer"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "水",
+				"pinyin": "shuǐ",
+				"en": "Water",
+				"es": "Agua"
+			},
+			{
+				"character": "这",
+				"pinyin": "zhè",
+				"en": "This",
+				"es": "Este, esta"
+			},
 			{
 				"character": "里",
 				"pinyin": "lǐ",
 				"en": "Inside, here",
 				"es": "Dentro, aquí"
 			},
-			{ "character": "很", "pinyin": "hěn", "en": "Very", "es": "Muy" },
-			{ "character": "好", "pinyin": "hǎo", "en": "Good", "es": "Bueno" },
-			{ "character": "不", "pinyin": "bù", "en": "Not, no", "es": "No" },
-			{ "character": "贵", "pinyin": "guì", "en": "Expensive", "es": "Caro" }
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "好",
+				"pinyin": "hǎo",
+				"en": "Good",
+				"es": "Bueno"
+			},
+			{
+				"character": "不",
+				"pinyin": "bù",
+				"en": "Not, no",
+				"es": "No"
+			},
+			{
+				"character": "贵",
+				"pinyin": "guì",
+				"en": "Expensive",
+				"es": "Caro"
+			}
+		],
+		"unitId": "unit_04",
+		"questions": [
+			{
+				"id": "p1_q1",
+				"promptEn": "Where do they go today?",
+				"promptEs": "¿Adónde van hoy?",
+				"optionsEn": ["To a restaurant", "To the school", "To the hospital"],
+				"optionsEs": ["A un restaurante", "A la escuela", "Al hospital"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p1_q2",
+				"promptEn": "How is the food there?",
+				"promptEs": "¿Cómo es la comida allí?",
+				"optionsEn": ["Expensive", "Good and not expensive", "Too cold"],
+				"optionsEs": ["Cara", "Buena y no es cara", "Muy fría"],
+				"correctIndex": 1
+			}
 		]
 	},
 	{
@@ -225,29 +309,54 @@
 			}
 		],
 		"vocabulary": [
-			{ "character": "一", "pinyin": "yī", "en": "One", "es": "Uno" },
-			{ "character": "天", "pinyin": "tiān", "en": "Day", "es": "Día" },
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day",
+				"es": "Día"
+			},
 			{
 				"character": "生",
 				"pinyin": "shēng",
 				"en": "Life, birth",
 				"es": "Vida"
 			},
-			{ "character": "活", "pinyin": "huó", "en": "To live", "es": "Vivir" },
+			{
+				"character": "活",
+				"pinyin": "huó",
+				"en": "To live",
+				"es": "Vivir"
+			},
 			{
 				"character": "早",
 				"pinyin": "zǎo",
 				"en": "Early, morning",
 				"es": "Temprano, mañana"
 			},
-			{ "character": "上", "pinyin": "shang", "en": "Up, on", "es": "Arriba" },
+			{
+				"character": "上",
+				"pinyin": "shang",
+				"en": "Up, on",
+				"es": "Arriba"
+			},
 			{
 				"character": "下",
 				"pinyin": "xià",
 				"en": "Down, below",
 				"es": "Abajo"
 			},
-			{ "character": "午", "pinyin": "wǔ", "en": "Noon", "es": "Mediodía" },
+			{
+				"character": "午",
+				"pinyin": "wǔ",
+				"en": "Noon",
+				"es": "Mediodía"
+			},
 			{
 				"character": "杯",
 				"pinyin": "bēi",
@@ -260,7 +369,12 @@
 				"en": "Book (classifier)",
 				"es": "Libro (clasificador)"
 			},
-			{ "character": "书", "pinyin": "shū", "en": "Book", "es": "Libro" },
+			{
+				"character": "书",
+				"pinyin": "shū",
+				"en": "Book",
+				"es": "Libro"
+			},
 			{
 				"character": "明",
 				"pinyin": "míng",
@@ -279,19 +393,4198 @@
 				"en": "To sit, to take (transport)",
 				"es": "Sentarse, tomar (transporte)"
 			},
-			{ "character": "火", "pinyin": "huǒ", "en": "Fire", "es": "Fuego" },
+			{
+				"character": "火",
+				"pinyin": "huǒ",
+				"en": "Fire",
+				"es": "Fuego"
+			},
 			{
 				"character": "车",
 				"pinyin": "chē",
 				"en": "Vehicle, car",
 				"es": "Vehículo, tren"
 			},
-			{ "character": "北", "pinyin": "běi", "en": "North", "es": "Norte" },
+			{
+				"character": "北",
+				"pinyin": "běi",
+				"en": "North",
+				"es": "Norte"
+			},
 			{
 				"character": "京",
 				"pinyin": "jīng",
 				"en": "Capital city",
 				"es": "Capital"
+			},
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Present, now",
+				"es": "Presente, hoy"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completed action particle",
+				"es": "Partícula de acción completada"
+			},
+			{
+				"character": "水",
+				"pinyin": "shuǐ",
+				"en": "Water",
+				"es": "Agua"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And, with",
+				"es": "Y, con"
+			},
+			{
+				"character": "朋",
+				"pinyin": "péng",
+				"en": "Friend",
+				"es": "Amigo"
+			},
+			{
+				"character": "友",
+				"pinyin": "yǒu",
+				"en": "Companion, friend",
+				"es": "Compañero, amigo"
+			},
+			{
+				"character": "买",
+				"pinyin": "mǎi",
+				"en": "To buy",
+				"es": "Comprar"
+			},
+			{
+				"character": "两",
+				"pinyin": "liǎng",
+				"en": "Two (before classifiers)",
+				"es": "Dos (antes de clasificadores)"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix for people",
+				"es": "Sufijo plural"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			}
+		],
+		"unitId": "unit_06",
+		"questions": [
+			{
+				"id": "p2_q1",
+				"promptEn": "What does the speaker do at home?",
+				"promptEs": "¿Qué hace el narrador en casa?",
+				"optionsEn": ["Reads books", "Buys clothes", "Takes a train"],
+				"optionsEs": ["Lee libros", "Compra ropa", "Toma el tren"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p2_q2",
+				"promptEn": "What does the speaker drink in the morning?",
+				"promptEs": "¿Qué bebe el narrador por la mañana?",
+				"optionsEn": ["Coffee", "Water", "Milk"],
+				"optionsEs": ["Café", "Agua", "Leche"],
+				"correctIndex": 1
+			}
+		]
+	},
+	{
+		"id": "passage_03",
+		"unitId": "unit_01",
+		"titleHanzi": "你好，我叫安娜",
+		"titlePinyin": "Nǐhǎo, wǒ jiào Ānnà",
+		"titleEn": "Hello, My Name Is Anna",
+		"titleEs": "Hola, me llamo Anna",
+		"level": "HSK 1",
+		"sentences": [
+			{
+				"id": "p3_s1",
+				"hanzi": "你好！我叫安娜，认识你很高兴。",
+				"pinyin": "Nǐhǎo! Wǒ jiào Ānnà, rènshi nǐ hěn gāoxìng.",
+				"en": "Hello! My name is Anna, nice to meet you.",
+				"es": "¡Hola! Me llamo Anna, mucho gusto en conocerte.",
+				"syllables": [
+					"ni",
+					"hao",
+					"wo",
+					"jiao",
+					"an",
+					"na",
+					"ren",
+					"shi",
+					"ni",
+					"hen",
+					"gao",
+					"xing"
+				],
+				"tones": [2, 3, 3, 4, 1, 4, 4, 0, 3, 3, 1, 4]
+			},
+			{
+				"id": "p3_s2",
+				"hanzi": "请问，你是老师吗？",
+				"pinyin": "Qǐngwèn, nǐ shì lǎoshī ma?",
+				"en": "Excuse me, are you a teacher?",
+				"es": "Disculpa, ¿eres profesor?",
+				"syllables": ["qing", "wen", "ni", "shi", "lao", "shi", "ma"],
+				"tones": [3, 4, 3, 4, 3, 1, 0]
+			},
+			{
+				"id": "p3_s3",
+				"hanzi": "不是，我是学生。",
+				"pinyin": "Bú shì, wǒ shì xuésheng.",
+				"en": "No, I am a student.",
+				"es": "No, soy estudiante.",
+				"syllables": ["bu", "shi", "wo", "shi", "xue", "sheng"],
+				"tones": [2, 4, 3, 4, 2, 0]
+			},
+			{
+				"id": "p3_s4",
+				"hanzi": "谢谢你，再见！",
+				"pinyin": "Xièxie nǐ, zàijiàn!",
+				"en": "Thank you, goodbye!",
+				"es": "¡Gracias, adiós!",
+				"syllables": ["xie", "xie", "ni", "zai", "jian"],
+				"tones": [4, 0, 3, 4, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p3_q1",
+				"promptEn": "What is the speaker's name?",
+				"promptEs": "¿Cómo se llama la hablante?",
+				"optionsEn": ["Li Ming", "Anna", "Teacher Wang"],
+				"optionsEs": ["Li Ming", "Anna", "Profesor Wang"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p3_q2",
+				"promptEn": "What is the other person's role?",
+				"promptEs": "¿Qué es la otra persona?",
+				"optionsEn": ["A teacher", "A doctor", "A student"],
+				"optionsEs": ["Profesor", "Médico", "Estudiante"],
+				"correctIndex": 2
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "你",
+				"pinyin": "nǐ",
+				"en": "You",
+				"es": "Tú"
+			},
+			{
+				"character": "好",
+				"pinyin": "hǎo",
+				"en": "Good, well",
+				"es": "Bueno, bien"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "叫",
+				"pinyin": "jiào",
+				"en": "To be called",
+				"es": "Llamarse"
+			},
+			{
+				"character": "安",
+				"pinyin": "ān",
+				"en": "Peace, An",
+				"es": "Paz, An"
+			},
+			{
+				"character": "娜",
+				"pinyin": "nà",
+				"en": "Graceful, Na",
+				"es": "Grácil, Na"
+			},
+			{
+				"character": "认",
+				"pinyin": "rèn",
+				"en": "To recognize",
+				"es": "Reconocer"
+			},
+			{
+				"character": "识",
+				"pinyin": "shi",
+				"en": "To know",
+				"es": "Conocer"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "高",
+				"pinyin": "gāo",
+				"en": "Tall, high",
+				"es": "Alto"
+			},
+			{
+				"character": "兴",
+				"pinyin": "xìng",
+				"en": "Joy, excited",
+				"es": "Alegría"
+			},
+			{
+				"character": "请",
+				"pinyin": "qǐng",
+				"en": "Please",
+				"es": "Por favor"
+			},
+			{
+				"character": "问",
+				"pinyin": "wèn",
+				"en": "To ask",
+				"es": "Preguntar"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"character": "老",
+				"pinyin": "lǎo",
+				"en": "Old, venerable",
+				"es": "Viejo, maestro"
+			},
+			{
+				"character": "师",
+				"pinyin": "shī",
+				"en": "Teacher",
+				"es": "Profesor"
+			},
+			{
+				"character": "吗",
+				"pinyin": "ma",
+				"en": "Question particle",
+				"es": "Partícula de pregunta"
+			},
+			{
+				"character": "不",
+				"pinyin": "bù",
+				"en": "Not",
+				"es": "No"
+			},
+			{
+				"character": "学",
+				"pinyin": "xué",
+				"en": "To study",
+				"es": "Estudiar"
+			},
+			{
+				"character": "生",
+				"pinyin": "sheng",
+				"en": "Student, life",
+				"es": "Estudiante, vida"
+			},
+			{
+				"character": "谢",
+				"pinyin": "xiè",
+				"en": "To thank",
+				"es": "Agradecer"
+			},
+			{
+				"character": "再",
+				"pinyin": "zài",
+				"en": "Again",
+				"es": "Otra vez"
+			},
+			{
+				"character": "见",
+				"pinyin": "jiàn",
+				"en": "To see",
+				"es": "Ver"
+			}
+		]
+	},
+	{
+		"id": "passage_04",
+		"unitId": "unit_02",
+		"titleHanzi": "我的家人",
+		"titlePinyin": "Wǒ de jiārén",
+		"titleEn": "My Family",
+		"titleEs": "Mi Familia",
+		"level": "HSK 1",
+		"sentences": [
+			{
+				"id": "p4_s1",
+				"hanzi": "我家有四口人：爸爸、妈妈、妹妹和我。",
+				"pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, mèimei hé wǒ.",
+				"en": "There are four people in my family: dad, mom, younger sister, and me.",
+				"es": "En mi familia somos cuatro: papá, mamá, hermana menor y yo.",
+				"syllables": [
+					"wo",
+					"jia",
+					"you",
+					"si",
+					"kou",
+					"ren",
+					"ba",
+					"ba",
+					"ma",
+					"ma",
+					"mei",
+					"mei",
+					"he",
+					"wo"
+				],
+				"tones": [3, 1, 3, 4, 3, 2, 4, 0, 1, 0, 4, 0, 2, 3]
+			},
+			{
+				"id": "p4_s2",
+				"hanzi": "爸爸是医生，他在医院工作。",
+				"pinyin": "Bàba shì yīshēng, tā zài yīyuàn gōngzuò.",
+				"en": "Dad is a doctor; he works at the hospital.",
+				"es": "Papá es médico; trabaja en el hospital.",
+				"syllables": [
+					"ba",
+					"ba",
+					"shi",
+					"yi",
+					"sheng",
+					"ta",
+					"zai",
+					"yi",
+					"yuan",
+					"gong",
+					"zuo"
+				],
+				"tones": [4, 0, 4, 1, 1, 1, 4, 1, 4, 1, 4]
+			},
+			{
+				"id": "p4_s3",
+				"hanzi": "妹妹是学生，她很喜欢学习汉语。",
+				"pinyin": "Mèimei shì xuésheng, tā hěn xǐhuan xuéxí Hànyǔ.",
+				"en": "My younger sister is a student; she really likes studying Chinese.",
+				"es": "Mi hermana menor es estudiante; le gusta mucho estudiar chino.",
+				"syllables": [
+					"mei",
+					"mei",
+					"shi",
+					"xue",
+					"sheng",
+					"ta",
+					"hen",
+					"xi",
+					"huan",
+					"xue",
+					"xi",
+					"han",
+					"yu"
+				],
+				"tones": [4, 0, 4, 2, 0, 1, 3, 3, 0, 2, 2, 4, 3]
+			},
+			{
+				"id": "p4_s4",
+				"hanzi": "我们都很爱家人。",
+				"pinyin": "Wǒmen dōu hěn ài jiārén.",
+				"en": "We all love our family very much.",
+				"es": "Todos amamos mucho a nuestra familia.",
+				"syllables": ["wo", "men", "dou", "hen", "ai", "jia", "ren"],
+				"tones": [3, 0, 1, 3, 4, 1, 2]
+			}
+		],
+		"questions": [
+			{
+				"id": "p4_q1",
+				"promptEn": "How many people are in the family?",
+				"promptEs": "¿Cuántas personas hay en la familia?",
+				"optionsEn": ["Three", "Four", "Five"],
+				"optionsEs": ["Tres", "Cuatro", "Cinco"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p4_q2",
+				"promptEn": "Where does Dad work?",
+				"promptEs": "¿Dónde trabaja papá?",
+				"optionsEn": ["At a restaurant", "At a school", "At a hospital"],
+				"optionsEs": ["En un restaurante", "En una escuela", "En un hospital"],
+				"correctIndex": 2
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "家",
+				"pinyin": "jiā",
+				"en": "Home, family",
+				"es": "Casa, familia"
+			},
+			{
+				"character": "有",
+				"pinyin": "yǒu",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"character": "四",
+				"pinyin": "sì",
+				"en": "Four",
+				"es": "Cuatro"
+			},
+			{
+				"character": "口",
+				"pinyin": "kǒu",
+				"en": "Mouth (family measure word)",
+				"es": "Boca (clasificador familiar)"
+			},
+			{
+				"character": "人",
+				"pinyin": "rén",
+				"en": "Person",
+				"es": "Persona"
+			},
+			{
+				"character": "爸",
+				"pinyin": "bà",
+				"en": "Dad",
+				"es": "Papá"
+			},
+			{
+				"character": "妈",
+				"pinyin": "mā",
+				"en": "Mom",
+				"es": "Mamá"
+			},
+			{
+				"character": "妹",
+				"pinyin": "mèi",
+				"en": "Younger sister",
+				"es": "Hermana menor"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And",
+				"es": "Y"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"character": "医",
+				"pinyin": "yī",
+				"en": "Medicine, doctor",
+				"es": "Medicina, médico"
+			},
+			{
+				"character": "生",
+				"pinyin": "sheng",
+				"en": "Student, life",
+				"es": "Estudiante, vida"
+			},
+			{
+				"character": "他",
+				"pinyin": "tā",
+				"en": "He",
+				"es": "Él"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En, estar en"
+			},
+			{
+				"character": "院",
+				"pinyin": "yuàn",
+				"en": "Courtyard, hospital",
+				"es": "Patio, hospital"
+			},
+			{
+				"character": "工",
+				"pinyin": "gōng",
+				"en": "Work",
+				"es": "Trabajo"
+			},
+			{
+				"character": "作",
+				"pinyin": "zuò",
+				"en": "To do, work",
+				"es": "Hacer, trabajar"
+			},
+			{
+				"character": "学",
+				"pinyin": "xué",
+				"en": "To study",
+				"es": "Estudiar"
+			},
+			{
+				"character": "她",
+				"pinyin": "tā",
+				"en": "She",
+				"es": "Ella"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "喜",
+				"pinyin": "xǐ",
+				"en": "Happy, like",
+				"es": "Alegre, gustar"
+			},
+			{
+				"character": "欢",
+				"pinyin": "huan",
+				"en": "Joyful, like",
+				"es": "Alegre, gustar"
+			},
+			{
+				"character": "习",
+				"pinyin": "xí",
+				"en": "To practice, study",
+				"es": "Practicar, estudiar"
+			},
+			{
+				"character": "汉",
+				"pinyin": "hàn",
+				"en": "Han, Chinese",
+				"es": "Han, chino"
+			},
+			{
+				"character": "语",
+				"pinyin": "yǔ",
+				"en": "Language",
+				"es": "Idioma"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix",
+				"es": "Sufijo plural"
+			},
+			{
+				"character": "都",
+				"pinyin": "dōu",
+				"en": "All, both",
+				"es": "Todos"
+			},
+			{
+				"character": "爱",
+				"pinyin": "ài",
+				"en": "To love",
+				"es": "Amar"
+			}
+		]
+	},
+	{
+		"id": "passage_05",
+		"unitId": "unit_03",
+		"titleHanzi": "星期一的一天",
+		"titlePinyin": "Xīngqīyī de yì tiān",
+		"titleEn": "A Monday Schedule",
+		"titleEs": "Un lunes cualquiera",
+		"level": "HSK 1",
+		"sentences": [
+			{
+				"id": "p5_s1",
+				"hanzi": "今天是星期一，我早上七点吃早饭。",
+				"pinyin": "Jīntiān shì xīngqīyī, wǒ zǎoshang qī diǎn chī zǎofàn.",
+				"en": "Today is Monday; I eat breakfast at seven in the morning.",
+				"es": "Hoy es lunes; desayuno a las siete de la mañana.",
+				"syllables": [
+					"jin",
+					"tian",
+					"shi",
+					"xing",
+					"qi",
+					"yi",
+					"wo",
+					"zao",
+					"shang",
+					"qi",
+					"dian",
+					"chi",
+					"zao",
+					"fan"
+				],
+				"tones": [1, 1, 4, 1, 1, 1, 3, 3, 0, 1, 3, 1, 3, 4]
+			},
+			{
+				"id": "p5_s2",
+				"hanzi": "九点我去学校学习汉语。",
+				"pinyin": "Jiǔ diǎn wǒ qù xuéxiào xuéxí Hànyǔ.",
+				"en": "At nine o'clock I go to school to study Chinese.",
+				"es": "A las nueve voy a la escuela a estudiar chino.",
+				"syllables": [
+					"jiu",
+					"dian",
+					"wo",
+					"qu",
+					"xue",
+					"xiao",
+					"xue",
+					"xi",
+					"han",
+					"yu"
+				],
+				"tones": [3, 3, 3, 4, 2, 4, 2, 2, 4, 3]
+			},
+			{
+				"id": "p5_s3",
+				"hanzi": "中午十二点我吃饭，喝茶。",
+				"pinyin": "Zhōngwǔ shíèr diǎn wǒ chī fàn, hē chá.",
+				"en": "At twelve noon I eat lunch and drink tea.",
+				"es": "Al mediodía a las doce almuerzo y bebo té.",
+				"syllables": [
+					"zhong",
+					"wu",
+					"shi",
+					"er",
+					"dian",
+					"wo",
+					"chi",
+					"fan",
+					"he",
+					"cha"
+				],
+				"tones": [1, 3, 2, 4, 3, 3, 1, 4, 1, 2]
+			},
+			{
+				"id": "p5_s4",
+				"hanzi": "晚上我回家看书。",
+				"pinyin": "Wǎnshang wǒ huí jiā kàn shū.",
+				"en": "In the evening I go home and read books.",
+				"es": "Por la noche vuelvo a casa y leo libros.",
+				"syllables": ["wan", "shang", "wo", "hui", "jia", "kan", "shu"],
+				"tones": [3, 0, 3, 2, 1, 4, 1]
+			}
+		],
+		"questions": [
+			{
+				"id": "p5_q1",
+				"promptEn": "What time does the speaker eat breakfast?",
+				"promptEs": "¿A qué hora desayuna el narrador?",
+				"optionsEn": ["7:00", "9:00", "12:00"],
+				"optionsEs": ["A las 7:00", "A las 9:00", "A las 12:00"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p5_q2",
+				"promptEn": "What does the speaker drink at noon?",
+				"promptEs": "¿Qué bebe al mediodía?",
+				"optionsEn": ["Coffee", "Tea", "Water"],
+				"optionsEs": ["Café", "Té", "Agua"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today, present",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"character": "星",
+				"pinyin": "xīng",
+				"en": "Star, week",
+				"es": "Estrella, semana"
+			},
+			{
+				"character": "期",
+				"pinyin": "qī",
+				"en": "Period, week",
+				"es": "Periodo, semana"
+			},
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "早",
+				"pinyin": "zǎo",
+				"en": "Early, morning",
+				"es": "Temprano, mañana"
+			},
+			{
+				"character": "上",
+				"pinyin": "shang",
+				"en": "On, morning",
+				"es": "Arriba, mañana"
+			},
+			{
+				"character": "七",
+				"pinyin": "qī",
+				"en": "Seven",
+				"es": "Siete"
+			},
+			{
+				"character": "点",
+				"pinyin": "diǎn",
+				"en": "O'clock",
+				"es": "Hora en punto"
+			},
+			{
+				"character": "吃",
+				"pinyin": "chī",
+				"en": "To eat",
+				"es": "Comer"
+			},
+			{
+				"character": "饭",
+				"pinyin": "fàn",
+				"en": "Meal, rice",
+				"es": "Comida, arroz"
+			},
+			{
+				"character": "九",
+				"pinyin": "jiǔ",
+				"en": "Nine",
+				"es": "Nueve"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "学",
+				"pinyin": "xué",
+				"en": "To study",
+				"es": "Estudiar"
+			},
+			{
+				"character": "校",
+				"pinyin": "xiào",
+				"en": "School",
+				"es": "Escuela"
+			},
+			{
+				"character": "习",
+				"pinyin": "xí",
+				"en": "To practice, study",
+				"es": "Practicar, estudiar"
+			},
+			{
+				"character": "汉",
+				"pinyin": "hàn",
+				"en": "Han, Chinese",
+				"es": "Han, chino"
+			},
+			{
+				"character": "语",
+				"pinyin": "yǔ",
+				"en": "Language",
+				"es": "Idioma"
+			},
+			{
+				"character": "中",
+				"pinyin": "zhōng",
+				"en": "Middle, noon",
+				"es": "Centro, mediodía"
+			},
+			{
+				"character": "午",
+				"pinyin": "wǔ",
+				"en": "Noon",
+				"es": "Mediodía"
+			},
+			{
+				"character": "十",
+				"pinyin": "shí",
+				"en": "Ten",
+				"es": "Diez"
+			},
+			{
+				"character": "二",
+				"pinyin": "èr",
+				"en": "Two",
+				"es": "Dos"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "茶",
+				"pinyin": "chá",
+				"en": "Tea",
+				"es": "Té"
+			},
+			{
+				"character": "晚",
+				"pinyin": "wǎn",
+				"en": "Evening, late",
+				"es": "Noche, tarde"
+			},
+			{
+				"character": "回",
+				"pinyin": "huí",
+				"en": "To return",
+				"es": "Volver"
+			},
+			{
+				"character": "家",
+				"pinyin": "jiā",
+				"en": "Home, family",
+				"es": "Casa, familia"
+			},
+			{
+				"character": "看",
+				"pinyin": "kàn",
+				"en": "To read, watch",
+				"es": "Leer, ver"
+			},
+			{
+				"character": "书",
+				"pinyin": "shū",
+				"en": "Book",
+				"es": "Libro"
+			}
+		]
+	},
+	{
+		"id": "passage_06",
+		"unitId": "unit_05",
+		"titleHanzi": "坐火车去北京",
+		"titlePinyin": "Zuò huǒchē qù Běijīng",
+		"titleEn": "Taking the Train to Beijing",
+		"titleEs": "En tren hacia Pekín",
+		"level": "HSK 1+",
+		"sentences": [
+			{
+				"id": "p6_s1",
+				"hanzi": "明天我坐火车去北京。",
+				"pinyin": "Míngtiān wǒ zuò huǒchē qù Běijīng.",
+				"en": "Tomorrow I am taking the train to Beijing.",
+				"es": "Mañana voy a Pekín en tren.",
+				"syllables": [
+					"ming",
+					"tian",
+					"wo",
+					"zuo",
+					"huo",
+					"che",
+					"qu",
+					"bei",
+					"jing"
+				],
+				"tones": [2, 1, 3, 4, 3, 1, 4, 3, 1]
+			},
+			{
+				"id": "p6_s2",
+				"hanzi": "车站离我家很近。",
+				"pinyin": "Chēzhàn lí wǒ jiā hěn jìn.",
+				"en": "The station is very close to my home.",
+				"es": "La estación está muy cerca de mi casa.",
+				"syllables": ["che", "zhan", "li", "wo", "jia", "hen", "jin"],
+				"tones": [1, 4, 2, 3, 1, 3, 4]
+			},
+			{
+				"id": "p6_s3",
+				"hanzi": "飞机很快，但是很贵。",
+				"pinyin": "Fēijī hěn kuài, dànshì hěn guì.",
+				"en": "Airplanes are very fast, but very expensive.",
+				"es": "El avión es muy rápido, pero muy caro.",
+				"syllables": ["fei", "ji", "hen", "kuai", "dan", "shi", "hen", "gui"],
+				"tones": [1, 1, 3, 4, 4, 4, 3, 4]
+			},
+			{
+				"id": "p6_s4",
+				"hanzi": "我在北京住朋友家。",
+				"pinyin": "Wǒ zài Běijīng zhù péngyou jiā.",
+				"en": "In Beijing I stay at my friend's home.",
+				"es": "En Pekín me quedo en casa de mi amigo.",
+				"syllables": ["wo", "zai", "bei", "jing", "zhu", "peng", "you", "jia"],
+				"tones": [3, 4, 3, 1, 4, 2, 0, 1]
+			}
+		],
+		"questions": [
+			{
+				"id": "p6_q1",
+				"promptEn": "Why doesn't the speaker take a plane?",
+				"promptEs": "¿Por qué no toma avión el narrador?",
+				"optionsEn": [
+					"It is too slow",
+					"It is very expensive",
+					"The airport is closed"
+				],
+				"optionsEs": [
+					"Es muy lento",
+					"Es muy caro",
+					"El aeropuerto está cerrado"
+				],
+				"correctIndex": 1
+			},
+			{
+				"id": "p6_q2",
+				"promptEn": "Where will the speaker stay in Beijing?",
+				"promptEs": "¿Dónde se alojará en Pekín?",
+				"optionsEn": ["At a friend's home", "At school", "At the station"],
+				"optionsEs": ["En casa de un amigo", "En la escuela", "En la estación"],
+				"correctIndex": 0
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "明",
+				"pinyin": "míng",
+				"en": "Tomorrow, bright",
+				"es": "Mañana, brillante"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "坐",
+				"pinyin": "zuò",
+				"en": "To sit, ride",
+				"es": "Sentar, viajar en"
+			},
+			{
+				"character": "火",
+				"pinyin": "huǒ",
+				"en": "Fire, train",
+				"es": "Fuego, tren"
+			},
+			{
+				"character": "车",
+				"pinyin": "chē",
+				"en": "Vehicle",
+				"es": "Vehículo"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "北",
+				"pinyin": "běi",
+				"en": "North",
+				"es": "Norte"
+			},
+			{
+				"character": "京",
+				"pinyin": "jīng",
+				"en": "Capital",
+				"es": "Capital"
+			},
+			{
+				"character": "站",
+				"pinyin": "zhàn",
+				"en": "Station",
+				"es": "Estación"
+			},
+			{
+				"character": "离",
+				"pinyin": "lí",
+				"en": "Distance from",
+				"es": "Distancia desde"
+			},
+			{
+				"character": "家",
+				"pinyin": "jiā",
+				"en": "Home, family",
+				"es": "Casa, familia"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "近",
+				"pinyin": "jìn",
+				"en": "Near, close",
+				"es": "Cerca"
+			},
+			{
+				"character": "飞",
+				"pinyin": "fēi",
+				"en": "To fly",
+				"es": "Volar"
+			},
+			{
+				"character": "机",
+				"pinyin": "jī",
+				"en": "Machine, plane",
+				"es": "Máquina, avión"
+			},
+			{
+				"character": "快",
+				"pinyin": "kuài",
+				"en": "Fast",
+				"es": "Rápido"
+			},
+			{
+				"character": "但",
+				"pinyin": "dàn",
+				"en": "But",
+				"es": "Pero"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"character": "贵",
+				"pinyin": "guì",
+				"en": "Expensive",
+				"es": "Caro"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En, estar en"
+			},
+			{
+				"character": "住",
+				"pinyin": "zhù",
+				"en": "To live, stay",
+				"es": "Vivir, alojarse"
+			},
+			{
+				"character": "朋",
+				"pinyin": "péng",
+				"en": "Friend",
+				"es": "Amigo"
+			},
+			{
+				"character": "友",
+				"pinyin": "you",
+				"en": "Friend",
+				"es": "Amigo"
+			}
+		]
+	},
+	{
+		"id": "passage_07",
+		"unitId": "unit_07",
+		"titleHanzi": "在商店买东西",
+		"titlePinyin": "Zài shāngdiàn mǎi dōngxi",
+		"titleEn": "Shopping at the Store",
+		"titleEs": "De compras en la tienda",
+		"level": "HSK 1+",
+		"sentences": [
+			{
+				"id": "p7_s1",
+				"hanzi": "今天我去商店买衣服和水果。",
+				"pinyin": "Jīntiān wǒ qù shāngdiàn mǎi yīfu hé shuǐguǒ.",
+				"en": "Today I go to the store to buy clothes and fruit.",
+				"es": "Hoy voy a la tienda a comprar ropa y fruta.",
+				"syllables": [
+					"jin",
+					"tian",
+					"wo",
+					"qu",
+					"shang",
+					"dian",
+					"mai",
+					"yi",
+					"fu",
+					"he",
+					"shui",
+					"guo"
+				],
+				"tones": [1, 1, 3, 4, 1, 4, 3, 1, 0, 2, 3, 3]
+			},
+			{
+				"id": "p7_s2",
+				"hanzi": "这衣服很漂亮，多少钱？",
+				"pinyin": "Zhè yīfu hěn piàoliang, duōshao qián?",
+				"en": "These clothes are very pretty; how much money are they?",
+				"es": "Esta ropa es muy bonita, ¿cuánto cuesta?",
+				"syllables": [
+					"zhe",
+					"yi",
+					"fu",
+					"hen",
+					"piao",
+					"liang",
+					"duo",
+					"shao",
+					"qian"
+				],
+				"tones": [4, 1, 0, 3, 4, 0, 1, 0, 2]
+			},
+			{
+				"id": "p7_s3",
+				"hanzi": "五十块，很便宜！",
+				"pinyin": "Wǔshí kuài, hěn piányi!",
+				"en": "Fifty yuan, very cheap!",
+				"es": "¡Cincuenta yuanes, muy barato!",
+				"syllables": ["wu", "shi", "kuai", "hen", "pian", "yi"],
+				"tones": [3, 2, 4, 3, 2, 0]
+			},
+			{
+				"id": "p7_s4",
+				"hanzi": "我还买了两个新苹果。",
+				"pinyin": "Wǒ hái mǎi le liǎng gè xīn píngguǒ.",
+				"en": "I also bought two fresh apples.",
+				"es": "También compré dos manzanas frescas.",
+				"syllables": [
+					"wo",
+					"hai",
+					"mai",
+					"le",
+					"liang",
+					"ge",
+					"xin",
+					"ping",
+					"guo"
+				],
+				"tones": [3, 2, 3, 0, 3, 4, 1, 2, 3]
+			}
+		],
+		"questions": [
+			{
+				"id": "p7_q1",
+				"promptEn": "How much do the clothes cost?",
+				"promptEs": "¿Cuánto cuesta la ropa?",
+				"optionsEn": ["5 yuan", "50 yuan", "15 yuan"],
+				"optionsEs": ["5 yuanes", "50 yuanes", "15 yuanes"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p7_q2",
+				"promptEn": "How many apples did the speaker buy?",
+				"promptEs": "¿Cuántas manzanas compró?",
+				"optionsEn": ["One", "Two", "Five"],
+				"optionsEs": ["Una", "Dos", "Cinco"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today, present",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "商",
+				"pinyin": "shāng",
+				"en": "Commerce, shop",
+				"es": "Comercio, tienda"
+			},
+			{
+				"character": "店",
+				"pinyin": "diàn",
+				"en": "Shop, store",
+				"es": "Tienda"
+			},
+			{
+				"character": "买",
+				"pinyin": "mǎi",
+				"en": "To buy",
+				"es": "Comprar"
+			},
+			{
+				"character": "衣",
+				"pinyin": "yī",
+				"en": "Clothes",
+				"es": "Ropa"
+			},
+			{
+				"character": "服",
+				"pinyin": "fu",
+				"en": "Garment",
+				"es": "Prenda"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And",
+				"es": "Y"
+			},
+			{
+				"character": "水",
+				"pinyin": "shuǐ",
+				"en": "Water",
+				"es": "Agua"
+			},
+			{
+				"character": "果",
+				"pinyin": "guǒ",
+				"en": "Fruit",
+				"es": "Fruta"
+			},
+			{
+				"character": "这",
+				"pinyin": "zhè",
+				"en": "This",
+				"es": "Este"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "漂",
+				"pinyin": "piào",
+				"en": "Pretty",
+				"es": "Bonito"
+			},
+			{
+				"character": "亮",
+				"pinyin": "liang",
+				"en": "Bright, pretty",
+				"es": "Brillante, bonito"
+			},
+			{
+				"character": "多",
+				"pinyin": "duō",
+				"en": "Many, how much",
+				"es": "Mucho, cuánto"
+			},
+			{
+				"character": "少",
+				"pinyin": "shao",
+				"en": "Few, how much",
+				"es": "Poco, cuánto"
+			},
+			{
+				"character": "钱",
+				"pinyin": "qián",
+				"en": "Money",
+				"es": "Dinero"
+			},
+			{
+				"character": "五",
+				"pinyin": "wǔ",
+				"en": "Five",
+				"es": "Cinco"
+			},
+			{
+				"character": "十",
+				"pinyin": "shí",
+				"en": "Ten",
+				"es": "Diez"
+			},
+			{
+				"character": "块",
+				"pinyin": "kuài",
+				"en": "Yuan (currency)",
+				"es": "Yuan (moneda)"
+			},
+			{
+				"character": "便",
+				"pinyin": "pián",
+				"en": "Inexpensive",
+				"es": "Barato"
+			},
+			{
+				"character": "宜",
+				"pinyin": "yi",
+				"en": "Fitting, cheap",
+				"es": "Adecuado, barato"
+			},
+			{
+				"character": "还",
+				"pinyin": "hái",
+				"en": "Also, still",
+				"es": "También, todavía"
+			},
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completion particle",
+				"es": "Partícula de cambio"
+			},
+			{
+				"character": "两",
+				"pinyin": "liǎng",
+				"en": "Two (with classifier)",
+				"es": "Dos (con clasificador)"
+			},
+			{
+				"character": "个",
+				"pinyin": "gè",
+				"en": "General measure word",
+				"es": "Clasificador general"
+			},
+			{
+				"character": "新",
+				"pinyin": "xīn",
+				"en": "New",
+				"es": "Nuevo"
+			},
+			{
+				"character": "苹",
+				"pinyin": "píng",
+				"en": "Apple",
+				"es": "Manzana"
+			}
+		]
+	},
+	{
+		"id": "passage_08",
+		"unitId": "unit_08",
+		"titleHanzi": "下雨天的计划",
+		"titlePinyin": "Xiàyǔtiān de jìhuà",
+		"titleEn": "Rainy Day Plans",
+		"titleEs": "Planes para un día de lluvia",
+		"level": "HSK 1+",
+		"sentences": [
+			{
+				"id": "p8_s1",
+				"hanzi": "今天天气很冷，还下雨了。",
+				"pinyin": "Jīntiān tiānqì hěn lěng, hái xiàyǔ le.",
+				"en": "Today the weather is very cold, and it is also raining.",
+				"es": "Hoy hace mucho frío y además está lloviendo.",
+				"syllables": [
+					"jin",
+					"tian",
+					"tian",
+					"qi",
+					"hen",
+					"leng",
+					"hai",
+					"xia",
+					"yu",
+					"le"
+				],
+				"tones": [1, 1, 1, 4, 3, 3, 2, 4, 3, 0]
+			},
+			{
+				"id": "p8_s2",
+				"hanzi": "因为下雨，所以我们不去学校。",
+				"pinyin": "Yīnwèi xiàyǔ, suǒyǐ wǒmen bú qù xuéxiào.",
+				"en": "Because it is raining, we are not going to school.",
+				"es": "Como está lloviendo, no vamos a la escuela.",
+				"syllables": [
+					"yin",
+					"wei",
+					"xia",
+					"yu",
+					"suo",
+					"yi",
+					"wo",
+					"men",
+					"bu",
+					"qu",
+					"xue",
+					"xiao"
+				],
+				"tones": [1, 4, 4, 3, 3, 3, 3, 0, 2, 4, 2, 4]
+			},
+			{
+				"id": "p8_s3",
+				"hanzi": "我们在家一起看电影、喝热茶吧。",
+				"pinyin": "Wǒmen zài jiā yìqǐ kàn diànyǐng, hē rè chá ba.",
+				"en": "Let's watch a movie and drink hot tea together at home.",
+				"es": "Veamos una película y tomemos té caliente juntos en casa.",
+				"syllables": [
+					"wo",
+					"men",
+					"zai",
+					"jia",
+					"yi",
+					"qi",
+					"kan",
+					"dian",
+					"ying",
+					"he",
+					"re",
+					"cha",
+					"ba"
+				],
+				"tones": [3, 0, 4, 1, 4, 3, 4, 4, 3, 1, 4, 2, 0]
+			},
+			{
+				"id": "p8_s4",
+				"hanzi": "今天真高兴！",
+				"pinyin": "Jīntiān zhēn gāoxìng!",
+				"en": "Today is really happy!",
+				"es": "¡Hoy es un día realmente feliz!",
+				"syllables": ["jin", "tian", "zhen", "gao", "xing"],
+				"tones": [1, 1, 1, 1, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p8_q1",
+				"promptEn": "Why do they stay home?",
+				"promptEs": "¿Por qué se quedan en casa?",
+				"optionsEn": [
+					"Because it is raining",
+					"Because it is too hot",
+					"Because they are tired"
+				],
+				"optionsEs": [
+					"Porque está lloviendo",
+					"Porque hace calor",
+					"Porque están cansados"
+				],
+				"correctIndex": 0
+			},
+			{
+				"id": "p8_q2",
+				"promptEn": "What do they do together at home?",
+				"promptEs": "¿Qué hacen juntos en casa?",
+				"optionsEn": [
+					"Buy apples",
+					"Watch a movie and drink hot tea",
+					"Work at the office"
+				],
+				"optionsEs": [
+					"Compran manzanas",
+					"Ven una película y beben té caliente",
+					"Trabajan en la oficina"
+				],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today, present",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "气",
+				"pinyin": "qì",
+				"en": "Air, weather",
+				"es": "Aire, clima"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "冷",
+				"pinyin": "lěng",
+				"en": "Cold",
+				"es": "Frío"
+			},
+			{
+				"character": "还",
+				"pinyin": "hái",
+				"en": "Also, still",
+				"es": "También, todavía"
+			},
+			{
+				"character": "下",
+				"pinyin": "xià",
+				"en": "Down, fall",
+				"es": "Abajo, caer"
+			},
+			{
+				"character": "雨",
+				"pinyin": "yǔ",
+				"en": "Rain",
+				"es": "Lluvia"
+			},
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completion particle",
+				"es": "Partícula de cambio"
+			},
+			{
+				"character": "因",
+				"pinyin": "yīn",
+				"en": "Because",
+				"es": "Porque"
+			},
+			{
+				"character": "为",
+				"pinyin": "wèi",
+				"en": "For, because",
+				"es": "Por, porque"
+			},
+			{
+				"character": "所",
+				"pinyin": "suǒ",
+				"en": "Therefore",
+				"es": "Por eso"
+			},
+			{
+				"character": "以",
+				"pinyin": "yǐ",
+				"en": "So, therefore",
+				"es": "Así que"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix",
+				"es": "Sufijo plural"
+			},
+			{
+				"character": "不",
+				"pinyin": "bù",
+				"en": "Not",
+				"es": "No"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "学",
+				"pinyin": "xué",
+				"en": "To study",
+				"es": "Estudiar"
+			},
+			{
+				"character": "校",
+				"pinyin": "xiào",
+				"en": "School",
+				"es": "Escuela"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En, estar en"
+			},
+			{
+				"character": "家",
+				"pinyin": "jiā",
+				"en": "Home, family",
+				"es": "Casa, familia"
+			},
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "起",
+				"pinyin": "qǐ",
+				"en": "Together, rise",
+				"es": "Juntos, levantar"
+			},
+			{
+				"character": "看",
+				"pinyin": "kàn",
+				"en": "To read, watch",
+				"es": "Leer, ver"
+			},
+			{
+				"character": "电",
+				"pinyin": "diàn",
+				"en": "Electric, movie",
+				"es": "Eléctrico, cine"
+			},
+			{
+				"character": "影",
+				"pinyin": "yǐng",
+				"en": "Shadow, film",
+				"es": "Sombra, película"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "热",
+				"pinyin": "rè",
+				"en": "Hot",
+				"es": "Caliente"
+			},
+			{
+				"character": "茶",
+				"pinyin": "chá",
+				"en": "Tea",
+				"es": "Té"
+			},
+			{
+				"character": "吧",
+				"pinyin": "ba",
+				"en": "Suggestion particle",
+				"es": "Partícula de sugerencia"
+			},
+			{
+				"character": "真",
+				"pinyin": "zhēn",
+				"en": "Really",
+				"es": "Realmente"
+			},
+			{
+				"character": "高",
+				"pinyin": "gāo",
+				"en": "Tall, high",
+				"es": "Alto"
+			},
+			{
+				"character": "兴",
+				"pinyin": "xìng",
+				"en": "Joy, excited",
+				"es": "Alegría"
+			}
+		]
+	},
+	{
+		"id": "passage_09",
+		"unitId": "unit_09",
+		"titleHanzi": "四季的天气",
+		"titlePinyin": "Sìjì de tiānqì",
+		"titleEn": "Weather of the Four Seasons",
+		"titleEs": "El Clima de las Cuatro Estaciones",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p9_s1",
+				"hanzi": "春天很暖和，公园里很漂亮。",
+				"pinyin": "Chūntiān hěn nuǎnhuo, gōngyuán lǐ hěn piàoliang.",
+				"en": "Spring is warm, and the park is very pretty.",
+				"es": "La primavera es cálida y el parque es muy bonito.",
+				"syllables": [
+					"chun",
+					"tian",
+					"hen",
+					"nuan",
+					"huo",
+					"gong",
+					"yuan",
+					"li",
+					"hen",
+					"piao",
+					"liang"
+				],
+				"tones": [1, 1, 3, 3, 0, 1, 2, 3, 3, 4, 0]
+			},
+			{
+				"id": "p9_s2",
+				"hanzi": "夏天常常很热，偶尔刮风。",
+				"pinyin": "Xiàtiān chángcháng hěn rè, ǒuěr guā fēng.",
+				"en": "Summer is often very hot, and occasionally windy.",
+				"es": "El verano suele ser muy caluroso y a veces hace viento.",
+				"syllables": [
+					"xia",
+					"tian",
+					"chang",
+					"chang",
+					"hen",
+					"re",
+					"ou",
+					"er",
+					"gua",
+					"feng"
+				],
+				"tones": [4, 1, 2, 2, 3, 4, 3, 3, 1, 1]
+			},
+			{
+				"id": "p9_s3",
+				"hanzi": "秋天最凉快，周末我们去散步。",
+				"pinyin": "Qiūtiān zuì liángkuai, zhōumò wǒmen qù sànbù.",
+				"en": "Autumn is the coolest, and on weekends we go for a walk.",
+				"es": "El otoño es el más fresco y los fines de semana salimos a caminar.",
+				"syllables": [
+					"qiu",
+					"tian",
+					"zui",
+					"liang",
+					"kuai",
+					"zhou",
+					"mo",
+					"wo",
+					"men",
+					"qu",
+					"san",
+					"bu"
+				],
+				"tones": [1, 1, 4, 2, 0, 1, 4, 3, 0, 4, 4, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p9_q1",
+				"promptEn": "Which season is described as warm?",
+				"promptEs": "¿Qué estación se describe como cálida?",
+				"optionsEn": ["Spring", "Summer", "Winter"],
+				"optionsEs": ["Primavera", "Verano", "Invierno"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p9_q2",
+				"promptEn": "What do they do on autumn weekends?",
+				"promptEs": "¿Qué hacen los fines de semana en otoño?",
+				"optionsEn": ["Watch a match", "Go for a walk", "Buy fruit"],
+				"optionsEs": ["Ven un partido", "Salen a caminar", "Compran fruta"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "春",
+				"pinyin": "chūn",
+				"en": "Spring",
+				"es": "Primavera"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "暖",
+				"pinyin": "nuǎn",
+				"en": "Warm",
+				"es": "Cálido"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And",
+				"es": "Y"
+			},
+			{
+				"character": "公",
+				"pinyin": "gōng",
+				"en": "Public",
+				"es": "Público"
+			},
+			{
+				"character": "园",
+				"pinyin": "yuán",
+				"en": "Park, garden",
+				"es": "Parque, jardín"
+			},
+			{
+				"character": "里",
+				"pinyin": "lǐ",
+				"en": "Inside",
+				"es": "Aquí"
+			},
+			{
+				"character": "漂",
+				"pinyin": "piào",
+				"en": "Pretty",
+				"es": "Bonito"
+			},
+			{
+				"character": "亮",
+				"pinyin": "liang",
+				"en": "Bright",
+				"es": "Brillante"
+			},
+			{
+				"character": "夏",
+				"pinyin": "xià",
+				"en": "Summer",
+				"es": "Verano"
+			},
+			{
+				"character": "常",
+				"pinyin": "cháng",
+				"en": "Often",
+				"es": "Frecuente"
+			},
+			{
+				"character": "热",
+				"pinyin": "rè",
+				"en": "Hot",
+				"es": "Caliente"
+			},
+			{
+				"character": "偶",
+				"pinyin": "ǒu",
+				"en": "Occasional",
+				"es": "Ocasional"
+			},
+			{
+				"character": "尔",
+				"pinyin": "ěr",
+				"en": "So",
+				"es": "Así"
+			},
+			{
+				"character": "刮",
+				"pinyin": "guā",
+				"en": "To blow (wind)",
+				"es": "Soplar (viento)"
+			},
+			{
+				"character": "风",
+				"pinyin": "fēng",
+				"en": "Wind",
+				"es": "Viento"
+			},
+			{
+				"character": "秋",
+				"pinyin": "qiū",
+				"en": "Autumn",
+				"es": "Otoño"
+			},
+			{
+				"character": "最",
+				"pinyin": "zuì",
+				"en": "Most",
+				"es": "Más"
+			},
+			{
+				"character": "凉",
+				"pinyin": "liáng",
+				"en": "Cool",
+				"es": "Fresco"
+			},
+			{
+				"character": "快",
+				"pinyin": "kuài",
+				"en": "Fast / pleasant",
+				"es": "Rápido / agradable"
+			},
+			{
+				"character": "周",
+				"pinyin": "zhōu",
+				"en": "Week",
+				"es": "Semana"
+			},
+			{
+				"character": "末",
+				"pinyin": "mò",
+				"en": "End",
+				"es": "Fin"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix",
+				"es": "Sufijo plural"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "散",
+				"pinyin": "sàn",
+				"en": "To stroll",
+				"es": "Pasear"
+			},
+			{
+				"character": "步",
+				"pinyin": "bù",
+				"en": "Step",
+				"es": "Paso"
+			}
+		]
+	},
+	{
+		"id": "passage_10",
+		"unitId": "unit_10",
+		"titleHanzi": "周末去超市",
+		"titlePinyin": "Zhōumò qù chāoshì",
+		"titleEn": "Going to the Supermarket",
+		"titleEs": "Ir al Supermercado",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p10_s1",
+				"hanzi": "今天超市有新鲜水果。",
+				"pinyin": "Jīntiān chāoshì yǒu xīnxiān shuǐguǒ.",
+				"en": "Today the supermarket has fresh fruit.",
+				"es": "Hoy el supermercado tiene fruta fresca.",
+				"syllables": [
+					"jin",
+					"tian",
+					"chao",
+					"shi",
+					"you",
+					"xin",
+					"xian",
+					"shui",
+					"guo"
+				],
+				"tones": [1, 1, 1, 4, 3, 1, 1, 3, 3]
+			},
+			{
+				"id": "p10_s2",
+				"hanzi": "红色苹果十块钱一斤。",
+				"pinyin": "Hóngsè píngguǒ shí kuài qián yī jīn.",
+				"en": "Red apples are ten yuan per half kilo.",
+				"es": "Las manzanas rojas cuestan diez yuanes el medio kilo.",
+				"syllables": [
+					"hong",
+					"se",
+					"ping",
+					"guo",
+					"shi",
+					"kuai",
+					"qian",
+					"yi",
+					"jin"
+				],
+				"tones": [2, 4, 2, 3, 2, 4, 2, 1, 1]
+			},
+			{
+				"id": "p10_s3",
+				"hanzi": "这件白色衬衫也很便宜，我用信用卡付钱。",
+				"pinyin": "Zhè jiàn báisè chènshān yě hěn piányi, wǒ yòng xìnyòngkǎ fù qián.",
+				"en": "This white shirt is also cheap, and I pay by credit card.",
+				"es": "Esta camisa blanca también es barata y pago con tarjeta de crédito.",
+				"syllables": [
+					"zhe",
+					"jian",
+					"bai",
+					"se",
+					"chen",
+					"shan",
+					"ye",
+					"hen",
+					"pian",
+					"yi",
+					"wo",
+					"yong",
+					"xin",
+					"yong",
+					"ka",
+					"fu",
+					"qian"
+				],
+				"tones": [4, 4, 2, 4, 4, 1, 3, 3, 2, 2, 3, 4, 4, 4, 3, 4, 2]
+			}
+		],
+		"questions": [
+			{
+				"id": "p10_q1",
+				"promptEn": "How much are the red apples?",
+				"promptEs": "¿Cuánto cuestan las manzanas rojas?",
+				"optionsEn": ["5 yuan per jin", "10 yuan per jin", "20 yuan per jin"],
+				"optionsEs": [
+					"5 yuanes por jin",
+					"10 yuanes por jin",
+					"20 yuanes por jin"
+				],
+				"correctIndex": 1
+			},
+			{
+				"id": "p10_q2",
+				"promptEn": "How does the speaker pay?",
+				"promptEs": "¿Cómo paga la persona?",
+				"optionsEn": ["By credit card", "With cash", "Does not buy"],
+				"optionsEs": ["Con tarjeta de crédito", "En efectivo", "No compra"],
+				"correctIndex": 0
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "超",
+				"pinyin": "chāo",
+				"en": "Super",
+				"es": "Súper"
+			},
+			{
+				"character": "市",
+				"pinyin": "shì",
+				"en": "Market, city",
+				"es": "Mercado, ciudad"
+			},
+			{
+				"character": "有",
+				"pinyin": "yǒu",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"character": "新",
+				"pinyin": "xīn",
+				"en": "New",
+				"es": "Nuevo"
+			},
+			{
+				"character": "鲜",
+				"pinyin": "xiān",
+				"en": "Fresh",
+				"es": "Fresco"
+			},
+			{
+				"character": "水",
+				"pinyin": "shuǐ",
+				"en": "Water",
+				"es": "Agua"
+			},
+			{
+				"character": "果",
+				"pinyin": "guǒ",
+				"en": "Fruit",
+				"es": "Fruta"
+			},
+			{
+				"character": "红",
+				"pinyin": "hóng",
+				"en": "Red",
+				"es": "Rojo"
+			},
+			{
+				"character": "色",
+				"pinyin": "sè",
+				"en": "Color",
+				"es": "Color"
+			},
+			{
+				"character": "苹",
+				"pinyin": "píng",
+				"en": "Apple",
+				"es": "Manzana"
+			},
+			{
+				"character": "十",
+				"pinyin": "shí",
+				"en": "Ten",
+				"es": "Diez"
+			},
+			{
+				"character": "块",
+				"pinyin": "kuài",
+				"en": "Yuan (money unit)",
+				"es": "Yuan (unidad)"
+			},
+			{
+				"character": "钱",
+				"pinyin": "qián",
+				"en": "Money",
+				"es": "Dinero"
+			},
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "斤",
+				"pinyin": "jīn",
+				"en": "Half kilogram",
+				"es": "Medio kilo"
+			},
+			{
+				"character": "这",
+				"pinyin": "zhè",
+				"en": "This",
+				"es": "Este"
+			},
+			{
+				"character": "件",
+				"pinyin": "jiàn",
+				"en": "Measure word (clothes)",
+				"es": "Clasificador (ropa)"
+			},
+			{
+				"character": "白",
+				"pinyin": "bái",
+				"en": "White",
+				"es": "Blanco"
+			},
+			{
+				"character": "衬",
+				"pinyin": "chèn",
+				"en": "Inner garment",
+				"es": "Camisa"
+			},
+			{
+				"character": "衫",
+				"pinyin": "shān",
+				"en": "Shirt",
+				"es": "Camisa"
+			},
+			{
+				"character": "也",
+				"pinyin": "yě",
+				"en": "Also",
+				"es": "También"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "便",
+				"pinyin": "pián",
+				"en": "Inexpensive",
+				"es": "Barato"
+			},
+			{
+				"character": "宜",
+				"pinyin": "yí",
+				"en": "Suitable",
+				"es": "Adecuado"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "用",
+				"pinyin": "yòng",
+				"en": "To use",
+				"es": "Usar"
+			},
+			{
+				"character": "信",
+				"pinyin": "xìn",
+				"en": "Trust, letter",
+				"es": "Crédito, carta"
+			},
+			{
+				"character": "卡",
+				"pinyin": "kǎ",
+				"en": "Card",
+				"es": "Tarjeta"
+			},
+			{
+				"character": "付",
+				"pinyin": "fù",
+				"en": "To pay",
+				"es": "Pagar"
+			}
+		]
+	},
+	{
+		"id": "passage_11",
+		"unitId": "unit_11",
+		"titleHanzi": "怎么去地铁站",
+		"titlePinyin": "Zěnme qù dìtiězhàn",
+		"titleEn": "How to Get to the Subway",
+		"titleEs": "Cómo Llegar al Metro",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p11_s1",
+				"hanzi": "地铁站离这里不远。",
+				"pinyin": "Dìtiězhàn lí zhèlǐ bù yuǎn.",
+				"en": "The subway station is not far from here.",
+				"es": "La estación de metro no está lejos de aquí.",
+				"syllables": ["di", "tie", "zhan", "li", "zhe", "li", "bu", "yuan"],
+				"tones": [4, 3, 4, 2, 4, 3, 4, 3]
+			},
+			{
+				"id": "p11_s2",
+				"hanzi": "先一直往前走，在路口右转。",
+				"pinyin": "Xiān yīzhí wǎng qián zǒu, zài lùkǒu yòu zhuǎn.",
+				"en": "First go straight ahead, and turn right at the intersection.",
+				"es": "Primero sigue recto y gira a la derecha en el cruce.",
+				"syllables": [
+					"xian",
+					"yi",
+					"zhi",
+					"wang",
+					"qian",
+					"zou",
+					"zai",
+					"lu",
+					"kou",
+					"you",
+					"zhuan"
+				],
+				"tones": [1, 1, 2, 3, 2, 3, 4, 4, 3, 4, 3]
+			},
+			{
+				"id": "p11_s3",
+				"hanzi": "你就会看到它在医院旁边，坐车十分钟。",
+				"pinyin": "Nǐ jiù huì kàndào tā zài yīyuàn pángbiān, zuò chē shí fēnzhōng.",
+				"en": "You will see it next to the hospital, ten minutes by ride.",
+				"es": "Lo verás al lado del hospital, a diez minutos en vehículo.",
+				"syllables": [
+					"ni",
+					"jiu",
+					"hui",
+					"kan",
+					"dao",
+					"ta",
+					"zai",
+					"yi",
+					"yuan",
+					"pang",
+					"bian",
+					"zuo",
+					"che",
+					"shi",
+					"fen",
+					"zhong"
+				],
+				"tones": [3, 4, 4, 4, 4, 1, 4, 1, 4, 2, 1, 4, 1, 2, 1, 1]
+			}
+		],
+		"questions": [
+			{
+				"id": "p11_q1",
+				"promptEn": "Which direction do you turn at the intersection?",
+				"promptEs": "¿Hacia qué lado giras en el cruce?",
+				"optionsEn": ["Turn left", "Turn right", "Turn back"],
+				"optionsEs": ["A la izquierda", "A la derecha", "Hacia atrás"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p11_q2",
+				"promptEn": "What building is next to the subway station?",
+				"promptEs": "¿Qué edificio está junto a la estación de metro?",
+				"optionsEn": ["A supermarket", "A hospital", "A school"],
+				"optionsEs": ["Un supermercado", "Un hospital", "Una escuela"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "地",
+				"pinyin": "dì",
+				"en": "Ground",
+				"es": "Suelo"
+			},
+			{
+				"character": "铁",
+				"pinyin": "tiě",
+				"en": "Iron, rail",
+				"es": "Hierro, metro"
+			},
+			{
+				"character": "站",
+				"pinyin": "zhàn",
+				"en": "Station, stand",
+				"es": "Estación"
+			},
+			{
+				"character": "离",
+				"pinyin": "lí",
+				"en": "Distance from",
+				"es": "Distancia desde"
+			},
+			{
+				"character": "这",
+				"pinyin": "zhè",
+				"en": "This",
+				"es": "Este"
+			},
+			{
+				"character": "里",
+				"pinyin": "lǐ",
+				"en": "Inside",
+				"es": "Aquí"
+			},
+			{
+				"character": "不",
+				"pinyin": "bù",
+				"en": "Not",
+				"es": "No"
+			},
+			{
+				"character": "远",
+				"pinyin": "yuǎn",
+				"en": "Far",
+				"es": "Lejos"
+			},
+			{
+				"character": "先",
+				"pinyin": "xiān",
+				"en": "First",
+				"es": "Primero"
+			},
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "直",
+				"pinyin": "zhí",
+				"en": "Straight",
+				"es": "Recto"
+			},
+			{
+				"character": "往",
+				"pinyin": "wǎng",
+				"en": "Toward",
+				"es": "Hacia"
+			},
+			{
+				"character": "前",
+				"pinyin": "qián",
+				"en": "Front",
+				"es": "Adelante"
+			},
+			{
+				"character": "走",
+				"pinyin": "zǒu",
+				"en": "To walk",
+				"es": "Caminar"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En"
+			},
+			{
+				"character": "路",
+				"pinyin": "lù",
+				"en": "Road",
+				"es": "Camino"
+			},
+			{
+				"character": "口",
+				"pinyin": "kǒu",
+				"en": "Opening, crossing",
+				"es": "Boca, cruce"
+			},
+			{
+				"character": "右",
+				"pinyin": "yòu",
+				"en": "Right",
+				"es": "Derecha"
+			},
+			{
+				"character": "转",
+				"pinyin": "zhuǎn",
+				"en": "To turn",
+				"es": "Girar"
+			},
+			{
+				"character": "你",
+				"pinyin": "nǐ",
+				"en": "You",
+				"es": "Tú"
+			},
+			{
+				"character": "就",
+				"pinyin": "jiù",
+				"en": "Right away",
+				"es": "Enseguida"
+			},
+			{
+				"character": "会",
+				"pinyin": "huì",
+				"en": "Meeting / can",
+				"es": "Reunión / saber"
+			},
+			{
+				"character": "看",
+				"pinyin": "kàn",
+				"en": "To see",
+				"es": "Ver"
+			},
+			{
+				"character": "到",
+				"pinyin": "dào",
+				"en": "To arrive / see",
+				"es": "Llegar / ver"
+			},
+			{
+				"character": "它",
+				"pinyin": "tā",
+				"en": "It",
+				"es": "Ello / eso"
+			},
+			{
+				"character": "医",
+				"pinyin": "yī",
+				"en": "Medical",
+				"es": "Médico"
+			},
+			{
+				"character": "院",
+				"pinyin": "yuàn",
+				"en": "Courtyard, hall",
+				"es": "Hospital, patio"
+			},
+			{
+				"character": "旁",
+				"pinyin": "páng",
+				"en": "Side",
+				"es": "Lado"
+			},
+			{
+				"character": "边",
+				"pinyin": "biān",
+				"en": "Edge, side",
+				"es": "Lado"
+			},
+			{
+				"character": "坐",
+				"pinyin": "zuò",
+				"en": "To sit / ride",
+				"es": "Sentarse / ir en"
+			},
+			{
+				"character": "车",
+				"pinyin": "chē",
+				"en": "Vehicle",
+				"es": "Vehículo"
+			},
+			{
+				"character": "十",
+				"pinyin": "shí",
+				"en": "Ten",
+				"es": "Diez"
+			},
+			{
+				"character": "分",
+				"pinyin": "fēn",
+				"en": "Minute",
+				"es": "Minuto"
+			},
+			{
+				"character": "钟",
+				"pinyin": "zhōng",
+				"en": "Clock",
+				"es": "Reloj"
+			}
+		]
+	},
+	{
+		"id": "passage_12",
+		"unitId": "unit_12",
+		"titleHanzi": "去看医生",
+		"titlePinyin": "Qù kàn yīshēng",
+		"titleEn": "Visiting the Doctor",
+		"titleEs": "Ir al Médico",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p12_s1",
+				"hanzi": "我昨天晚上感冒了，头疼，也有点发烧。",
+				"pinyin": "Wǒ zuótiān wǎnshang gǎnmào le, tóuténg, yě yǒudiǎn fā shāo.",
+				"en": "I caught a cold last night, had a headache, and also a slight fever.",
+				"es": "Anoche me resfrié, me dolía la cabeza y tenía un poco de fiebre.",
+				"syllables": [
+					"wo",
+					"zuo",
+					"tian",
+					"wan",
+					"shang",
+					"gan",
+					"mao",
+					"le",
+					"tou",
+					"teng",
+					"ye",
+					"you",
+					"dian",
+					"fa",
+					"shao"
+				],
+				"tones": [3, 2, 1, 3, 0, 3, 4, 0, 2, 2, 3, 3, 3, 1, 1]
+			},
+			{
+				"id": "p12_s2",
+				"hanzi": "今天我去医院，医生检查我的身体。",
+				"pinyin": "Jīntiān wǒ qù yīyuàn, yīshēng jiǎnchá wǒ de shēntǐ.",
+				"en": "Today I went to the hospital, and the doctor examined me.",
+				"es": "Hoy fui al hospital y el médico me examinó.",
+				"syllables": [
+					"jin",
+					"tian",
+					"wo",
+					"qu",
+					"yi",
+					"yuan",
+					"yi",
+					"sheng",
+					"jian",
+					"cha",
+					"wo",
+					"de",
+					"shen",
+					"ti"
+				],
+				"tones": [1, 1, 3, 4, 1, 4, 1, 1, 3, 2, 3, 0, 1, 3]
+			},
+			{
+				"id": "p12_s3",
+				"hanzi": "医生让我按时吃药，多喝水，早点睡觉。",
+				"pinyin": "Yīshēng ràng wǒ ànshí chī yào, duō hē shuǐ, zǎodiǎn shuìjiào.",
+				"en": "The doctor told me to take medicine on time, drink water, and sleep early.",
+				"es": "El médico me indicó tomar medicina a tiempo, beber agua y dormir temprano.",
+				"syllables": [
+					"yi",
+					"sheng",
+					"rang",
+					"wo",
+					"an",
+					"shi",
+					"chi",
+					"yao",
+					"duo",
+					"he",
+					"shui",
+					"zao",
+					"dian",
+					"shui",
+					"jiao"
+				],
+				"tones": [1, 1, 4, 3, 4, 2, 1, 4, 1, 1, 3, 3, 3, 4, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p12_q1",
+				"promptEn": "When did the speaker catch a cold?",
+				"promptEs": "¿Cuándo se resfrió la persona?",
+				"optionsEn": ["Last night", "Last week", "Tomorrow"],
+				"optionsEs": ["Anoche", "La semana pasada", "Mañana"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p12_q2",
+				"promptEn": "What advice did the doctor give?",
+				"promptEs": "¿Qué consejo dio el médico?",
+				"optionsEn": [
+					"Work late",
+					"Take medicine on time and drink water",
+					"Take a train"
+				],
+				"optionsEs": [
+					"Trabajar tarde",
+					"Tomar medicina a tiempo y beber agua",
+					"Tomar un tren"
+				],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "昨",
+				"pinyin": "zuó",
+				"en": "Yesterday",
+				"es": "Ayer"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "晚",
+				"pinyin": "wǎn",
+				"en": "Evening",
+				"es": "Noche"
+			},
+			{
+				"character": "上",
+				"pinyin": "shàng",
+				"en": "Upper / last",
+				"es": "Arriba / pasado"
+			},
+			{
+				"character": "感",
+				"pinyin": "gǎn",
+				"en": "To feel",
+				"es": "Sentir"
+			},
+			{
+				"character": "冒",
+				"pinyin": "mào",
+				"en": "Catch (cold)",
+				"es": "Resfriarse"
+			},
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completion particle",
+				"es": "Partícula de cambio"
+			},
+			{
+				"character": "头",
+				"pinyin": "tóu",
+				"en": "Head",
+				"es": "Cabeza"
+			},
+			{
+				"character": "疼",
+				"pinyin": "téng",
+				"en": "Ache",
+				"es": "Doler"
+			},
+			{
+				"character": "也",
+				"pinyin": "yě",
+				"en": "Also",
+				"es": "También"
+			},
+			{
+				"character": "有",
+				"pinyin": "yǒu",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"character": "点",
+				"pinyin": "diǎn",
+				"en": "A little",
+				"es": "Un poco"
+			},
+			{
+				"character": "发",
+				"pinyin": "fā",
+				"en": "Emit",
+				"es": "Tener (fiebre)"
+			},
+			{
+				"character": "烧",
+				"pinyin": "shāo",
+				"en": "Burn / fever",
+				"es": "Arder / fiebre"
+			},
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "医",
+				"pinyin": "yī",
+				"en": "Medical",
+				"es": "Médico"
+			},
+			{
+				"character": "院",
+				"pinyin": "yuàn",
+				"en": "Courtyard, hall",
+				"es": "Hospital, patio"
+			},
+			{
+				"character": "生",
+				"pinyin": "shēng",
+				"en": "Arise",
+				"es": "Nacer"
+			},
+			{
+				"character": "检",
+				"pinyin": "jiǎn",
+				"en": "Inspect",
+				"es": "Examinar"
+			},
+			{
+				"character": "查",
+				"pinyin": "chá",
+				"en": "Check",
+				"es": "Revisar"
+			},
+			{
+				"character": "的",
+				"pinyin": "de",
+				"en": "Possessive particle",
+				"es": "Partícula posesiva"
+			},
+			{
+				"character": "身",
+				"pinyin": "shēn",
+				"en": "Body",
+				"es": "Cuerpo"
+			},
+			{
+				"character": "体",
+				"pinyin": "tǐ",
+				"en": "Body",
+				"es": "Cuerpo"
+			},
+			{
+				"character": "让",
+				"pinyin": "ràng",
+				"en": "To tell / let",
+				"es": "Pedir / dejar"
+			},
+			{
+				"character": "按",
+				"pinyin": "àn",
+				"en": "According to",
+				"es": "Según"
+			},
+			{
+				"character": "时",
+				"pinyin": "shí",
+				"en": "Time",
+				"es": "Tiempo"
+			},
+			{
+				"character": "吃",
+				"pinyin": "chī",
+				"en": "To eat / take",
+				"es": "Comer / tomar"
+			},
+			{
+				"character": "药",
+				"pinyin": "yào",
+				"en": "Medicine",
+				"es": "Medicina"
+			},
+			{
+				"character": "多",
+				"pinyin": "duō",
+				"en": "Much, more",
+				"es": "Mucho, más"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "水",
+				"pinyin": "shuǐ",
+				"en": "Water",
+				"es": "Agua"
+			},
+			{
+				"character": "早",
+				"pinyin": "zǎo",
+				"en": "Early",
+				"es": "Temprano"
+			},
+			{
+				"character": "睡",
+				"pinyin": "shuì",
+				"en": "To sleep",
+				"es": "Dormir"
+			},
+			{
+				"character": "觉",
+				"pinyin": "jiào",
+				"en": "Sleep",
+				"es": "Sueño"
+			}
+		]
+	},
+	{
+		"id": "passage_13",
+		"unitId": "unit_13",
+		"titleHanzi": "忙碌的星期五",
+		"titlePinyin": "Mánglù de Xīngqīwǔ",
+		"titleEn": "A Busy Friday",
+		"titleEs": "Un Viernes Ocupado",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p13_s1",
+				"hanzi": "今天下午办公室有一个会议。",
+				"pinyin": "Jīntiān xiàwǔ bàngōngshì yǒu yī gè huìyì.",
+				"en": "This afternoon the office has a meeting.",
+				"es": "Esta tarde hay una reunión en la oficina.",
+				"syllables": [
+					"jin",
+					"tian",
+					"xia",
+					"wu",
+					"ban",
+					"gong",
+					"shi",
+					"you",
+					"yi",
+					"ge",
+					"hui",
+					"yi"
+				],
+				"tones": [1, 1, 4, 3, 4, 1, 4, 3, 1, 0, 4, 4]
+			},
+			{
+				"id": "p13_s2",
+				"hanzi": "同事帮我一起准备资料。",
+				"pinyin": "Tóngshì bāng wǒ yīqǐ zhǔnbèi zīliào.",
+				"en": "A colleague helps me prepare the materials together.",
+				"es": "Un colega me ayuda a preparar los materiales juntos.",
+				"syllables": [
+					"tong",
+					"shi",
+					"bang",
+					"wo",
+					"yi",
+					"qi",
+					"zhun",
+					"bei",
+					"zi",
+					"liao"
+				],
+				"tones": [2, 4, 1, 3, 1, 3, 3, 4, 1, 4]
+			},
+			{
+				"id": "p13_s3",
+				"hanzi": "工作之后我还要复习汉语，准备明天考试。",
+				"pinyin": "Gōngzuò zhīhòu wǒ hái yào fùxí Hànyǔ, zhǔnbèi míngtiān kǎoshì.",
+				"en": "After work I also review Chinese to prepare for tomorrow's exam.",
+				"es": "Después del trabajo también repaso chino para preparar el examen de mañana.",
+				"syllables": [
+					"gong",
+					"zuo",
+					"zhi",
+					"hou",
+					"wo",
+					"hai",
+					"yao",
+					"fu",
+					"xi",
+					"han",
+					"yu",
+					"zhun",
+					"bei",
+					"ming",
+					"tian",
+					"kao",
+					"shi"
+				],
+				"tones": [1, 4, 1, 4, 3, 2, 4, 4, 2, 4, 3, 3, 4, 2, 1, 3, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p13_q1",
+				"promptEn": "Who helps prepare the materials?",
+				"promptEs": "¿Quién ayuda a preparar los materiales?",
+				"optionsEn": ["A doctor", "A colleague", "A younger brother"],
+				"optionsEs": ["Un médico", "Un colega", "Un hermano menor"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p13_q2",
+				"promptEn": "What does the speaker study after work?",
+				"promptEs": "¿Qué estudia después del trabajo?",
+				"optionsEn": ["Music", "Chinese for tomorrow's exam", "Painting"],
+				"optionsEs": ["Música", "Chino para el examen de mañana", "Pintura"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "下",
+				"pinyin": "xià",
+				"en": "Lower / afternoon",
+				"es": "Abajo / tarde"
+			},
+			{
+				"character": "午",
+				"pinyin": "wǔ",
+				"en": "Noon",
+				"es": "Mediodía"
+			},
+			{
+				"character": "办",
+				"pinyin": "bàn",
+				"en": "Handle, office",
+				"es": "Gestionar, oficina"
+			},
+			{
+				"character": "公",
+				"pinyin": "gōng",
+				"en": "Public",
+				"es": "Público"
+			},
+			{
+				"character": "室",
+				"pinyin": "shì",
+				"en": "Room",
+				"es": "Sala"
+			},
+			{
+				"character": "有",
+				"pinyin": "yǒu",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"character": "一",
+				"pinyin": "yī",
+				"en": "One",
+				"es": "Uno"
+			},
+			{
+				"character": "个",
+				"pinyin": "gè",
+				"en": "General measure word",
+				"es": "Clasificador general"
+			},
+			{
+				"character": "会",
+				"pinyin": "huì",
+				"en": "Meeting / can",
+				"es": "Reunión / saber"
+			},
+			{
+				"character": "议",
+				"pinyin": "yì",
+				"en": "Discuss",
+				"es": "Reunión, discutir"
+			},
+			{
+				"character": "同",
+				"pinyin": "tóng",
+				"en": "Same",
+				"es": "Mismo"
+			},
+			{
+				"character": "事",
+				"pinyin": "shì",
+				"en": "Matter, work",
+				"es": "Asunto, trabajo"
+			},
+			{
+				"character": "帮",
+				"pinyin": "bāng",
+				"en": "To help",
+				"es": "Ayudar"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "起",
+				"pinyin": "qǐ",
+				"en": "Rise",
+				"es": "Levantarse"
+			},
+			{
+				"character": "准",
+				"pinyin": "zhǔn",
+				"en": "Prepare",
+				"es": "Preparar"
+			},
+			{
+				"character": "备",
+				"pinyin": "bèi",
+				"en": "Ready",
+				"es": "Preparar"
+			},
+			{
+				"character": "资",
+				"pinyin": "zī",
+				"en": "Resource",
+				"es": "Material"
+			},
+			{
+				"character": "料",
+				"pinyin": "liào",
+				"en": "Material",
+				"es": "Material"
+			},
+			{
+				"character": "工",
+				"pinyin": "gōng",
+				"en": "Work",
+				"es": "Trabajo"
+			},
+			{
+				"character": "作",
+				"pinyin": "zuò",
+				"en": "Work",
+				"es": "Trabajo"
+			},
+			{
+				"character": "之",
+				"pinyin": "zhī",
+				"en": "Before / of",
+				"es": "Antes / de"
+			},
+			{
+				"character": "后",
+				"pinyin": "hòu",
+				"en": "After",
+				"es": "Después"
+			},
+			{
+				"character": "还",
+				"pinyin": "hái",
+				"en": "Still, also",
+				"es": "Además, todavía"
+			},
+			{
+				"character": "要",
+				"pinyin": "yào",
+				"en": "Want",
+				"es": "Querer"
+			},
+			{
+				"character": "复",
+				"pinyin": "fù",
+				"en": "Review",
+				"es": "Repasar"
+			},
+			{
+				"character": "习",
+				"pinyin": "xí",
+				"en": "Practice",
+				"es": "Practicar"
+			},
+			{
+				"character": "汉",
+				"pinyin": "hàn",
+				"en": "Han Chinese",
+				"es": "Chino"
+			},
+			{
+				"character": "语",
+				"pinyin": "yǔ",
+				"en": "Language",
+				"es": "Idioma"
+			},
+			{
+				"character": "明",
+				"pinyin": "míng",
+				"en": "Bright",
+				"es": "Brillante"
+			},
+			{
+				"character": "考",
+				"pinyin": "kǎo",
+				"en": "Test",
+				"es": "Examen"
+			},
+			{
+				"character": "试",
+				"pinyin": "shì",
+				"en": "Try, exam",
+				"es": "Examen"
+			}
+		]
+	},
+	{
+		"id": "passage_14",
+		"unitId": "unit_14",
+		"titleHanzi": "张明的爱好",
+		"titlePinyin": "Zhāng Míng de àihào",
+		"titleEn": "Zhang Ming's Hobbies",
+		"titleEs": "Los Pasatiempos de Zhang Ming",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p14_s1",
+				"hanzi": "张明的爱好很多，他喜欢听音乐和画画。",
+				"pinyin": "Zhāng Míng de àihào hěn duō, tā xǐhuan tīng yīnyuè hé huàhuà.",
+				"en": "Zhang Ming has many hobbies; he likes listening to music and painting.",
+				"es": "Zhang Ming tiene muchas aficiones; le gusta escuchar música y pintar.",
+				"syllables": [
+					"zhang",
+					"ming",
+					"de",
+					"ai",
+					"hao",
+					"hen",
+					"duo",
+					"ta",
+					"xi",
+					"huan",
+					"ting",
+					"yin",
+					"yue",
+					"he",
+					"hua",
+					"hua"
+				],
+				"tones": [1, 2, 0, 4, 4, 3, 1, 1, 3, 0, 1, 1, 4, 2, 4, 4]
+			},
+			{
+				"id": "p14_s2",
+				"hanzi": "他经常用手机在公园照相。",
+				"pinyin": "Tā jīngcháng yòng shǒujī zài gōngyuán zhàoxiàng.",
+				"en": "He often uses his phone to take photos in the park.",
+				"es": "A menudo usa su teléfono para tomar fotos en el parque.",
+				"syllables": [
+					"ta",
+					"jing",
+					"chang",
+					"yong",
+					"shou",
+					"ji",
+					"zai",
+					"gong",
+					"yuan",
+					"zhao",
+					"xiang"
+				],
+				"tones": [1, 1, 2, 4, 3, 1, 4, 1, 2, 4, 4]
+			},
+			{
+				"id": "p14_s3",
+				"hanzi": "周末他还去游泳，有时看足球比赛。",
+				"pinyin": "Zhōumò tā hái qù yóuyǒng, yǒushí kàn zúqiú bǐsài.",
+				"en": "On weekends he also swims and sometimes watches soccer matches.",
+				"es": "Los fines de semana también va a nadar y a veces ve partidos de fútbol.",
+				"syllables": [
+					"zhou",
+					"mo",
+					"ta",
+					"hai",
+					"qu",
+					"you",
+					"yong",
+					"you",
+					"shi",
+					"kan",
+					"zu",
+					"qiu",
+					"bi",
+					"sai"
+				],
+				"tones": [1, 4, 1, 2, 4, 2, 3, 3, 2, 4, 2, 2, 3, 4]
+			}
+		],
+		"questions": [
+			{
+				"id": "p14_q1",
+				"promptEn": "What does Zhang Ming use to take photos?",
+				"promptEs": "¿Qué usa Zhang Ming para tomar fotos?",
+				"optionsEn": ["A mobile phone", "A computer", "A book"],
+				"optionsEs": ["Un teléfono móvil", "Una computadora", "Un libro"],
+				"correctIndex": 0
+			},
+			{
+				"id": "p14_q2",
+				"promptEn": "What sports match does he sometimes watch?",
+				"promptEs": "¿Qué partido deportivo ve a veces?",
+				"optionsEn": ["Basketball", "Soccer", "Tennis"],
+				"optionsEs": ["Baloncesto", "Fútbol", "Tenis"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "张",
+				"pinyin": "zhāng",
+				"en": "Zhang (surname)",
+				"es": "Zhang (apellido)"
+			},
+			{
+				"character": "明",
+				"pinyin": "míng",
+				"en": "Bright",
+				"es": "Brillante"
+			},
+			{
+				"character": "的",
+				"pinyin": "de",
+				"en": "Possessive particle",
+				"es": "Partícula posesiva"
+			},
+			{
+				"character": "爱",
+				"pinyin": "ài",
+				"en": "Love, hobby",
+				"es": "Amar, afición"
+			},
+			{
+				"character": "好",
+				"pinyin": "hǎo",
+				"en": "Well",
+				"es": "Bien"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "多",
+				"pinyin": "duō",
+				"en": "Much, more",
+				"es": "Mucho, más"
+			},
+			{
+				"character": "他",
+				"pinyin": "tā",
+				"en": "He",
+				"es": "Él"
+			},
+			{
+				"character": "喜",
+				"pinyin": "xǐ",
+				"en": "Happy / like",
+				"es": "Gustar"
+			},
+			{
+				"character": "欢",
+				"pinyin": "huān",
+				"en": "Joyous / like",
+				"es": "Gustar"
+			},
+			{
+				"character": "听",
+				"pinyin": "tīng",
+				"en": "To listen",
+				"es": "Escuchar"
+			},
+			{
+				"character": "音",
+				"pinyin": "yīn",
+				"en": "Sound",
+				"es": "Sonido"
+			},
+			{
+				"character": "乐",
+				"pinyin": "yuè",
+				"en": "Music",
+				"es": "Música"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And",
+				"es": "Y"
+			},
+			{
+				"character": "画",
+				"pinyin": "huà",
+				"en": "Paint, picture",
+				"es": "Pintar, dibujo"
+			},
+			{
+				"character": "经",
+				"pinyin": "jīng",
+				"en": "Often",
+				"es": "A menudo"
+			},
+			{
+				"character": "常",
+				"pinyin": "cháng",
+				"en": "Often",
+				"es": "Frecuente"
+			},
+			{
+				"character": "用",
+				"pinyin": "yòng",
+				"en": "To use",
+				"es": "Usar"
+			},
+			{
+				"character": "手",
+				"pinyin": "shǒu",
+				"en": "Hand",
+				"es": "Mano"
+			},
+			{
+				"character": "机",
+				"pinyin": "jī",
+				"en": "Machine",
+				"es": "Teléfono, máquina"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En"
+			},
+			{
+				"character": "公",
+				"pinyin": "gōng",
+				"en": "Public",
+				"es": "Público"
+			},
+			{
+				"character": "园",
+				"pinyin": "yuán",
+				"en": "Park, garden",
+				"es": "Parque, jardín"
+			},
+			{
+				"character": "照",
+				"pinyin": "zhào",
+				"en": "Take photo",
+				"es": "Fotografiar"
+			},
+			{
+				"character": "相",
+				"pinyin": "xiàng",
+				"en": "Photo",
+				"es": "Foto"
+			},
+			{
+				"character": "周",
+				"pinyin": "zhōu",
+				"en": "Week",
+				"es": "Semana"
+			},
+			{
+				"character": "末",
+				"pinyin": "mò",
+				"en": "End",
+				"es": "Fin"
+			},
+			{
+				"character": "还",
+				"pinyin": "hái",
+				"en": "Still, also",
+				"es": "Además, todavía"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "游",
+				"pinyin": "yóu",
+				"en": "Swim",
+				"es": "Nadar"
+			},
+			{
+				"character": "泳",
+				"pinyin": "yǒng",
+				"en": "Swim",
+				"es": "Nadar"
+			},
+			{
+				"character": "有",
+				"pinyin": "yǒu",
+				"en": "To have",
+				"es": "Tener"
+			},
+			{
+				"character": "时",
+				"pinyin": "shí",
+				"en": "Time",
+				"es": "Tiempo"
+			},
+			{
+				"character": "看",
+				"pinyin": "kàn",
+				"en": "To see",
+				"es": "Ver"
+			},
+			{
+				"character": "足",
+				"pinyin": "zú",
+				"en": "Foot, soccer",
+				"es": "Pie, fútbol"
+			},
+			{
+				"character": "球",
+				"pinyin": "qiú",
+				"en": "Ball",
+				"es": "Pelota"
+			},
+			{
+				"character": "比",
+				"pinyin": "bǐ",
+				"en": "Than",
+				"es": "Que (comparación)"
+			},
+			{
+				"character": "赛",
+				"pinyin": "sài",
+				"en": "Match, race",
+				"es": "Partido"
+			}
+		]
+	},
+	{
+		"id": "passage_15",
+		"unitId": "unit_15",
+		"titleHanzi": "我的汉语进步了",
+		"titlePinyin": "Wǒ de Hànyǔ jìnbù le",
+		"titleEn": "My Chinese Has Improved",
+		"titleEs": "Mi Chino Ha Mejorado",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p15_s1",
+				"hanzi": "今天比昨天更暖和，我在家里正写汉字。",
+				"pinyin": "Jīntiān bǐ zuótiān gèng nuǎnhuo, wǒ zài jiālǐ zhèng xiě Hànzì.",
+				"en": "Today is warmer than yesterday, and I am writing Hanzi at home.",
+				"es": "Hoy hace más calor que ayer y estoy escribiendo hanzi en casa.",
+				"syllables": [
+					"jin",
+					"tian",
+					"bi",
+					"zuo",
+					"tian",
+					"geng",
+					"nuan",
+					"huo",
+					"wo",
+					"zai",
+					"jia",
+					"li",
+					"zheng",
+					"xie",
+					"han",
+					"zi"
+				],
+				"tones": [1, 1, 3, 2, 1, 4, 3, 0, 3, 4, 1, 3, 4, 3, 4, 4]
+			},
+			{
+				"id": "p15_s2",
+				"hanzi": "我已经来过北京两次了。",
+				"pinyin": "Wǒ yǐjīng lái guò Běijīng liǎng cì le.",
+				"en": "I have already visited Beijing twice.",
+				"es": "Ya he venido a Pekín dos veces.",
+				"syllables": [
+					"wo",
+					"yi",
+					"jing",
+					"lai",
+					"guo",
+					"bei",
+					"jing",
+					"liang",
+					"ci",
+					"le"
+				],
+				"tones": [3, 3, 1, 2, 4, 3, 1, 3, 4, 0]
+			},
+			{
+				"id": "p15_s3",
+				"hanzi": "这里的老师教得真清楚，我的成绩很好。",
+				"pinyin": "Zhèlǐ de lǎoshī jiāo de zhēn qīngchu, wǒ de chéngjì hěn hǎo.",
+				"en": "The teacher here teaches so clearly, and my grades are very good.",
+				"es": "El profesor aquí enseña muy claro y mis calificaciones son muy buenas.",
+				"syllables": [
+					"zhe",
+					"li",
+					"de",
+					"lao",
+					"shi",
+					"jiao",
+					"de",
+					"zhen",
+					"qing",
+					"chu",
+					"wo",
+					"de",
+					"cheng",
+					"ji",
+					"hen",
+					"hao"
+				],
+				"tones": [4, 3, 0, 3, 1, 1, 0, 1, 1, 3, 3, 0, 2, 4, 3, 3]
+			}
+		],
+		"questions": [
+			{
+				"id": "p15_q1",
+				"promptEn": "How many times has the speaker been to Beijing?",
+				"promptEs": "¿Cuántas veces ha estado la persona en Pekín?",
+				"optionsEn": ["Once", "Twice", "Three times"],
+				"optionsEs": ["Una vez", "Dos veces", "Tres veces"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p15_q2",
+				"promptEn": "How does the teacher teach?",
+				"promptEs": "¿Cómo enseña el profesor?",
+				"optionsEn": ["Very clearly", "Too fast", "Quietly"],
+				"optionsEs": ["Muy claro", "Muy rápido", "En voz baja"],
+				"correctIndex": 0
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "今",
+				"pinyin": "jīn",
+				"en": "Today",
+				"es": "Hoy"
+			},
+			{
+				"character": "天",
+				"pinyin": "tiān",
+				"en": "Day, sky",
+				"es": "Día, cielo"
+			},
+			{
+				"character": "比",
+				"pinyin": "bǐ",
+				"en": "Than",
+				"es": "Que (comparación)"
+			},
+			{
+				"character": "昨",
+				"pinyin": "zuó",
+				"en": "Yesterday",
+				"es": "Ayer"
+			},
+			{
+				"character": "更",
+				"pinyin": "gèng",
+				"en": "Even more",
+				"es": "Aún más"
+			},
+			{
+				"character": "暖",
+				"pinyin": "nuǎn",
+				"en": "Warm",
+				"es": "Cálido"
+			},
+			{
+				"character": "和",
+				"pinyin": "hé",
+				"en": "And",
+				"es": "Y"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "在",
+				"pinyin": "zài",
+				"en": "At, in",
+				"es": "En"
+			},
+			{
+				"character": "家",
+				"pinyin": "jiā",
+				"en": "Home",
+				"es": "Casa"
+			},
+			{
+				"character": "里",
+				"pinyin": "lǐ",
+				"en": "Inside",
+				"es": "Aquí"
+			},
+			{
+				"character": "正",
+				"pinyin": "zhèng",
+				"en": "In progress",
+				"es": "En curso"
+			},
+			{
+				"character": "写",
+				"pinyin": "xiě",
+				"en": "To write",
+				"es": "Escribir"
+			},
+			{
+				"character": "汉",
+				"pinyin": "hàn",
+				"en": "Han Chinese",
+				"es": "Chino"
+			},
+			{
+				"character": "字",
+				"pinyin": "zì",
+				"en": "Character",
+				"es": "Carácter"
+			},
+			{
+				"character": "已",
+				"pinyin": "yǐ",
+				"en": "Already",
+				"es": "Ya"
+			},
+			{
+				"character": "经",
+				"pinyin": "jīng",
+				"en": "Often",
+				"es": "A menudo"
+			},
+			{
+				"character": "来",
+				"pinyin": "lái",
+				"en": "Come",
+				"es": "Venir"
+			},
+			{
+				"character": "过",
+				"pinyin": "guò",
+				"en": "Past experience",
+				"es": "Experiencia pasada"
+			},
+			{
+				"character": "北",
+				"pinyin": "běi",
+				"en": "North",
+				"es": "Norte"
+			},
+			{
+				"character": "京",
+				"pinyin": "jīng",
+				"en": "Capital",
+				"es": "Capital"
+			},
+			{
+				"character": "两",
+				"pinyin": "liǎng",
+				"en": "Two",
+				"es": "Dos"
+			},
+			{
+				"character": "次",
+				"pinyin": "cì",
+				"en": "Times",
+				"es": "Veces"
+			},
+			{
+				"character": "了",
+				"pinyin": "le",
+				"en": "Completion particle",
+				"es": "Partícula de cambio"
+			},
+			{
+				"character": "这",
+				"pinyin": "zhè",
+				"en": "This",
+				"es": "Este"
+			},
+			{
+				"character": "的",
+				"pinyin": "de",
+				"en": "Possessive particle",
+				"es": "Partícula posesiva"
+			},
+			{
+				"character": "老",
+				"pinyin": "lǎo",
+				"en": "Old, teacher",
+				"es": "Profesor"
+			},
+			{
+				"character": "师",
+				"pinyin": "shī",
+				"en": "Teacher",
+				"es": "Maestro"
+			},
+			{
+				"character": "教",
+				"pinyin": "jiāo",
+				"en": "To teach",
+				"es": "Enseñar"
+			},
+			{
+				"character": "得",
+				"pinyin": "de",
+				"en": "Structural particle",
+				"es": "Partícula de grado"
+			},
+			{
+				"character": "真",
+				"pinyin": "zhēn",
+				"en": "Really",
+				"es": "Realmente"
+			},
+			{
+				"character": "清",
+				"pinyin": "qīng",
+				"en": "Clear",
+				"es": "Claro"
+			},
+			{
+				"character": "楚",
+				"pinyin": "chu",
+				"en": "Clear",
+				"es": "Claro"
+			},
+			{
+				"character": "成",
+				"pinyin": "chéng",
+				"en": "Result",
+				"es": "Resultado"
+			},
+			{
+				"character": "绩",
+				"pinyin": "jì",
+				"en": "Grade",
+				"es": "Nota"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "好",
+				"pinyin": "hǎo",
+				"en": "Well",
+				"es": "Bien"
+			}
+		]
+	},
+	{
+		"id": "passage_16",
+		"unitId": "unit_16",
+		"titleHanzi": "虽然刮风，还是出门",
+		"titlePinyin": "Suīrán guā fēng, háishi chūmén",
+		"titleEn": "Going Out Despite the Wind",
+		"titleEs": "Salir Aunque Haga Viento",
+		"level": "HSK 2",
+		"sentences": [
+			{
+				"id": "p16_s1",
+				"hanzi": "虽然外面刮风，但是我们还是想出门。",
+				"pinyin": "Suīrán wàimiàn guā fēng, dànshì wǒmen háishi xiǎng chūmén.",
+				"en": "Although it is windy outside, we still want to go out.",
+				"es": "Aunque hace viento afuera, igualmente queremos salir.",
+				"syllables": [
+					"sui",
+					"ran",
+					"wai",
+					"mian",
+					"gua",
+					"feng",
+					"dan",
+					"shi",
+					"wo",
+					"men",
+					"hai",
+					"shi",
+					"xiang",
+					"chu",
+					"men"
+				],
+				"tones": [1, 2, 4, 4, 1, 1, 4, 4, 3, 0, 2, 4, 3, 1, 2]
+			},
+			{
+				"id": "p16_s2",
+				"hanzi": "我们先把门关好，再洗手、穿好衣服出去。",
+				"pinyin": "Wǒmen xiān bǎ mén guān hǎo, zài xǐ shǒu, chuān hǎo yīfu chūqù.",
+				"en": "First we close the door well, then wash hands, put on clothes, and go out.",
+				"es": "Primero cerramos bien la puerta, luego nos lavamos las manos, nos vestimos y salimos.",
+				"syllables": [
+					"wo",
+					"men",
+					"xian",
+					"ba",
+					"men",
+					"guan",
+					"hao",
+					"zai",
+					"xi",
+					"shou",
+					"chuan",
+					"hao",
+					"yi",
+					"fu",
+					"chu",
+					"qu"
+				],
+				"tones": [3, 0, 1, 3, 2, 1, 3, 4, 3, 3, 1, 3, 1, 0, 1, 4]
+			},
+			{
+				"id": "p16_s3",
+				"hanzi": "朋友问我想喝咖啡还是喝热茶，我们都很开心。",
+				"pinyin": "Péngyou wèn wǒ xiǎng hē kāfēi háishi hē rè chá, wǒmen dōu hěn kāixīn.",
+				"en": "My friend asked whether I wanted coffee or hot tea, and we are all very happy.",
+				"es": "Mi amigo preguntó si quería café o té caliente, y todos estamos muy contentos.",
+				"syllables": [
+					"peng",
+					"you",
+					"wen",
+					"wo",
+					"xiang",
+					"he",
+					"ka",
+					"fei",
+					"hai",
+					"shi",
+					"he",
+					"re",
+					"cha",
+					"wo",
+					"men",
+					"dou",
+					"hen",
+					"kai",
+					"xin"
+				],
+				"tones": [2, 0, 4, 3, 3, 1, 1, 1, 2, 4, 1, 4, 2, 3, 0, 1, 3, 1, 1]
+			}
+		],
+		"questions": [
+			{
+				"id": "p16_q1",
+				"promptEn": "What is the weather like outside?",
+				"promptEs": "¿Cómo está el clima afuera?",
+				"optionsEn": ["Snowing", "Windy", "Sunny"],
+				"optionsEs": ["Nevando", "Hace viento", "Soleado"],
+				"correctIndex": 1
+			},
+			{
+				"id": "p16_q2",
+				"promptEn": "What drink choices does the friend offer?",
+				"promptEs": "¿Qué bebidas ofrece el amigo?",
+				"optionsEn": ["Water or milk", "Coffee or hot tea", "Juice or soda"],
+				"optionsEs": ["Agua o leche", "Café o té caliente", "Jugo o refresco"],
+				"correctIndex": 1
+			}
+		],
+		"vocabulary": [
+			{
+				"character": "虽",
+				"pinyin": "suī",
+				"en": "Although",
+				"es": "Aunque"
+			},
+			{
+				"character": "然",
+				"pinyin": "rán",
+				"en": "So",
+				"es": "Así"
+			},
+			{
+				"character": "外",
+				"pinyin": "wài",
+				"en": "Outside",
+				"es": "Afuera"
+			},
+			{
+				"character": "面",
+				"pinyin": "miàn",
+				"en": "Side",
+				"es": "Lado"
+			},
+			{
+				"character": "刮",
+				"pinyin": "guā",
+				"en": "To blow (wind)",
+				"es": "Soplar (viento)"
+			},
+			{
+				"character": "风",
+				"pinyin": "fēng",
+				"en": "Wind",
+				"es": "Viento"
+			},
+			{
+				"character": "但",
+				"pinyin": "dàn",
+				"en": "But",
+				"es": "Pero"
+			},
+			{
+				"character": "是",
+				"pinyin": "shì",
+				"en": "To be",
+				"es": "Ser"
+			},
+			{
+				"character": "我",
+				"pinyin": "wǒ",
+				"en": "I, me",
+				"es": "Yo"
+			},
+			{
+				"character": "们",
+				"pinyin": "men",
+				"en": "Plural suffix",
+				"es": "Sufijo plural"
+			},
+			{
+				"character": "还",
+				"pinyin": "hái",
+				"en": "Still, also",
+				"es": "Además, todavía"
+			},
+			{
+				"character": "想",
+				"pinyin": "xiǎng",
+				"en": "Want to",
+				"es": "Querer"
+			},
+			{
+				"character": "出",
+				"pinyin": "chū",
+				"en": "Go out",
+				"es": "Salir"
+			},
+			{
+				"character": "门",
+				"pinyin": "mén",
+				"en": "Door",
+				"es": "Puerta"
+			},
+			{
+				"character": "先",
+				"pinyin": "xiān",
+				"en": "First",
+				"es": "Primero"
+			},
+			{
+				"character": "把",
+				"pinyin": "bǎ",
+				"en": "Object marker",
+				"es": "Marcador objeto"
+			},
+			{
+				"character": "关",
+				"pinyin": "guān",
+				"en": "To close",
+				"es": "Cerrar"
+			},
+			{
+				"character": "好",
+				"pinyin": "hǎo",
+				"en": "Well",
+				"es": "Bien"
+			},
+			{
+				"character": "再",
+				"pinyin": "zài",
+				"en": "Then",
+				"es": "Luego"
+			},
+			{
+				"character": "洗",
+				"pinyin": "xǐ",
+				"en": "To wash",
+				"es": "Lavar"
+			},
+			{
+				"character": "手",
+				"pinyin": "shǒu",
+				"en": "Hand",
+				"es": "Mano"
+			},
+			{
+				"character": "穿",
+				"pinyin": "chuān",
+				"en": "To wear",
+				"es": "Ponerse"
+			},
+			{
+				"character": "衣",
+				"pinyin": "yī",
+				"en": "Clothes",
+				"es": "Ropa"
+			},
+			{
+				"character": "服",
+				"pinyin": "fu",
+				"en": "Garment",
+				"es": "Ropa"
+			},
+			{
+				"character": "去",
+				"pinyin": "qù",
+				"en": "To go",
+				"es": "Ir"
+			},
+			{
+				"character": "朋",
+				"pinyin": "péng",
+				"en": "Friend",
+				"es": "Amigo"
+			},
+			{
+				"character": "友",
+				"pinyin": "yǒu",
+				"en": "Friend",
+				"es": "Amigo"
+			},
+			{
+				"character": "问",
+				"pinyin": "wèn",
+				"en": "To ask",
+				"es": "Preguntar"
+			},
+			{
+				"character": "喝",
+				"pinyin": "hē",
+				"en": "To drink",
+				"es": "Beber"
+			},
+			{
+				"character": "咖",
+				"pinyin": "kā",
+				"en": "Coffee",
+				"es": "Café"
+			},
+			{
+				"character": "啡",
+				"pinyin": "fēi",
+				"en": "Coffee",
+				"es": "Café"
+			},
+			{
+				"character": "热",
+				"pinyin": "rè",
+				"en": "Hot",
+				"es": "Caliente"
+			},
+			{
+				"character": "茶",
+				"pinyin": "chá",
+				"en": "Tea",
+				"es": "Té"
+			},
+			{
+				"character": "都",
+				"pinyin": "dōu",
+				"en": "All",
+				"es": "Todos"
+			},
+			{
+				"character": "很",
+				"pinyin": "hěn",
+				"en": "Very",
+				"es": "Muy"
+			},
+			{
+				"character": "开",
+				"pinyin": "kāi",
+				"en": "Open, turn on",
+				"es": "Abrir"
+			},
+			{
+				"character": "心",
+				"pinyin": "xīn",
+				"en": "Heart",
+				"es": "Corazón"
 			}
 		]
 	}

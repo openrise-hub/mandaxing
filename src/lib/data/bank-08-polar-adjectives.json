@@ -11,7 +11,10 @@
 			{
 				"character": "好",
 				"radical": "女",
-				"radicalMeaning": { "en": "woman", "es": "mujer" },
+				"radicalMeaning": {
+					"en": "woman",
+					"es": "mujer"
+				},
 				"phonetic": "子",
 				"phoneticHint": "zǐ"
 			}
@@ -29,7 +32,10 @@
 			{
 				"character": "大",
 				"radical": "大",
-				"radicalMeaning": { "en": "big", "es": "grande" },
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -47,7 +53,10 @@
 			{
 				"character": "小",
 				"radical": "小",
-				"radicalMeaning": { "en": "small", "es": "pequeño" },
+				"radicalMeaning": {
+					"en": "small",
+					"es": "pequeño"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -65,7 +74,10 @@
 			{
 				"character": "贵",
 				"radical": "贝",
-				"radicalMeaning": { "en": "cowrie shell/money", "es": "concha/dinero" },
+				"radicalMeaning": {
+					"en": "cowrie shell/money",
+					"es": "concha/dinero"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -83,7 +95,10 @@
 			{
 				"character": "热",
 				"radical": "灬",
-				"radicalMeaning": { "en": "fire", "es": "fuego" },
+				"radicalMeaning": {
+					"en": "fire",
+					"es": "fuego"
+				},
 				"phonetic": "执",
 				"phoneticHint": "zhí"
 			}
@@ -101,9 +116,294 @@
 			{
 				"character": "冷",
 				"radical": "冫",
-				"radicalMeaning": { "en": "ice", "es": "hielo" },
+				"radicalMeaning": {
+					"en": "ice",
+					"es": "hielo"
+				},
 				"phonetic": "令",
 				"phoneticHint": "lìng"
+			}
+		]
+	},
+	{
+		"id": "wb8_duo",
+		"characters": "多",
+		"pinyin": "duō",
+		"syllables": ["duo"],
+		"tones": [1],
+		"en": "Many, much",
+		"es": "Mucho, muchos",
+		"breakdown": [
+			{
+				"character": "多",
+				"radical": "夕",
+				"radicalMeaning": {
+					"en": "evening/many",
+					"es": "noche/mucho"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_shao",
+		"characters": "少",
+		"pinyin": "shǎo",
+		"syllables": ["shao"],
+		"tones": [3],
+		"en": "Few, little",
+		"es": "Poco, pocos",
+		"breakdown": [
+			{
+				"character": "少",
+				"radical": "小",
+				"radicalMeaning": {
+					"en": "small/few",
+					"es": "pequeño/poco"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_pianyi",
+		"characters": "便宜",
+		"pinyin": "piányi",
+		"syllables": ["pian", "yi"],
+		"tones": [2, 0],
+		"en": "Cheap, inexpensive",
+		"es": "Barato",
+		"breakdown": [
+			{
+				"character": "便",
+				"radical": "亻",
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
+				"phonetic": "更",
+				"phoneticHint": "gèng"
+			},
+			{
+				"character": "宜",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof/fitting",
+					"es": "techo/adecuado"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_xin",
+		"characters": "新",
+		"pinyin": "xīn",
+		"syllables": ["xin"],
+		"tones": [1],
+		"en": "New",
+		"es": "Nuevo",
+		"breakdown": [
+			{
+				"character": "新",
+				"radical": "斤",
+				"radicalMeaning": {
+					"en": "axe/new",
+					"es": "hacha/nuevo"
+				},
+				"phonetic": "亲",
+				"phoneticHint": "qīn"
+			}
+		]
+	},
+	{
+		"id": "wb8_jiu",
+		"characters": "旧",
+		"pinyin": "jiù",
+		"syllables": ["jiu"],
+		"tones": [4],
+		"en": "Old (objects)",
+		"es": "Viejo (objetos)",
+		"breakdown": [
+			{
+				"character": "旧",
+				"radical": "日",
+				"radicalMeaning": {
+					"en": "sun/old",
+					"es": "sol/viejo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_kuai",
+		"characters": "快",
+		"pinyin": "kuài",
+		"syllables": ["kuai"],
+		"tones": [4],
+		"en": "Fast, quick",
+		"es": "Rápido",
+		"breakdown": [
+			{
+				"character": "快",
+				"radical": "忄",
+				"radicalMeaning": {
+					"en": "heart/fast",
+					"es": "corazón/rápido"
+				},
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			}
+		]
+	},
+	{
+		"id": "wb8_man",
+		"characters": "慢",
+		"pinyin": "màn",
+		"syllables": ["man"],
+		"tones": [4],
+		"en": "Slow",
+		"es": "Lento",
+		"breakdown": [
+			{
+				"character": "慢",
+				"radical": "忄",
+				"radicalMeaning": {
+					"en": "heart/slow",
+					"es": "corazón/lento"
+				},
+				"phonetic": "曼",
+				"phoneticHint": "màn"
+			}
+		]
+	},
+	{
+		"id": "wb8_gaoxing",
+		"characters": "高兴",
+		"pinyin": "gāoxìng",
+		"syllables": ["gao", "xing"],
+		"tones": [1, 4],
+		"en": "Happy, glad",
+		"es": "Feliz, contento",
+		"breakdown": [
+			{
+				"character": "高",
+				"radical": "高",
+				"radicalMeaning": {
+					"en": "tall/high",
+					"es": "alto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "兴",
+				"radical": "八",
+				"radicalMeaning": {
+					"en": "lift/joy",
+					"es": "elevar/alegría"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_lei",
+		"characters": "累",
+		"pinyin": "lèi",
+		"syllables": ["lei"],
+		"tones": [4],
+		"en": "Tired",
+		"es": "Cansado",
+		"breakdown": [
+			{
+				"character": "累",
+				"radical": "糸",
+				"radicalMeaning": {
+					"en": "silk/tired",
+					"es": "seda/cansado"
+				},
+				"phonetic": "田",
+				"phoneticHint": "tián"
+			}
+		]
+	},
+	{
+		"id": "wb8_mang",
+		"characters": "忙",
+		"pinyin": "máng",
+		"syllables": ["mang"],
+		"tones": [2],
+		"en": "Busy",
+		"es": "Ocupado",
+		"breakdown": [
+			{
+				"character": "忙",
+				"radical": "忄",
+				"radicalMeaning": {
+					"en": "heart/busy",
+					"es": "corazón/ocupado"
+				},
+				"phonetic": "亡",
+				"phoneticHint": "wáng"
+			}
+		]
+	},
+	{
+		"id": "wb8_dui",
+		"characters": "对",
+		"pinyin": "duì",
+		"syllables": ["dui"],
+		"tones": [4],
+		"en": "Correct, right",
+		"es": "Correcto",
+		"breakdown": [
+			{
+				"character": "对",
+				"radical": "寸",
+				"radicalMeaning": {
+					"en": "hand/correct",
+					"es": "mano/correcto"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb8_piaoliang",
+		"characters": "漂亮",
+		"pinyin": "piàoliang",
+		"syllables": ["piao", "liang"],
+		"tones": [4, 0],
+		"en": "Pretty, beautiful",
+		"es": "Bonito, hermoso",
+		"breakdown": [
+			{
+				"character": "漂",
+				"radical": "氵",
+				"radicalMeaning": {
+					"en": "water",
+					"es": "agua"
+				},
+				"phonetic": "票",
+				"phoneticHint": "piào"
+			},
+			{
+				"character": "亮",
+				"radical": "亠",
+				"radicalMeaning": {
+					"en": "bright/clear",
+					"es": "brillante/claro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
 			}
 		]
 	}

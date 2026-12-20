@@ -11,14 +11,20 @@
 			{
 				"character": "什",
 				"radical": "亻",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": "十",
 				"phoneticHint": "shí"
 			},
 			{
 				"character": "么",
 				"radical": "丿",
-				"radicalMeaning": { "en": "slash stroke", "es": "trazo oblicuo" },
+				"radicalMeaning": {
+					"en": "slash stroke",
+					"es": "trazo oblicuo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -36,7 +42,10 @@
 			{
 				"character": "谁",
 				"radical": "讠",
-				"radicalMeaning": { "en": "speech", "es": "habla" },
+				"radicalMeaning": {
+					"en": "speech",
+					"es": "habla"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -46,22 +55,28 @@
 		"id": "wb2_nar",
 		"characters": "哪儿",
 		"pinyin": "nǎr",
-		"syllables": ["nar"],
-		"tones": [3],
+		"syllables": ["na", "er"],
+		"tones": [3, 2],
 		"en": "Where",
 		"es": "Dónde",
 		"breakdown": [
 			{
 				"character": "哪",
 				"radical": "口",
-				"radicalMeaning": { "en": "mouth", "es": "boca" },
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
 				"phonetic": "那",
 				"phoneticHint": "nà"
 			},
 			{
 				"character": "儿",
 				"radical": "儿",
-				"radicalMeaning": { "en": "legs", "es": "piernas" },
+				"radicalMeaning": {
+					"en": "legs",
+					"es": "piernas"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -79,14 +94,20 @@
 			{
 				"character": "怎",
 				"radical": "心",
-				"radicalMeaning": { "en": "heart", "es": "corazón" },
+				"radicalMeaning": {
+					"en": "heart",
+					"es": "corazón"
+				},
 				"phonetic": "乍",
 				"phoneticHint": "zhà"
 			},
 			{
 				"character": "么",
 				"radical": "丿",
-				"radicalMeaning": { "en": "slash stroke", "es": "trazo oblicuo" },
+				"radicalMeaning": {
+					"en": "slash stroke",
+					"es": "trazo oblicuo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -104,14 +125,20 @@
 			{
 				"character": "多",
 				"radical": "夕",
-				"radicalMeaning": { "en": "evening", "es": "atardecer" },
+				"radicalMeaning": {
+					"en": "evening",
+					"es": "atardecer"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "少",
 				"radical": "小",
-				"radicalMeaning": { "en": "small", "es": "pequeño" },
+				"radicalMeaning": {
+					"en": "small",
+					"es": "pequeño"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -129,7 +156,10 @@
 			{
 				"character": "几",
 				"radical": "几",
-				"radicalMeaning": { "en": "small table", "es": "mesa pequeña" },
+				"radicalMeaning": {
+					"en": "small table",
+					"es": "mesa pequeña"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -147,21 +177,30 @@
 			{
 				"character": "为",
 				"radical": "丶",
-				"radicalMeaning": { "en": "dot", "es": "punto" },
+				"radicalMeaning": {
+					"en": "dot",
+					"es": "punto"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "什",
 				"radical": "亻",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": "十",
 				"phoneticHint": "shí"
 			},
 			{
 				"character": "么",
 				"radical": "丿",
-				"radicalMeaning": { "en": "slash stroke", "es": "trazo oblicuo" },
+				"radicalMeaning": {
+					"en": "slash stroke",
+					"es": "trazo oblicuo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -179,30 +218,146 @@
 			{
 				"character": "什",
 				"radical": "亻",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": "十",
 				"phoneticHint": "shí"
 			},
 			{
 				"character": "么",
 				"radical": "丿",
-				"radicalMeaning": { "en": "slash stroke", "es": "trazo oblicuo" },
+				"radicalMeaning": {
+					"en": "slash stroke",
+					"es": "trazo oblicuo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "时",
 				"radical": "日",
-				"radicalMeaning": { "en": "sun", "es": "sol" },
+				"radicalMeaning": {
+					"en": "sun",
+					"es": "sol"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			},
 			{
 				"character": "候",
 				"radical": "亻",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": "侯",
 				"phoneticHint": "hóu"
+			}
+		]
+	},
+	{
+		"id": "wb2_ma",
+		"characters": "吗",
+		"pinyin": "ma",
+		"syllables": ["ma"],
+		"tones": [0],
+		"en": "Yes/no question particle",
+		"es": "Partícula de pregunta sí/no",
+		"breakdown": [
+			{
+				"character": "吗",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "马",
+				"phoneticHint": "mǎ"
+			}
+		]
+	},
+	{
+		"id": "wb2_ne",
+		"characters": "呢",
+		"pinyin": "ne",
+		"syllables": ["ne"],
+		"tones": [0],
+		"en": "Question particle (and you?)",
+		"es": "Partícula de pregunta (¿y tú?)",
+		"breakdown": [
+			{
+				"character": "呢",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "尼",
+				"phoneticHint": "ní"
+			}
+		]
+	},
+	{
+		"id": "wb2_na",
+		"characters": "哪",
+		"pinyin": "nǎ",
+		"syllables": ["na"],
+		"tones": [3],
+		"en": "Which",
+		"es": "Cuál",
+		"breakdown": [
+			{
+				"character": "哪",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "mouth",
+					"es": "boca"
+				},
+				"phonetic": "那",
+				"phoneticHint": "nà"
+			}
+		]
+	},
+	{
+		"id": "wb2_zenmeyang",
+		"characters": "怎么样",
+		"pinyin": "zěnmeyàng",
+		"syllables": ["zen", "me", "yang"],
+		"tones": [3, 0, 4],
+		"en": "How is it? How about?",
+		"es": "¿Qué tal? ¿Cómo está?",
+		"breakdown": [
+			{
+				"character": "怎",
+				"radical": "心",
+				"radicalMeaning": {
+					"en": "heart",
+					"es": "corazón"
+				},
+				"phonetic": "乍",
+				"phoneticHint": "zhà"
+			},
+			{
+				"character": "么",
+				"radical": "丿",
+				"radicalMeaning": {
+					"en": "slash",
+					"es": "trazo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "样",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "wood/tree",
+					"es": "madera/árbol"
+				},
+				"phonetic": "羊",
+				"phoneticHint": "yáng"
 			}
 		]
 	}

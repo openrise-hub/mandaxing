@@ -1,33 +1,32 @@
 import { describe, expect, it } from "vitest";
 import type {
+	DialogueScene,
 	IsolatedToneItem,
 	MinimalPairItem,
 	TonePairItem,
 	WordBankEntry,
 	WordBankItem,
 } from "#lib/types/catalogs";
-import bank01 from "./bank-01-pronouns.json";
-import bank02 from "./bank-02-questions.json";
-import bank03 from "./bank-03-verbs.json";
-import bank04 from "./bank-04-logical.json";
-import bank05 from "./bank-05-space-time.json";
-import bank06 from "./bank-06-numbers-classifiers.json";
+import { COURSE_UNITS } from "./course-units";
+import dialoguesData from "./dialogues.json";
+import gradedPassages from "./graded-passages.json";
 import isolatedTones from "./isolated-tones.json";
 import minimalPairs from "./minimal-pairs.json";
+import syntaxSentences from "./syntax-sentences.json";
 import tonePairs from "./tone-pairs.json";
+import toneSandhi from "./tone-sandhi.json";
+import {
+	ALL_STUDIO_CHARACTERS,
+	ALL_WORD_BANK_ITEMS,
+	hasBreakdown,
+	WORD_BANKS,
+} from "./word-banks";
 
 const SYLLABLE_PATTERN = /^[a-z]+$/;
-const KNOWN_UNRESOLVABLE_SYLLABLES = ["lv"];
 
 const isolated = isolatedTones as IsolatedToneItem[];
 const pairs = tonePairs as TonePairItem[];
 const minimal = minimalPairs as MinimalPairItem[];
-const bank = bank01 as WordBankItem[];
-const questions = bank02 as WordBankEntry[];
-const verbs = bank03 as WordBankEntry[];
-const logical = bank04 as WordBankEntry[];
-const spaceTime = bank05 as WordBankEntry[];
-const numbersClassifiers = bank06 as WordBankEntry[];
 
 function expectUniqueIds(items: Array<{ id: string }>): void {
 	const ids = items.map((item) => item.id);
@@ -130,11 +129,55 @@ describe("isolated tones catalog", () => {
 			}
 		}
 	});
+
+	it("renders ü tone marks cleanly for uu syllables", () => {
+		const luu = isolated.find((item) => item.syllable === "luu");
+		const nuu = isolated.find((item) => item.syllable === "nuu");
+		expect(luu?.tones.map((variant) => variant.pinyin)).toEqual([
+			"lǖ",
+			"lǘ",
+			"lǚ",
+			"lǜ",
+		]);
+		expect(nuu?.tones.map((variant) => variant.pinyin)).toEqual([
+			"nǖ",
+			"nǘ",
+			"nǚ",
+			"nǜ",
+		]);
+		for (const item of isolated) {
+			for (const variant of item.tones) {
+				expect(variant.pinyin).not.toMatch(/u[ūúǔù]/);
+			}
+		}
+	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(16);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
 });
 
 describe("tone pairs catalog", () => {
 	it("covers the full 20-pair matrix", () => {
 		expect(pairs.length).toBeGreaterThanOrEqual(20);
+		expect(toneSandhi.length).toBe(18);
 		expect(
 			new Set(pairs.map((item) => item.pair)).size,
 			"covers all 20 tone pair combinations",
@@ -170,6 +213,27 @@ describe("tone pairs catalog", () => {
 			expect(item.es.trim(), `${item.pair}: es must not be empty`).not.toBe("");
 		}
 	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(16);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
 });
 
 describe("minimal pairs catalog", () => {
@@ -199,74 +263,163 @@ describe("minimal pairs catalog", () => {
 			}
 		}
 	});
-});
 
-describe("word bank 1", () => {
-	it("has unique ids and audio-ready entries", () => {
-		expectAudioReadyEntries(bank);
-	});
-
-	it("keeps the known unresolvable syllables explicit", () => {
-		const used = new Set(
-			[...pairs, ...bank, ...questions, ...verbs].flatMap(
-				(item) => item.syllables,
-			),
-		);
-		for (const syllable of KNOWN_UNRESOLVABLE_SYLLABLES) {
-			expect(
-				used.has(syllable),
-				`${syllable} is expected in the travel 3+2 entry`,
-			).toBe(true);
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(16);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
 		}
 	});
 });
 
-describe("word bank 2", () => {
-	it("has unique ids and audio-ready question words", () => {
-		expectAudioReadyEntries(questions);
+describe("word banks registry", () => {
+	it("registers all 20 word banks with unique ids and audio-ready entries", () => {
+		expect(WORD_BANKS.length).toBe(20);
+		expect(ALL_WORD_BANK_ITEMS.length).toBe(444);
+		expectAudioReadyEntries(ALL_WORD_BANK_ITEMS);
+		for (const bank of WORD_BANKS) {
+			expect(bank.items.length).toBeGreaterThan(0);
+			if (bank.key !== "pronouns") {
+				expectPhonosemanticBreakdown(bank.items.filter(hasBreakdown));
+				expect(bank.items.every(hasBreakdown)).toBe(true);
+			}
+		}
 	});
 
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(questions);
-	});
-});
-
-describe("word bank 3", () => {
-	it("has unique ids and audio-ready core verbs", () => {
-		expectAudioReadyEntries(verbs);
+	it("has no legacy lv syllables in audio catalogs", () => {
+		const used = new Set(
+			[...pairs, ...ALL_WORD_BANK_ITEMS].flatMap((item) => item.syllables),
+		);
+		expect(used.has("lv")).toBe(false);
 	});
 
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(verbs);
-	});
-});
-
-describe("word bank 4", () => {
-	it("has unique ids and audio-ready logical operators and negation", () => {
-		expectAudioReadyEntries(logical);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(logical);
-	});
-});
-
-describe("word bank 5", () => {
-	it("has unique ids and audio-ready space and time coordinates", () => {
-		expectAudioReadyEntries(spaceTime);
-	});
-
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(spaceTime);
+	it("deduplicates studio characters across all 8 banks and includes 儿", () => {
+		const chars = ALL_STUDIO_CHARACTERS.map((entry) => entry.character);
+		expect(new Set(chars).size).toBe(chars.length);
+		expect(chars).toContain("儿");
+		expect(chars).toContain("我");
+		expect(chars).toContain("水");
+		expect(chars).toContain("大");
 	});
 });
 
-describe("word bank 6", () => {
-	it("has unique ids and audio-ready numbers and measure words", () => {
-		expectAudioReadyEntries(numbersClassifiers);
+describe("graded reader passages", () => {
+	const punctuation = "，。！？、；：“”‘’（）《》";
+
+	it("defines dictionary vocabulary entries for every character in every passage", () => {
+		for (const passage of gradedPassages) {
+			const vocabSet = new Set(passage.vocabulary.map((v) => v.character));
+			for (const sentence of passage.sentences) {
+				const hanChars = Array.from(sentence.hanzi).filter(
+					(char) => !punctuation.includes(char),
+				);
+				expect(
+					sentence.syllables.length,
+					`${passage.id}/${sentence.id}: syllable count must match character count`,
+				).toBe(hanChars.length);
+				for (const char of hanChars) {
+					expect(
+						vocabSet.has(char),
+						`${passage.id}: missing vocabulary entry for ${char}`,
+					).toBe(true);
+				}
+			}
+		}
 	});
 
-	it("documents radical and phonetic components for every character", () => {
-		expectPhonosemanticBreakdown(numbersClassifiers);
+	it("defines comprehension questions for every passage", () => {
+		expect(gradedPassages.length).toBe(16);
+		for (const passage of gradedPassages) {
+			expect(passage.questions.length).toBeGreaterThanOrEqual(2);
+			for (const question of passage.questions) {
+				expect(question.optionsEn.length).toBe(question.optionsEs.length);
+				expect(question.correctIndex).toBeGreaterThanOrEqual(0);
+				expect(question.correctIndex).toBeLessThan(question.optionsEn.length);
+			}
+		}
+	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(16);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
+	});
+});
+
+describe("guided course units and syntax drills", () => {
+	it("connects all 16 units cleanly to valid banks, characters, drills, and passages", () => {
+		expect(COURSE_UNITS.length).toBe(16);
+		const bankKeys = new Set(WORD_BANKS.map((bank) => bank.key));
+		const sentenceIds = new Set(syntaxSentences.map((sentence) => sentence.id));
+		const passageIds = new Set(gradedPassages.map((passage) => passage.id));
+		const studioChars = new Set(
+			ALL_STUDIO_CHARACTERS.map((entry) => entry.character),
+		);
+
+		expect(syntaxSentences.length).toBe(48);
+		for (const unit of COURSE_UNITS) {
+			expect(bankKeys.has(unit.wordBank)).toBe(true);
+			expect(passageIds.has(unit.passageId)).toBe(true);
+			expect(unit.sentenceIds.length).toBeGreaterThanOrEqual(3);
+			for (const sentenceId of unit.sentenceIds) {
+				expect(sentenceIds.has(sentenceId)).toBe(true);
+			}
+			for (const character of unit.targetCharacters) {
+				expect(
+					studioChars.has(character),
+					`${unit.id}: target character ${character} must exist in studio catalog`,
+				).toBe(true);
+			}
+		}
+	});
+
+	it("defines valid two-speaker dialogue scenes with audio-ready turns", () => {
+		const scenes = dialoguesData as DialogueScene[];
+		expect(scenes.length).toBe(16);
+		expectUniqueIds(scenes);
+		for (const scene of scenes) {
+			expect(scene.turns.length).toBeGreaterThanOrEqual(4);
+			for (const turn of scene.turns) {
+				if (turn.speaker === "A") {
+					expect(turn.syllables?.length).toBe(turn.tones?.length);
+				} else {
+					const opts = turn.options ?? [];
+					expect(opts.length).toBeGreaterThanOrEqual(3);
+					expect(opts.filter((o) => o.appropriate).length).toBe(1);
+					for (const opt of opts) {
+						expect(opt.syllables.length).toBe(opt.tones.length);
+					}
+				}
+			}
+		}
 	});
 });

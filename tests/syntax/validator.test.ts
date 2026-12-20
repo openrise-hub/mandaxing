@@ -74,4 +74,13 @@ describe("Sentence drill assembly validation", () => {
 		expect(result.valid).toBe(false);
 		expect(result.mismatchIndex).toBe(0);
 	});
+
+	it("computes mismatchIndex against the closest matching allowed alternative", () => {
+		const alt = s1.allowedAlternatives?.[0] ?? [];
+		expect(alt.length).toBeGreaterThanOrEqual(3);
+		const wrongOnThird = [alt[0] as string, alt[1] as string, "w_invalid"];
+		const result = validateSentenceAssembly(wrongOnThird, s1);
+		expect(result.valid).toBe(false);
+		expect(result.mismatchIndex).toBe(2);
+	});
 });

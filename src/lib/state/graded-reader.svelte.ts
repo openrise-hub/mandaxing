@@ -1,7 +1,7 @@
-import { getAudioContext, resumeAudioContext } from "#lib/audio/audio-context";
-import { fetchAudioBuffer } from "#lib/audio/cdn-resolver";
-import { playSequence } from "#lib/audio/reference-audio";
+import { AudioPlayer } from "#lib/audio/reference-audio";
 import passagesData from "#lib/data/graded-passages.json";
+import { en } from "#lib/i18n/locales/en";
+import { es } from "#lib/i18n/locales/es";
 
 export interface GradedSentence {
 	id: string;
@@ -20,8 +20,18 @@ export interface CharacterWordLookup {
 	es: string;
 }
 
+export interface ComprehensionQuestion {
+	id: string;
+	promptEn: string;
+	promptEs: string;
+	optionsEn: string[];
+	optionsEs: string[];
+	correctIndex: number;
+}
+
 export interface GradedPassage {
 	id: string;
+	unitId?: string | undefined;
 	titleHanzi: string;
 	titlePinyin: string;
 	titleEn: string;
@@ -29,6 +39,7 @@ export interface GradedPassage {
 	level: string;
 	sentences: GradedSentence[];
 	vocabulary: CharacterWordLookup[];
+	questions?: ComprehensionQuestion[] | undefined;
 }
 
 class GradedReaderState {
@@ -38,7 +49,9 @@ class GradedReaderState {
 	selectedCharacter = $state<CharacterWordLookup | null>(null);
 	playbackSpeed = $state<0.75 | 1.0>(1.0);
 	isPlaying = $state(false);
+	audioUnavailable = $state(false);
 	showPinyin = $state(false);
+	private player = new AudioPlayer();
 
 	get currentPassage(): GradedPassage {
 		return (
@@ -56,8 +69,8 @@ class GradedReaderState {
 			this.selectedCharacter = {
 				character,
 				pinyin: "",
-				en: "Character",
-				es: "Caracter",
+				en: en.reader.characterFallback,
+				es: es.reader.characterFallback,
 			};
 		}
 	}
@@ -75,39 +88,59 @@ class GradedReaderState {
 	}
 
 	async playSentence(sentence: GradedSentence): Promise<void> {
-		if (this.isPlaying || sentence.syllables.length === 0) return;
+		if (sentence.syllables.length === 0) return;
+		this.audioUnavailable = false;
 		this.isPlaying = true;
 		this.activeSentenceId = sentence.id;
 		try {
-			await resumeAudioContext();
-			const context = getAudioContext();
-			const buffers = await Promise.all(
-				sentence.syllables.map((syllable, index) =>
-					fetchAudioBuffer(context, syllable, sentence.tones[index] ?? 0),
-				),
+			await this.player.play(
+				sentence.syllables.map((syllable, index) => ({
+					syllable,
+					tone: sentence.tones[index] ?? 0,
+				})),
+				{ playbackRate: this.playbackSpeed },
 			);
-			await playSequence(context, buffers);
 		} catch {
-			// graceful audio fallback
+			this.audioUnavailable = true;
 		} finally {
-			this.isPlaying = false;
-			this.activeSentenceId = null;
+			if (this.activeSentenceId === sentence.id) {
+				this.isPlaying = false;
+				this.activeSentenceId = null;
+			}
 		}
+	}
+
+	selectPassageById(id: string): boolean {
+		const index = this.passages.findIndex((p) => p.id === id);
+		if (index === -1) return false;
+		this.player.stop();
+		this.currentPassageIndex = index;
+		this.closePopover();
+		this.activeSentenceId = null;
+		this.isPlaying = false;
+		this.audioUnavailable = false;
+		return true;
 	}
 
 	nextPassage(): void {
 		if (this.currentPassageIndex < this.passages.length - 1) {
+			this.player.stop();
 			this.currentPassageIndex++;
 			this.closePopover();
 			this.activeSentenceId = null;
+			this.isPlaying = false;
+			this.audioUnavailable = false;
 		}
 	}
 
 	previousPassage(): void {
 		if (this.currentPassageIndex > 0) {
+			this.player.stop();
 			this.currentPassageIndex--;
 			this.closePopover();
 			this.activeSentenceId = null;
+			this.isPlaying = false;
+			this.audioUnavailable = false;
 		}
 	}
 }

@@ -1,18 +1,24 @@
+import { render } from "svelte/server";
 import { describe, expect, it } from "vitest";
-import HanziEmblem from "#lib/components/emblems/HanziEmblem.svelte";
-import ReaderEmblem from "#lib/components/emblems/ReaderEmblem.svelte";
-import ReviewEmblem from "#lib/components/emblems/ReviewEmblem.svelte";
-import SentencesEmblem from "#lib/components/emblems/SentencesEmblem.svelte";
-import TonesEmblem from "#lib/components/emblems/TonesEmblem.svelte";
-import VocabularyEmblem from "#lib/components/emblems/VocabularyEmblem.svelte";
+import StudyEmblem from "#lib/components/emblems/StudyEmblem.svelte";
+import ReviewVisual from "#lib/components/shapes/ReviewVisual.svelte";
 
-describe("tactile emblem components", () => {
-	it("exports all 6 study emblems", () => {
-		expect(TonesEmblem).toBeDefined();
-		expect(HanziEmblem).toBeDefined();
-		expect(SentencesEmblem).toBeDefined();
-		expect(VocabularyEmblem).toBeDefined();
-		expect(ReviewEmblem).toBeDefined();
-		expect(ReaderEmblem).toBeDefined();
+describe("StudyEmblem component", () => {
+	it("renders title, high-contrast due badge, and non-destructive ARIA references", () => {
+		const { body } = render(StudyEmblem, {
+			props: {
+				title: "Daily Review",
+				badge: "12 Due",
+				visual: ReviewVisual,
+			},
+		});
+
+		expect(body).toContain("Daily Review");
+		expect(body).toContain("12 Due");
+		expect(body).toContain("bg-tone-2-strong");
+		expect(body).toContain("aria-labelledby=");
+		expect(body).toContain("aria-describedby=");
+		expect(body).not.toContain('aria-label="Daily Review"');
+		expect(body).toContain("<svg");
 	});
 });

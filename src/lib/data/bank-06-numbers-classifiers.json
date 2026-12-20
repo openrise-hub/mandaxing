@@ -11,7 +11,10 @@
 			{
 				"character": "一",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -29,7 +32,10 @@
 			{
 				"character": "二",
 				"radical": "二",
-				"radicalMeaning": { "en": "two", "es": "dos" },
+				"radicalMeaning": {
+					"en": "two",
+					"es": "dos"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -47,7 +53,10 @@
 			{
 				"character": "三",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -65,7 +74,10 @@
 			{
 				"character": "四",
 				"radical": "囗",
-				"radicalMeaning": { "en": "enclosure", "es": "cercado" },
+				"radicalMeaning": {
+					"en": "enclosure",
+					"es": "cercado"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -83,7 +95,10 @@
 			{
 				"character": "五",
 				"radical": "二",
-				"radicalMeaning": { "en": "two", "es": "dos" },
+				"radicalMeaning": {
+					"en": "two",
+					"es": "dos"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -101,7 +116,10 @@
 			{
 				"character": "六",
 				"radical": "八",
-				"radicalMeaning": { "en": "eight", "es": "ocho" },
+				"radicalMeaning": {
+					"en": "eight",
+					"es": "ocho"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -119,7 +137,10 @@
 			{
 				"character": "七",
 				"radical": "一",
-				"radicalMeaning": { "en": "one", "es": "uno" },
+				"radicalMeaning": {
+					"en": "one",
+					"es": "uno"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -137,7 +158,10 @@
 			{
 				"character": "八",
 				"radical": "八",
-				"radicalMeaning": { "en": "eight", "es": "ocho" },
+				"radicalMeaning": {
+					"en": "eight",
+					"es": "ocho"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -155,7 +179,10 @@
 			{
 				"character": "九",
 				"radical": "乙",
-				"radicalMeaning": { "en": "second", "es": "segundo" },
+				"radicalMeaning": {
+					"en": "second",
+					"es": "segundo"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -173,7 +200,10 @@
 			{
 				"character": "十",
 				"radical": "十",
-				"radicalMeaning": { "en": "ten", "es": "diez" },
+				"radicalMeaning": {
+					"en": "ten",
+					"es": "diez"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -191,7 +221,10 @@
 			{
 				"character": "百",
 				"radical": "白",
-				"radicalMeaning": { "en": "white", "es": "blanco" },
+				"radicalMeaning": {
+					"en": "white",
+					"es": "blanco"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -209,7 +242,10 @@
 			{
 				"character": "个",
 				"radical": "人",
-				"radicalMeaning": { "en": "person", "es": "persona" },
+				"radicalMeaning": {
+					"en": "person",
+					"es": "persona"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -227,7 +263,10 @@
 			{
 				"character": "本",
 				"radical": "木",
-				"radicalMeaning": { "en": "tree/wood", "es": "árbol/madera" },
+				"radicalMeaning": {
+					"en": "tree/wood",
+					"es": "árbol/madera"
+				},
 				"phonetic": null,
 				"phoneticHint": null
 			}
@@ -245,7 +284,10 @@
 			{
 				"character": "张",
 				"radical": "弓",
-				"radicalMeaning": { "en": "bow", "es": "arco" },
+				"radicalMeaning": {
+					"en": "bow",
+					"es": "arco"
+				},
 				"phonetic": "长",
 				"phoneticHint": "cháng"
 			}
@@ -263,9 +305,117 @@
 			{
 				"character": "杯",
 				"radical": "木",
-				"radicalMeaning": { "en": "tree/wood", "es": "árbol/madera" },
+				"radicalMeaning": {
+					"en": "tree/wood",
+					"es": "árbol/madera"
+				},
 				"phonetic": "不",
 				"phoneticHint": "bù"
+			}
+		]
+	},
+	{
+		"id": "wb6_ling",
+		"characters": "零",
+		"pinyin": "líng",
+		"syllables": ["ling"],
+		"tones": [2],
+		"en": "Zero",
+		"es": "Cero",
+		"breakdown": [
+			{
+				"character": "零",
+				"radical": "雨",
+				"radicalMeaning": {
+					"en": "rain",
+					"es": "lluvia"
+				},
+				"phonetic": "令",
+				"phoneticHint": "lìng"
+			}
+		]
+	},
+	{
+		"id": "wb6_liang",
+		"characters": "两",
+		"pinyin": "liǎng",
+		"syllables": ["liang"],
+		"tones": [3],
+		"en": "Two (before measure words)",
+		"es": "Dos (con clasificadores)",
+		"breakdown": [
+			{
+				"character": "两",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "pair/two",
+					"es": "par/dos"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb6_qian",
+		"characters": "千",
+		"pinyin": "qiān",
+		"syllables": ["qian"],
+		"tones": [1],
+		"en": "Thousand",
+		"es": "Mil",
+		"breakdown": [
+			{
+				"character": "千",
+				"radical": "十",
+				"radicalMeaning": {
+					"en": "ten/thousand",
+					"es": "diez/mil"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb6_kuai",
+		"characters": "块",
+		"pinyin": "kuài",
+		"syllables": ["kuai"],
+		"tones": [4],
+		"en": "Yuan (currency), piece",
+		"es": "Yuan (moneda), pieza",
+		"breakdown": [
+			{
+				"character": "块",
+				"radical": "土",
+				"radicalMeaning": {
+					"en": "earth/piece",
+					"es": "tierra/pieza"
+				},
+				"phonetic": "夬",
+				"phoneticHint": "guài"
+			}
+		]
+	},
+	{
+		"id": "wb6_sui",
+		"characters": "岁",
+		"pinyin": "suì",
+		"syllables": ["sui"],
+		"tones": [4],
+		"en": "Years old",
+		"es": "Años de edad",
+		"breakdown": [
+			{
+				"character": "岁",
+				"radical": "山",
+				"radicalMeaning": {
+					"en": "mountain/year",
+					"es": "montaña/año"
+				},
+				"phonetic": null,
+				"phoneticHint": null
 			}
 		]
 	}

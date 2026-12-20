@@ -21,6 +21,8 @@ async function clearAll(): Promise<void> {
 			db.cards,
 			db.reviews,
 			db.characterMastery,
+			db.lessonProgress,
+			db.checkpointResults,
 		],
 		async () => {
 			await Promise.all([
@@ -30,6 +32,8 @@ async function clearAll(): Promise<void> {
 				db.cards.clear(),
 				db.reviews.clear(),
 				db.characterMastery.clear(),
+				db.lessonProgress.clear(),
+				db.checkpointResults.clear(),
 			]);
 		},
 	);
@@ -52,7 +56,7 @@ async function seedAll(): Promise<void> {
 		responseTimeMs: 1200,
 	});
 	await db.preferences.put({ key: "locale", value: "es" });
-	await db.cards.add({
+	const cardId = await db.cards.add({
 		itemType: "word",
 		itemId: "wb1_women",
 		due: new Date(DUE),
@@ -66,7 +70,7 @@ async function seedAll(): Promise<void> {
 		state: 0,
 	});
 	await db.reviews.add({
-		cardId: 1,
+		cardId,
 		reviewTime: new Date("2026-01-01T12:00:00.000Z"),
 		rating: 3,
 	});
@@ -119,6 +123,8 @@ describe("backup round trip", () => {
 			cards: 1,
 			reviews: 1,
 			characterMastery: 1,
+			lessonProgress: 0,
+			checkpointResults: 0,
 		});
 		const cards = await db.cards.toArray();
 		expect(cards.length).toBe(1);
@@ -198,5 +204,251 @@ describe("backup import validation", () => {
 			key: "locale",
 			value: "es",
 		});
+	});
+
+	it("rejects oversized backup payloads", async () => {
+		const oversized = `${" ".repeat(5 * 1024 * 1024 + 10)}{}`;
+		await expect(importDatabaseFromJson(oversized)).rejects.toThrow(
+			/maximum size/i,
+		);
+	});
+
+	it("rejects deeply nested JSON without overflowing the call stack", async () => {
+		const depth = 64;
+		const nested = `${"[".repeat(depth)}0${"]".repeat(depth)}`;
+		const json = `{"exportedAt":"${TAMPER_STAMP}","version":${BACKUP_FORMAT_VERSION},"calibrations":${nested},"discriminationTests":[],"preferences":[],"cards":[],"reviews":[],"characterMastery":[]}`;
+		await expect(importDatabaseFromJson(json)).rejects.toThrow(
+			/nesting depth/i,
+		);
+	});
+
+	it("rejects tables exceeding the record count limit", async () => {
+		const payload = await exportAsRecord();
+		const calibrations = payload.calibrations as Record<string, unknown>[];
+		for (let i = 0; i < 10_001; i++) {
+			calibrations.push({
+				timestamp: TAMPER_STAMP,
+				syllable: "ma",
+				expectedTone: 1,
+				accuracyScore: 95,
+				passed: true,
+			});
+		}
+		await expect(
+			importDatabaseFromJson(JSON.stringify(payload)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("rejects accuracy scores above 100 and card difficulty above 10", async () => {
+		const badCalibration = await exportAsRecord();
+		(badCalibration.calibrations as Record<string, unknown>[]).push({
+			timestamp: TAMPER_STAMP,
+			syllable: "ma",
+			expectedTone: 1,
+			accuracyScore: 101,
+			passed: true,
+		});
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badCalibration)),
+		).rejects.toThrow(BackupValidationError);
+
+		const badCard = await exportAsRecord();
+		(badCard.cards as Record<string, unknown>[]).push({
+			id: 1,
+			itemType: "word",
+			itemId: "wb1_wo",
+			due: DUE,
+			stability: 1,
+			difficulty: 11,
+			elapsedDays: 0,
+			scheduledDays: 0,
+			learningSteps: 0,
+			reps: 0,
+			lapses: 0,
+			state: 0,
+		});
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badCard)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("enforces the preference key and value allowlist", async () => {
+		const unknownKey = await exportAsRecord();
+		(unknownKey.preferences as Record<string, unknown>[]).push({
+			key: "arbitrary",
+			value: "bad",
+		});
+		await expect(
+			importDatabaseFromJson(JSON.stringify(unknownKey)),
+		).rejects.toThrow(BackupValidationError);
+
+		const invalidLocale = await exportAsRecord();
+		(invalidLocale.preferences as Record<string, unknown>[]).push({
+			key: "locale",
+			value: "fr",
+		});
+		await expect(
+			importDatabaseFromJson(JSON.stringify(invalidLocale)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("rejects reviews referencing missing card IDs", async () => {
+		const payload = await exportAsRecord();
+		(payload.reviews as Record<string, unknown>[]).push({
+			id: 1,
+			cardId: 999,
+			reviewTime: TAMPER_STAMP,
+			rating: 3,
+		});
+		await expect(
+			importDatabaseFromJson(JSON.stringify(payload)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("rejects duplicate primary keys and natural unique keys as BackupValidationError", async () => {
+		const dupCardKey = await exportAsRecord();
+		(dupCardKey.cards as Record<string, unknown>[]).push(
+			{
+				id: 1,
+				itemType: "word",
+				itemId: "wb1_wo",
+				due: DUE,
+				stability: 0,
+				difficulty: 0,
+				elapsedDays: 0,
+				scheduledDays: 0,
+				learningSteps: 0,
+				reps: 0,
+				lapses: 0,
+				state: 0,
+			},
+			{
+				id: 2,
+				itemType: "word",
+				itemId: "wb1_wo",
+				due: DUE,
+				stability: 0,
+				difficulty: 0,
+				elapsedDays: 0,
+				scheduledDays: 0,
+				learningSteps: 0,
+				reps: 0,
+				lapses: 0,
+				state: 0,
+			},
+		);
+		await expect(
+			importDatabaseFromJson(JSON.stringify(dupCardKey)),
+		).rejects.toThrow(BackupValidationError);
+
+		const dupMastery = await exportAsRecord();
+		(dupMastery.characterMastery as Record<string, unknown>[]).push(
+			{
+				id: 1,
+				character: "我",
+				completedCleanly: true,
+				lastPracticed: TAMPER_STAMP,
+			},
+			{
+				id: 2,
+				character: "我",
+				completedCleanly: true,
+				lastPracticed: TAMPER_STAMP,
+			},
+		);
+		await expect(
+			importDatabaseFromJson(JSON.stringify(dupMastery)),
+		).rejects.toThrow(BackupValidationError);
+
+		const dupPref = await exportAsRecord();
+		(dupPref.preferences as Record<string, unknown>[]).push(
+			{ key: "locale", value: "en" },
+			{ key: "locale", value: "es" },
+		);
+		await expect(
+			importDatabaseFromJson(JSON.stringify(dupPref)),
+		).rejects.toThrow(BackupValidationError);
+	});
+
+	it("validates checkpointResults entries and stays backwards compatible when omitted", async () => {
+		await seedAll();
+		const valid = await exportAsRecord();
+		delete valid.checkpointResults;
+		const summaryWithout = await importDatabaseFromJson(JSON.stringify(valid));
+		expect(summaryWithout.checkpointResults).toBe(0);
+
+		const badUnit = await exportAsRecord();
+		badUnit.checkpointResults = [
+			{
+				unitId: "bad-unit",
+				bestScore: 7,
+				totalQuestions: 8,
+				passed: true,
+				completedAt: DUE,
+			},
+		];
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badUnit)),
+		).rejects.toThrow(BackupValidationError);
+
+		const badScore = await exportAsRecord();
+		badScore.checkpointResults = [
+			{
+				unitId: "unit_01",
+				bestScore: 10,
+				totalQuestions: 8,
+				passed: true,
+				completedAt: DUE,
+			},
+		];
+		await expect(
+			importDatabaseFromJson(JSON.stringify(badScore)),
+		).rejects.toThrow(BackupValidationError);
+	});
+});
+
+describe("database uniqueness constraints", () => {
+	it("enforces unique compound index on cards and unique character on characterMastery", async () => {
+		await db.cards.add({
+			itemType: "word",
+			itemId: "wb1_wo",
+			due: new Date(DUE),
+			stability: 0,
+			difficulty: 0,
+			elapsedDays: 0,
+			scheduledDays: 0,
+			learningSteps: 0,
+			reps: 0,
+			lapses: 0,
+			state: 0,
+		});
+		await expect(
+			db.cards.add({
+				itemType: "word",
+				itemId: "wb1_wo",
+				due: new Date(DUE),
+				stability: 0,
+				difficulty: 0,
+				elapsedDays: 0,
+				scheduledDays: 0,
+				learningSteps: 0,
+				reps: 0,
+				lapses: 0,
+				state: 0,
+			}),
+		).rejects.toThrow();
+
+		await db.characterMastery.add({
+			character: "我",
+			completedCleanly: true,
+			lastPracticed: new Date(DUE),
+		});
+		await expect(
+			db.characterMastery.add({
+				character: "我",
+				completedCleanly: false,
+				lastPracticed: new Date(DUE),
+			}),
+		).rejects.toThrow();
 	});
 });

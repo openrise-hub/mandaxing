@@ -13,7 +13,7 @@
 </script>
 
 <section class="grid gap-2">
-	<h2 class="font-display text-sm font-bold tracking-wide uppercase">
+	<h2 class="font-display text-sm font-bold text-ink">
 		{t().toneLab.listeningPadTitle}
 	</h2>
 	<div class="grid grid-cols-2 gap-2 md:grid-cols-4">

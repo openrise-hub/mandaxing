@@ -1,0 +1,644 @@
+[
+	{
+		"id": "wb12_jia",
+		"characters": "家",
+		"pinyin": "jiā",
+		"syllables": ["jia"],
+		"tones": [1],
+		"en": "Home, family",
+		"es": "Casa, hogar",
+		"breakdown": [
+			{
+				"character": "家",
+				"radical": "宀",
+				"radicalMeaning": {
+					"en": "roof/home",
+					"es": "techo/hogar"
+				},
+				"phonetic": "豖",
+				"phoneticHint": "zhū"
+			}
+		]
+	},
+	{
+		"id": "wb12_xuexiao",
+		"characters": "学校",
+		"pinyin": "xuéxiào",
+		"syllables": ["xue", "xiao"],
+		"tones": [2, 4],
+		"en": "School",
+		"es": "Escuela",
+		"breakdown": [
+			{
+				"character": "学",
+				"radical": "子",
+				"radicalMeaning": {
+					"en": "child",
+					"es": "niño"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "校",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "wood/school",
+					"es": "madera/escuela"
+				},
+				"phonetic": "交",
+				"phoneticHint": "jiāo"
+			}
+		]
+	},
+	{
+		"id": "wb12_fandian",
+		"characters": "饭店",
+		"pinyin": "fàndiàn",
+		"syllables": ["fan", "dian"],
+		"tones": [4, 4],
+		"en": "Restaurant, hotel",
+		"es": "Restaurante, hotel",
+		"breakdown": [
+			{
+				"character": "饭",
+				"radical": "饣",
+				"radicalMeaning": {
+					"en": "food",
+					"es": "comida"
+				},
+				"phonetic": "反",
+				"phoneticHint": "fǎn"
+			},
+			{
+				"character": "店",
+				"radical": "广",
+				"radicalMeaning": {
+					"en": "shelter/shop",
+					"es": "techo/tienda"
+				},
+				"phonetic": "占",
+				"phoneticHint": "zhàn"
+			}
+		]
+	},
+	{
+		"id": "wb12_shangdian",
+		"characters": "商店",
+		"pinyin": "shāngdiàn",
+		"syllables": ["shang", "dian"],
+		"tones": [1, 4],
+		"en": "Shop, store",
+		"es": "Tienda",
+		"breakdown": [
+			{
+				"character": "商",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "trade/commerce",
+					"es": "comercio"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "店",
+				"radical": "广",
+				"radicalMeaning": {
+					"en": "shelter/shop",
+					"es": "techo/tienda"
+				},
+				"phonetic": "占",
+				"phoneticHint": "zhàn"
+			}
+		]
+	},
+	{
+		"id": "wb12_yiyuan",
+		"characters": "医院",
+		"pinyin": "yīyuàn",
+		"syllables": ["yi", "yuan"],
+		"tones": [1, 4],
+		"en": "Hospital",
+		"es": "Hospital",
+		"breakdown": [
+			{
+				"character": "医",
+				"radical": "匚",
+				"radicalMeaning": {
+					"en": "box/medicine",
+					"es": "caja/medicina"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "院",
+				"radical": "阝",
+				"radicalMeaning": {
+					"en": "courtyard",
+					"es": "patio"
+				},
+				"phonetic": "完",
+				"phoneticHint": "wán"
+			}
+		]
+	},
+	{
+		"id": "wb12_gongsi",
+		"characters": "公司",
+		"pinyin": "gōngsī",
+		"syllables": ["gong", "si"],
+		"tones": [1, 1],
+		"en": "Company, office",
+		"es": "Empresa, oficina",
+		"breakdown": [
+			{
+				"character": "公",
+				"radical": "八",
+				"radicalMeaning": {
+					"en": "public/shared",
+					"es": "público/común"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "司",
+				"radical": "口",
+				"radicalMeaning": {
+					"en": "manage/office",
+					"es": "gestionar/oficina"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_yinhang",
+		"characters": "银行",
+		"pinyin": "yínháng",
+		"syllables": ["yin", "hang"],
+		"tones": [2, 2],
+		"en": "Bank",
+		"es": "Banco",
+		"breakdown": [
+			{
+				"character": "银",
+				"radical": "钅",
+				"radicalMeaning": {
+					"en": "metal/silver",
+					"es": "metal/plata"
+				},
+				"phonetic": "艮",
+				"phoneticHint": "gèn"
+			},
+			{
+				"character": "行",
+				"radical": "行",
+				"radicalMeaning": {
+					"en": "walk/row/bank",
+					"es": "caminar/fila/banco"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_jichang",
+		"characters": "机场",
+		"pinyin": "jīchǎng",
+		"syllables": ["ji", "chang"],
+		"tones": [1, 3],
+		"en": "Airport",
+		"es": "Aeropuerto",
+		"breakdown": [
+			{
+				"character": "机",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "wood/machine",
+					"es": "madera/máquina"
+				},
+				"phonetic": "几",
+				"phoneticHint": "jī"
+			},
+			{
+				"character": "场",
+				"radical": "土",
+				"radicalMeaning": {
+					"en": "earth/field",
+					"es": "tierra/campo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_chezhan",
+		"characters": "车站",
+		"pinyin": "chēzhàn",
+		"syllables": ["che", "zhan"],
+		"tones": [1, 4],
+		"en": "Bus or train station",
+		"es": "Estación",
+		"breakdown": [
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": {
+					"en": "vehicle/wheel",
+					"es": "vehículo/rueda"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "站",
+				"radical": "立",
+				"radicalMeaning": {
+					"en": "stand/station",
+					"es": "pararse/estación"
+				},
+				"phonetic": "占",
+				"phoneticHint": "zhàn"
+			}
+		]
+	},
+	{
+		"id": "wb12_gongyuan",
+		"characters": "公园",
+		"pinyin": "gōngyuán",
+		"syllables": ["gong", "yuan"],
+		"tones": [1, 2],
+		"en": "Park",
+		"es": "Parque",
+		"breakdown": [
+			{
+				"character": "公",
+				"radical": "八",
+				"radicalMeaning": {
+					"en": "public/shared",
+					"es": "público/común"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "园",
+				"radical": "囗",
+				"radicalMeaning": {
+					"en": "enclosure/garden",
+					"es": "recinto/jardín"
+				},
+				"phonetic": "元",
+				"phoneticHint": "yuán"
+			}
+		]
+	},
+	{
+		"id": "wb12_zhongguo",
+		"characters": "中国",
+		"pinyin": "Zhōngguó",
+		"syllables": ["zhong", "guo"],
+		"tones": [1, 2],
+		"en": "China",
+		"es": "China",
+		"breakdown": [
+			{
+				"character": "中",
+				"radical": "丨",
+				"radicalMeaning": {
+					"en": "center",
+					"es": "centro"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "国",
+				"radical": "囗",
+				"radicalMeaning": {
+					"en": "enclosure/country",
+					"es": "recinto/país"
+				},
+				"phonetic": "玉",
+				"phoneticHint": "yù"
+			}
+		]
+	},
+	{
+		"id": "wb12_beijing",
+		"characters": "北京",
+		"pinyin": "Běijīng",
+		"syllables": ["bei", "jing"],
+		"tones": [3, 1],
+		"en": "Beijing",
+		"es": "Pekín",
+		"breakdown": [
+			{
+				"character": "北",
+				"radical": "匕",
+				"radicalMeaning": {
+					"en": "north",
+					"es": "norte"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "京",
+				"radical": "亠",
+				"radicalMeaning": {
+					"en": "capital",
+					"es": "capital"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_fangjian",
+		"characters": "房间",
+		"pinyin": "fángjiān",
+		"syllables": ["fang", "jian"],
+		"tones": [2, 1],
+		"en": "Room",
+		"es": "Habitación",
+		"breakdown": [
+			{
+				"character": "房",
+				"radical": "户",
+				"radicalMeaning": {
+					"en": "door/house",
+					"es": "puerta/casa"
+				},
+				"phonetic": "方",
+				"phoneticHint": "fāng"
+			},
+			{
+				"character": "间",
+				"radical": "门",
+				"radicalMeaning": {
+					"en": "gate",
+					"es": "puerta"
+				},
+				"phonetic": "日",
+				"phoneticHint": "rì"
+			}
+		]
+	},
+	{
+		"id": "wb12_men",
+		"characters": "门",
+		"pinyin": "mén",
+		"syllables": ["men"],
+		"tones": [2],
+		"en": "Door, gate",
+		"es": "Puerta",
+		"breakdown": [
+			{
+				"character": "门",
+				"radical": "门",
+				"radicalMeaning": {
+					"en": "gate/door",
+					"es": "puerta"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_lu",
+		"characters": "路",
+		"pinyin": "lù",
+		"syllables": ["lu"],
+		"tones": [4],
+		"en": "Road, street",
+		"es": "Camino, calle",
+		"breakdown": [
+			{
+				"character": "路",
+				"radical": "足",
+				"radicalMeaning": {
+					"en": "foot/road",
+					"es": "pie/camino"
+				},
+				"phonetic": "各",
+				"phoneticHint": "gè"
+			}
+		]
+	},
+	{
+		"id": "wb12_che",
+		"characters": "车",
+		"pinyin": "chē",
+		"syllables": ["che"],
+		"tones": [1],
+		"en": "Car, vehicle",
+		"es": "Coche, vehículo",
+		"breakdown": [
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": {
+					"en": "vehicle/wheel",
+					"es": "vehículo/rueda"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_huoche",
+		"characters": "火车",
+		"pinyin": "huǒchē",
+		"syllables": ["huo", "che"],
+		"tones": [3, 1],
+		"en": "Train",
+		"es": "Tren",
+		"breakdown": [
+			{
+				"character": "火",
+				"radical": "火",
+				"radicalMeaning": {
+					"en": "fire",
+					"es": "fuego"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": {
+					"en": "vehicle/wheel",
+					"es": "vehículo/rueda"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_feiji",
+		"characters": "飞机",
+		"pinyin": "fēijī",
+		"syllables": ["fei", "ji"],
+		"tones": [1, 1],
+		"en": "Airplane",
+		"es": "Avión",
+		"breakdown": [
+			{
+				"character": "飞",
+				"radical": "飞",
+				"radicalMeaning": {
+					"en": "fly",
+					"es": "volar"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "机",
+				"radical": "木",
+				"radicalMeaning": {
+					"en": "wood/machine",
+					"es": "madera/máquina"
+				},
+				"phonetic": "几",
+				"phoneticHint": "jī"
+			}
+		]
+	},
+	{
+		"id": "wb12_chuzuche",
+		"characters": "出租车",
+		"pinyin": "chūzūchē",
+		"syllables": ["chu", "zu", "che"],
+		"tones": [1, 1, 1],
+		"en": "Taxi",
+		"es": "Taxi",
+		"breakdown": [
+			{
+				"character": "出",
+				"radical": "凵",
+				"radicalMeaning": {
+					"en": "go out",
+					"es": "salir"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "租",
+				"radical": "禾",
+				"radicalMeaning": {
+					"en": "grain/rent",
+					"es": "grano/alquiler"
+				},
+				"phonetic": "且",
+				"phoneticHint": "qiě"
+			},
+			{
+				"character": "车",
+				"radical": "车",
+				"radicalMeaning": {
+					"en": "vehicle/wheel",
+					"es": "vehículo/rueda"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_xiayu",
+		"characters": "下雨",
+		"pinyin": "xiàyǔ",
+		"syllables": ["xia", "yu"],
+		"tones": [4, 3],
+		"en": "To rain",
+		"es": "Llover",
+		"breakdown": [
+			{
+				"character": "下",
+				"radical": "一",
+				"radicalMeaning": {
+					"en": "below/down",
+					"es": "abajo"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "雨",
+				"radical": "雨",
+				"radicalMeaning": {
+					"en": "rain",
+					"es": "lluvia"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_feng",
+		"characters": "风",
+		"pinyin": "fēng",
+		"syllables": ["feng"],
+		"tones": [1],
+		"en": "Wind",
+		"es": "Viento",
+		"breakdown": [
+			{
+				"character": "风",
+				"radical": "风",
+				"radicalMeaning": {
+					"en": "wind",
+					"es": "viento"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			}
+		]
+	},
+	{
+		"id": "wb12_taiyang",
+		"characters": "太阳",
+		"pinyin": "tàiyáng",
+		"syllables": ["tai", "yang"],
+		"tones": [4, 2],
+		"en": "Sun",
+		"es": "Sol",
+		"breakdown": [
+			{
+				"character": "太",
+				"radical": "大",
+				"radicalMeaning": {
+					"en": "big",
+					"es": "grande"
+				},
+				"phonetic": null,
+				"phoneticHint": null
+			},
+			{
+				"character": "阳",
+				"radical": "阝",
+				"radicalMeaning": {
+					"en": "mound/sun",
+					"es": "colina/sol"
+				},
+				"phonetic": "日",
+				"phoneticHint": "rì"
+			}
+		]
+	}
+]

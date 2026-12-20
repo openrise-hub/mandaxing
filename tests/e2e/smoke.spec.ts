@@ -26,9 +26,30 @@ test("persists the language choice across reloads", async ({ page }) => {
 	await expect(
 		page.getByRole("heading", { name: "Tonos y Pinyin" }),
 	).toBeVisible();
+	await expect
+		.poll(async () =>
+			page.evaluate(
+				() =>
+					new Promise((resolve) => {
+						const req = indexedDB.open("mandaxing");
+						req.onerror = () => resolve(null);
+						req.onsuccess = () => {
+							const db = req.result;
+							if (!db.objectStoreNames.contains("preferences")) {
+								resolve(null);
+								return;
+							}
+							const tx = db.transaction("preferences", "readonly");
+							const getReq = tx.objectStore("preferences").get("locale");
+							getReq.onsuccess = () => resolve(getReq.result?.value ?? null);
+							getReq.onerror = () => resolve(null);
+						};
+					}),
+			),
+		)
+		.toBe("es");
 
 	await page.reload();
-	await page.getByRole("button", { name: "Tonos", exact: true }).click();
 	await expect(
 		page.getByRole("heading", { name: "Tonos y Pinyin" }),
 	).toBeVisible();
