@@ -47,6 +47,7 @@ describe("card factory", () => {
 			lapses: 0,
 		});
 		expect(card.due.getTime()).toBe(NOW.getTime());
+		expect(card.elapsedDays).toBe(0);
 	});
 
 	it("never schedules beyond the maximum interval", () => {
@@ -96,6 +97,8 @@ describe("interval transitions", () => {
 		expect(second.card.state).toBe(State.Review);
 		expect(second.card.reps).toBe(first.card.reps + 1);
 		expect(second.card.due.getTime()).toBeGreaterThan(first.card.due.getTime());
+		expect(Number.isInteger(second.card.elapsedDays)).toBe(true);
+		expect(second.card.elapsedDays).toBeGreaterThanOrEqual(0);
 	});
 });
 
