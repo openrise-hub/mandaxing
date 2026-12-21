@@ -33,7 +33,7 @@
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
 		"@tailwindcss/vite": "4.3.5",
 		"fake-indexeddb": "6.2.9",
-		"lint-staged": "17.7.0",
+		"lint-staged": "17.7.1",
 		"simple-git-hooks": "2.14.0",
 		"svelte": "5.60.2",
 		"svelte-check": "4.8.0",
