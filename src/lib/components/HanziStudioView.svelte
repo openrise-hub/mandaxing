@@ -98,7 +98,7 @@
 	<StudyGuideBanner module="studio" stepKind="hanzi" />
 
 	<div class="grid items-start gap-6 lg:grid-cols-2">
-		<div class="flex flex-col gap-4">
+		<div class="flex min-w-0 flex-col gap-4">
 			{#if studio.status === "unavailable"}
 				<p class="mech-card p-4 text-sm">{t().hanziStudio.unavailable}</p>
 			{:else if studio.status === "offline"}
@@ -214,7 +214,7 @@
 				{/if}
 			</div>
 		</div>
-		<div class="flex flex-col gap-4">
+		<div class="flex min-w-0 flex-col gap-4">
 			{#if current}
 				<CharacterDecompositionCard
 					character={current.character}

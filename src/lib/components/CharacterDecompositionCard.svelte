@@ -50,8 +50,8 @@
 	{/if}
 	{#if breakdown}
 		<dl class="flex flex-col gap-3 text-sm">
-			<div class="flex items-center gap-3">
-				<dt class="w-40 font-display text-xs font-bold uppercase">
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+				<dt class="min-w-28 sm:w-40 font-display text-xs font-bold">
 					{t().hanziStudio.radicalLabel}
 				</dt>
 				<dd class="flex items-center gap-2">
@@ -59,8 +59,8 @@
 					<span class="text-ink-muted">{radicalMeaning}</span>
 				</dd>
 			</div>
-			<div class="flex items-center gap-3">
-				<dt class="w-40 font-display text-xs font-bold uppercase">
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+				<dt class="min-w-28 sm:w-40 font-display text-xs font-bold">
 					{t().hanziStudio.phoneticLabel}
 				</dt>
 				{#if breakdown.phonetic}
