@@ -177,7 +177,7 @@
 				</div>
 			</div>
 
-			<div class="flex flex-wrap items-center gap-2" role="status" aria-live="polite">
+			<div class="flex flex-wrap items-center gap-2 min-h-7" role="status" aria-live="polite">
 				{#if studio.status === "loading"}
 					<span class="data-pill px-2 py-1 text-xs">{t().common.loading}</span>
 				{/if}
@@ -287,7 +287,7 @@
 							selectedRadical = group.radical;
 						}}
 						aria-pressed={isActiveRad}
-						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {isActiveRad
+						class="content-auto data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {isActiveRad
 							? 'bg-ink text-card'
 							: 'bg-card text-ink hover:bg-panel'}"
 					>
@@ -316,7 +316,7 @@
 					type="button"
 					onclick={() => handleSelectCharacter(entry.character)}
 					aria-pressed={isActive}
-					class="relative w-10 h-10 border-[1.5px] border-ink font-hanzi text-lg font-bold flex items-center justify-center cursor-pointer transition-colors {isActive
+					class="content-auto relative w-10 h-10 border-[1.5px] border-ink font-hanzi text-lg font-bold flex items-center justify-center cursor-pointer transition-colors {isActive
 						? 'bg-ink text-card shadow-[2px_2px_0_0_var(--color-tone-2-strong)]'
 						: isMastered
 							? 'bg-paper text-ink border-success'

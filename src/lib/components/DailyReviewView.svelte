@@ -78,7 +78,18 @@
 	<StudyGuideBanner module="review" />
 
 	{#if review.status === "loading"}
-		<p class="mech-card p-4 text-sm font-sans">{t().common.loading}</p>
+		<div
+			class="mx-auto flex w-full max-w-xl flex-col gap-4"
+			role="status"
+			aria-busy="true"
+			aria-label={t().common.loading}
+		>
+			<div class="mech-card flex flex-col items-center gap-4 p-6">
+				<div class="h-[4.5rem] w-28 bg-panel border border-ink/15 animate-pulse motion-reduce:animate-none"></div>
+				<div class="h-10 w-36 bg-panel border border-ink/15 animate-pulse motion-reduce:animate-none"></div>
+			</div>
+			<div class="mx-auto h-4 w-56 bg-panel/80 animate-pulse motion-reduce:animate-none"></div>
+		</div>
 	{:else if review.status === "offline"}
 		<p class="mech-card p-4 text-sm font-sans">{t().common.offline}</p>
 	{:else if current}

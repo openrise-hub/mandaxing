@@ -57,7 +57,7 @@
 					</tr>
 				{:else}
 					{#each wordMatrix.filteredWords as item (item.id)}
-						<tr class="hover:bg-panel/40 transition-colors">
+						<tr class="content-auto hover:bg-panel/40 transition-colors">
 							<td class="py-3 px-4 font-hanzi text-2xl font-bold text-ink">
 								{item.characters}
 							</td>
