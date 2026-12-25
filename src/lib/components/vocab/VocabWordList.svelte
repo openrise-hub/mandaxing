@@ -28,7 +28,7 @@
 		<button
 			type="button"
 			onclick={() => { wordMatrix.searchQuery = ""; }}
-			class="text-xs font-mono text-ink-muted hover:text-ink cursor-pointer px-1.5 py-0.5"
+			class="min-h-7 min-w-7 inline-flex items-center justify-center text-xs font-mono text-ink-muted hover:text-ink cursor-pointer"
 			aria-label={t().common.clear}
 		>
 			<span aria-hidden="true">×</span>
@@ -57,7 +57,7 @@
 					</tr>
 				{:else}
 					{#each wordMatrix.filteredWords as item (item.id)}
-						<tr class="hover:bg-panel/40 transition-colors">
+						<tr class="content-auto hover:bg-panel/40 transition-colors">
 							<td class="py-3 px-4 font-hanzi text-2xl font-bold text-ink">
 								{item.characters}
 							</td>

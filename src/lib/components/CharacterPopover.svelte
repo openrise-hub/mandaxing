@@ -38,7 +38,7 @@
 		align="start"
 		sideOffset={8}
 		collisionPadding={12}
-		class="mech-card z-50 p-4 w-64 max-w-[calc(100vw-1.5rem)] bg-card shadow-[4px_4px_0px_#1E1B18] flex flex-col gap-3 origin-(--transform-origin) transition-[opacity,transform] duration-150 ease-out data-starting-style:opacity-0 data-starting-style:scale-96 data-ending-style:opacity-0 data-ending-style:scale-96 motion-reduce:transition-none"
+		class="mech-card z-50 p-4 w-64 max-w-[calc(100vw-1.5rem)] bg-card shadow-[4px_4px_0px_#1E1B18] flex flex-col gap-3 overscroll-contain origin-(--transform-origin) transition-[opacity,transform] duration-150 ease-out data-starting-style:opacity-0 data-starting-style:scale-96 data-ending-style:opacity-0 data-ending-style:scale-96 motion-reduce:transition-none"
 	>
 		{#if lookup}
 			<div class="flex items-start justify-between border-b border-ink/15 pb-2 gap-2">
@@ -51,7 +51,7 @@
 					</span>
 				</PopoverTitle>
 				<PopoverClose
-					class="text-sm font-mono text-ink-muted hover:text-ink cursor-pointer px-1.5 py-0.5 leading-none"
+					class="min-h-7 min-w-7 inline-flex items-center justify-center text-sm font-mono text-ink-muted hover:text-ink cursor-pointer leading-none"
 					aria-label={t().common.clear}
 				>
 					×

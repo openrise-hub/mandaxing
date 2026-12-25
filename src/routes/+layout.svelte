@@ -37,21 +37,21 @@
 	<header class="border-ink border-b-[1.5px] bg-card">
 		<ToneStripeBanner />
 		<div
-			class="mx-auto flex w-full max-w-[1280px] items-center justify-between px-4 py-3 md:px-6 lg:px-8"
+			class="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-2 px-3 py-3 sm:px-4 md:px-6 lg:px-8"
 		>
 			<button
 				type="button"
 				onclick={() => appView.set("dashboard")}
-				class="font-display text-xl font-black tracking-tight hover:opacity-75 cursor-pointer text-left transition-opacity"
+				class="font-display text-lg sm:text-xl font-black tracking-tight hover:opacity-75 cursor-pointer text-left transition-opacity"
 			>
 				{t().common.appName}
 			</button>
-			<div class="flex items-center gap-2">
+			<div class="flex items-center gap-1.5 sm:gap-2">
 				<button
 					type="button"
 					onclick={() => appView.set("course")}
 					aria-current={appView.current === "course" ? "page" : undefined}
-					class="mech-btn px-2.5 py-1 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 {appView.current === 'course'
+					class="mech-btn px-2 py-1 sm:px-2.5 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1 sm:gap-1.5 {appView.current === 'course'
 						? 'bg-panel text-ink'
 						: 'bg-card text-ink'}"
 				>

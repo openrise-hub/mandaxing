@@ -23,7 +23,7 @@
 	{#each options as option (option)}
 		<Toggle
 			value={option}
-			class="px-2.5 py-1 font-mono text-xs uppercase cursor-pointer transition-colors border border-transparent bg-transparent font-medium text-ink-muted hover:text-ink data-pressed:bg-card data-pressed:font-bold data-pressed:text-ink data-pressed:border-ink data-pressed:shadow-[1px_1px_0_0_var(--color-ink)]"
+			class="px-2 py-1 sm:px-2.5 font-mono text-xs uppercase cursor-pointer transition-colors border border-transparent bg-transparent font-medium text-ink-muted hover:text-ink data-pressed:bg-card data-pressed:font-bold data-pressed:text-ink data-pressed:border-ink data-pressed:shadow-[1px_1px_0_0_var(--color-ink)]"
 		>
 			{option}
 		</Toggle>

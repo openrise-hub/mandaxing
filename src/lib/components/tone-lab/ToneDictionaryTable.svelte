@@ -177,18 +177,22 @@
 					{t().toneLab.dictionaryTab}
 				</h2>
 				<div class="relative flex items-center">
+					<label for="tone-dict-search" class="sr-only">{t().common.search}</label>
 					<input
-						type="text"
+						id="tone-dict-search"
+						name="syllable-search"
+						type="search"
+						autocomplete="off"
+						spellcheck={false}
 						bind:value={searchQuery}
-						placeholder="{t().common.search}..."
-						class="font-mono text-base sm:text-sm min-h-7 px-2.5 py-1 pr-6 border border-ink/30 bg-card rounded-xs text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-action focus-visible:outline-offset-1 w-36 sm:w-48"
-						aria-label={t().common.search}
+						placeholder="{t().common.search}…"
+						class="font-mono text-base sm:text-sm min-h-7 px-2.5 py-1 pr-8 border border-ink/30 bg-card rounded-xs text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-action focus-visible:outline-offset-1 w-36 sm:w-48"
 					/>
 					{#if searchQuery}
 						<button
 							type="button"
 							onclick={() => { searchQuery = ""; }}
-							class="absolute right-2 text-xs font-bold text-ink-muted hover:text-ink cursor-pointer"
+							class="absolute right-0.5 min-h-7 min-w-7 inline-flex items-center justify-center text-xs font-bold text-ink-muted hover:text-ink cursor-pointer"
 							aria-label={t().common.clear}
 						>
 							✕

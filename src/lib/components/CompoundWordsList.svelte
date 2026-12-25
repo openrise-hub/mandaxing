@@ -15,7 +15,7 @@
 	</h2>
 	<ul class="flex flex-wrap gap-2">
 		{#each items as item (item.id)}
-			<li class="data-pill flex items-baseline gap-2 px-3 py-1.5">
+			<li class="data-pill flex max-w-full flex-wrap items-baseline gap-x-2 gap-y-0.5 px-3 py-1.5">
 				<span class="hanzi text-lg">{item.characters}</span>
 				<span class="font-mono text-xs">{item.pinyin}</span>
 				<span class="text-xs text-ink-muted">
