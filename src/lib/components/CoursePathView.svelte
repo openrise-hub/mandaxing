@@ -409,7 +409,7 @@
 							: 'bg-card'}"
 					>
 						<div class="flex items-center justify-between gap-2">
-							<span class="font-mono text-[11px] font-bold uppercase text-ink-muted">
+							<span class="font-mono text-[11px] font-bold text-ink-muted">
 								{t().course.unitLabel} {String(unit.order).padStart(2, "0")} · {unit.level}
 							</span>
 							<span class="font-mono text-[11px] font-bold tabular-nums {done === 6 ? 'text-success' : 'text-ink'}">

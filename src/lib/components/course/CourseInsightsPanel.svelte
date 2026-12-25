@@ -83,7 +83,7 @@
 <div class="flex flex-col gap-5">
 	<section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.streakCurrent}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
@@ -91,7 +91,7 @@
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.streakLongest}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
@@ -99,7 +99,7 @@
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.stepsLabel}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
@@ -107,7 +107,7 @@
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.checkpointsLabel}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
@@ -115,7 +115,7 @@
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.hanziLabel}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
@@ -123,7 +123,7 @@
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
-			<span class="font-mono text-[11px] uppercase text-ink-muted">
+			<span class="font-mono text-[11px] text-ink-muted">
 				{t().course.insights.reviewsLabel}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">

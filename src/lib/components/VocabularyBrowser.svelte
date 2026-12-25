@@ -109,17 +109,12 @@
 				{/each}
 			</TabsList>
 
-			<div class="flex items-center gap-2">
-				<div role="status" aria-live="polite">
-					{#if wordMatrix.audioUnavailableId}
-						<span class="data-pill bg-alert px-2 py-0.5 text-xs font-bold text-card">
-							{t().common.audioUnavailable}
-						</span>
-					{/if}
-				</div>
-				<span class="font-mono text-xs text-ink-muted tabular-nums">
-					{wordMatrix.activeCategory.items.length} {t().matrix.wordsCount}
-				</span>
+			<div role="status" aria-live="polite">
+				{#if wordMatrix.audioUnavailableId}
+					<span class="data-pill bg-alert px-2 py-0.5 text-xs font-bold text-card">
+						{t().common.audioUnavailable}
+					</span>
+				{/if}
 			</div>
 		</div>
 

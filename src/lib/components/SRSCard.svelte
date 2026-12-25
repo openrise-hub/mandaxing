@@ -44,7 +44,7 @@
 			{#if view.breakdown}
 				<div class="flex flex-wrap items-center justify-center gap-4 text-sm">
 					<span class="flex items-center gap-2">
-						<span class="font-display text-xs font-bold uppercase">
+						<span class="font-display text-xs font-bold">
 							{t().hanziStudio.radicalLabel}
 						</span>
 						<span class="hanzi text-xl leading-none">{view.breakdown.radical}</span>
@@ -52,7 +52,7 @@
 					</span>
 					{#if view.breakdown.phonetic}
 						<span class="flex items-center gap-2">
-							<span class="font-display text-xs font-bold uppercase">
+							<span class="font-display text-xs font-bold">
 								{t().hanziStudio.phoneticLabel}
 							</span>
 							<span class="hanzi text-xl leading-none">{view.breakdown.phonetic}</span>

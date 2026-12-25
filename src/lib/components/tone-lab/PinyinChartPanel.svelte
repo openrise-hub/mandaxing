@@ -85,7 +85,7 @@
 
 	<div class="flex flex-wrap items-center justify-between gap-3 border-y border-ink/15 py-3">
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="font-mono text-xs font-bold uppercase text-ink-muted">
+			<span class="font-mono text-xs font-bold text-ink-muted">
 				{t().toneLab.chartFocusGroup}:
 			</span>
 			<ToggleGroup
@@ -107,7 +107,7 @@
 		</div>
 
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="font-mono text-xs font-bold uppercase text-ink-muted">
+			<span class="font-mono text-xs font-bold text-ink-muted">
 				{t().toneLab.chartActiveTone}:
 			</span>
 			<ToggleGroup
@@ -140,7 +140,7 @@
 		{#if selectedCell}
 			{@const currentCell = selectedCell}
 			<div class="flex flex-wrap items-center gap-2">
-				<span class="font-mono text-xs font-bold uppercase text-ink-muted">
+				<span class="font-mono text-xs font-bold text-ink-muted">
 					{t().toneLab.chartSelectedSyllable}:
 				</span>
 				<span class="data-pill px-2.5 py-0.5 text-sm font-mono font-bold bg-ink text-card">
