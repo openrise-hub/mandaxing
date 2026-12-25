@@ -214,8 +214,7 @@ export const en: TranslationSchema = {
 		hanziTitle: "Hanzi",
 		sentencesTitle: "Sentences",
 		vocabularyTitle: "Vocabulary",
-		reviewTitle: "Daily Review",
-		dueBadge: "Due",
+		studyPathTitle: "Study Path",
 		readerTitle: "Graded Reader",
 	},
 	matrix: {
@@ -342,6 +341,7 @@ export const en: TranslationSchema = {
 		subtitle:
 			"Follow 16 step-by-step HSK 1-2 units combining grammar, tones, vocabulary, writing, syntax, and stories.",
 		bannerLabel: "Guided Path",
+		startHereBadge: "Start Here",
 		startCourse: "Start Unit 1",
 		continueStep: "Continue",
 		viewCourse: "All 16 Units",

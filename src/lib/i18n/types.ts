@@ -199,8 +199,7 @@ export interface TranslationSchema {
 		hanziTitle: string;
 		sentencesTitle: string;
 		vocabularyTitle: string;
-		reviewTitle: string;
-		dueBadge: string;
+		studyPathTitle: string;
 		readerTitle: string;
 	};
 	matrix: {
@@ -321,6 +320,7 @@ export interface TranslationSchema {
 		title: string;
 		subtitle: string;
 		bannerLabel: string;
+		startHereBadge: string;
 		startCourse: string;
 		continueStep: string;
 		viewCourse: string;

@@ -217,8 +217,7 @@ export const es: TranslationSchema = {
 		hanziTitle: "Caracteres",
 		sentencesTitle: "Oraciones",
 		vocabularyTitle: "Vocabulario",
-		reviewTitle: "Repaso Diario",
-		dueBadge: "Pendientes",
+		studyPathTitle: "Ruta de Estudio",
 		readerTitle: "Lecturas Graduadas",
 	},
 	matrix: {
@@ -346,6 +345,7 @@ export const es: TranslationSchema = {
 		subtitle:
 			"Sigue 16 unidades paso a paso (HSK 1-2) que combinan gramática, tonos, vocabulario, escritura, sintaxis y lecturas.",
 		bannerLabel: "Ruta Guiada",
+		startHereBadge: "Empieza Aquí",
 		startCourse: "Empezar Unidad 1",
 		continueStep: "Continuar",
 		viewCourse: "Ver 16 Unidades",
