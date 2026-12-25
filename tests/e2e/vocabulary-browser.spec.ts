@@ -49,4 +49,27 @@ test.describe("Vocabulary browser workspace", () => {
 			page.getByRole("cell", { name: "他", exact: true }),
 		).toBeVisible();
 	});
+
+	test("groups word types and topics and opens word detail dialog", async ({
+		page,
+	}) => {
+		await expect(page.getByText("Word Types", { exact: true })).toBeVisible();
+		await expect(page.getByText("Topics", { exact: true })).toBeVisible();
+
+		await page.getByRole("button", { name: "我", exact: true }).click();
+		const dialog = page.getByRole("dialog");
+		await expect(dialog).toBeVisible();
+		await expect(dialog.getByText("Pronouns")).toBeVisible();
+		await expect(dialog.getByText("Example sentences")).toBeVisible();
+
+		await page.keyboard.press("Escape");
+		await expect(dialog).not.toBeVisible();
+
+		await page.getByRole("button", { name: "我", exact: true }).click();
+		await expect(dialog).toBeVisible();
+		await dialog.getByRole("button", { name: "Trace in Hanzi Studio" }).click();
+		await expect(
+			page.getByRole("heading", { name: "Hanzi Blueprint Studio" }),
+		).toBeVisible();
+	});
 });

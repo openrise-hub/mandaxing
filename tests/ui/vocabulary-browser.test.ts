@@ -22,6 +22,8 @@ describe("Vocabulary Browser and Word Matrix", () => {
 		expect(body).toContain("Dictation");
 		expect(body).toContain("All Levels");
 		expect(body).toContain("HSK 2");
+		expect(body).toContain("Word Types");
+		expect(body).toContain("Topics");
 		expect(body).toContain("Pronouns");
 		expect(body).toContain("我");
 		expect(body).toContain("wǒ");

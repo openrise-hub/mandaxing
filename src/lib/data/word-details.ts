@@ -80,7 +80,9 @@ export function findWordExamples(
 
 	for (const item of syntaxSentences as SyntaxEntry[]) {
 		if (!item.targetCharacters.includes(characters)) continue;
-		const chipMap = new Map(item.wordPool.map((chip) => [chip.id, chip.pinyin]));
+		const chipMap = new Map(
+			item.wordPool.map((chip) => [chip.id, chip.pinyin]),
+		);
 		const pinyin = item.targetOrder
 			.map((id) => chipMap.get(id) ?? "")
 			.filter(Boolean)

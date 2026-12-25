@@ -1,7 +1,16 @@
 <script lang="ts">
+	import WordDetailDialog from "#lib/components/vocab/WordDetailDialog.svelte";
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { wordMatrix } from "#lib/state/word-matrix.svelte";
+
+	let selectedWord = $state<AnyWordBankItem | null>(null);
+	let detailOpen = $state(false);
+
+	function openWordDetail(item: AnyWordBankItem): void {
+		selectedWord = item;
+		detailOpen = true;
+	}
 
 	function itemMeaning(item: AnyWordBankItem): string {
 		return i18n.current === "es" ? item.es : item.en;
@@ -56,14 +65,27 @@
 				{:else}
 					{#each wordMatrix.filteredWords as item (item.id)}
 						<tr class="content-auto hover:bg-panel/40 transition-colors">
-							<td class="py-3 px-4 font-hanzi text-2xl font-bold text-ink">
-								{item.characters}
+							<td class="px-4 font-hanzi text-2xl font-bold text-ink">
+								<button
+									type="button"
+									onclick={() => openWordDetail(item)}
+									class="w-full min-h-[44px] py-2 text-left cursor-pointer hover:text-action transition-colors"
+								>
+									{item.characters}
+								</button>
 							</td>
 							<td class="py-3 px-4 font-mono text-sm font-medium text-ink">
 								{item.pinyin}
 							</td>
-							<td class="py-3 px-4 font-sans text-sm text-ink-muted">
-								{itemMeaning(item)}
+							<td class="px-4 font-sans text-sm text-ink-muted">
+								<button
+									type="button"
+									onclick={() => openWordDetail(item)}
+									class="w-full min-h-[44px] py-2 text-left flex items-center justify-between gap-2 cursor-pointer hover:text-ink transition-colors"
+								>
+									<span>{itemMeaning(item)}</span>
+									<span class="font-mono text-xs opacity-60 shrink-0" aria-hidden="true">›</span>
+								</button>
 							</td>
 							<td class="py-3 px-4 text-right">
 								<button
@@ -87,3 +109,12 @@
 		</table>
 	</div>
 </div>
+
+<WordDetailDialog
+	item={selectedWord}
+	category={wordMatrix.activeCategory}
+	open={detailOpen}
+	onOpenChange={(next) => {
+		detailOpen = next;
+	}}
+/>
