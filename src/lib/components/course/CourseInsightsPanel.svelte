@@ -225,10 +225,9 @@
 							type="button"
 							onclick={() => openRecommendation(spot)}
 							aria-label="{t().course.insights.practiceNow}: {i18n.locale === 'es' ? spot.labelEs : spot.labelEn}"
-							class="mech-btn self-start px-3 py-1.5 font-display text-xs font-bold bg-action text-card cursor-pointer inline-flex items-center gap-1"
+							class="mech-btn self-start px-3 py-1.5 font-display text-xs font-bold bg-action text-card cursor-pointer"
 						>
-							<span>{t().course.insights.practiceNow}</span>
-							<span aria-hidden="true">→</span>
+							{t().course.insights.practiceNow}
 						</button>
 					</div>
 				{/each}

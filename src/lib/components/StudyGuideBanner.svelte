@@ -90,14 +90,11 @@
 				<button
 					type="button"
 					onclick={() => void completeAndAdvance()}
-					class="mech-btn px-3 py-1 text-xs font-display font-bold bg-action text-card cursor-pointer inline-flex items-center gap-1"
+					class="mech-btn px-3 py-1 text-xs font-display font-bold bg-action text-card cursor-pointer"
 				>
-					<span>
-						{nextTarget
-							? `${t().course.nextStep}: ${t().course.stepLabels[nextTarget.step]}`
-							: t().course.backToCourse}
-					</span>
-					<span aria-hidden="true">→</span>
+					{nextTarget
+						? `${t().course.nextStep}: ${t().course.stepLabels[nextTarget.step]}`
+						: t().course.backToCourse}
 				</button>
 			</div>
 		</div>

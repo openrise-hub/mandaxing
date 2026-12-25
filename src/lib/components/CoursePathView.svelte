@@ -380,12 +380,9 @@
 									type="button"
 									onclick={() => handleOpenStep(activeUnit, step)}
 									aria-label="{step === 'grammar' ? t().course.markComplete : t().course.openStep}: {t().course.stepLabels[step]}"
-									class="mech-btn shrink-0 px-3 py-1.5 font-display text-xs font-bold cursor-pointer bg-panel hover:bg-card text-ink inline-flex items-center gap-1"
+									class="mech-btn shrink-0 px-3 py-1.5 font-display text-xs font-bold cursor-pointer bg-panel hover:bg-card text-ink"
 								>
-									<span>{step === "grammar" ? t().course.markComplete : t().course.openStep}</span>
-									{#if step !== "grammar"}
-										<span aria-hidden="true">→</span>
-									{/if}
+									{step === "grammar" ? t().course.markComplete : t().course.openStep}
 								</button>
 							</div>
 						{/each}
