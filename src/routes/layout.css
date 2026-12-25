@@ -48,6 +48,11 @@
 	border-width: 1.5px;
 }
 
+@utility content-auto {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 44px;
+}
+
 @layer base {
 	html {
 		background-color: var(--color-paper);
@@ -56,12 +61,24 @@
 		font-family: var(--font-sans);
 	}
 
+	@media (pointer: fine) {
+		html {
+			overscroll-behavior: none;
+		}
+	}
+
+	button,
+	a {
+		-webkit-tap-highlight-color: transparent;
+	}
+
 	h1,
 	h2,
 	h3,
 	h4 {
 		font-family: var(--font-display);
 		font-weight: 800;
+		scroll-margin-top: 5rem;
 		text-wrap: balance;
 	}
 
