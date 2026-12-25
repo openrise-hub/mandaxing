@@ -343,8 +343,10 @@ export const es: TranslationSchema = {
 			reader: "Lectura",
 		},
 		stepGoals: {
-			tones: "Escucha los contrastes tonales de esta unidad y prueba Escuchar y Elegir.",
-			vocabulary: "Repasa las palabras de la unidad con audio y ponte a prueba en Aprender o Dictado.",
+			tones:
+				"Escucha los contrastes tonales de esta unidad y prueba Escuchar y Elegir.",
+			vocabulary:
+				"Repasa las palabras de la unidad con audio y ponte a prueba en Aprender o Dictado.",
 			hanzi: "Traza los caracteres objetivo de esta unidad:",
 			sentences: "Arma las oraciones de la unidad en orden S + T + L + V + O.",
 			reader: "Lee y escucha la historia y responde la comprensión lectora.",

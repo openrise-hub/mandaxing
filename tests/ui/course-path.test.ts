@@ -26,7 +26,19 @@ describe("Guided Course and contextual study guides", () => {
 		expect(body).toContain("Story");
 	});
 
-	it("renders StudyGuideBanner with how-it-works guide and active Next Step handoff", () => {
+	it("renders focused Grammar lesson view when activeStep is grammar", () => {
+		course.setActiveStep("unit_01", "grammar");
+		const { body } = render(CoursePathView);
+
+		expect(body).toContain("1/6 · Grammar");
+		expect(body).toContain("Continue to Tones");
+		expect(body).toContain("All 16 Units");
+		expect(body).toContain("Sounds, Tones, and First Greetings");
+		expect(body).not.toContain("Progress &amp; Insights");
+		course.clearActiveStep();
+	});
+
+	it("renders StudyGuideBanner with how-it-works guide, stepper, goal, and active Next Step handoff", () => {
 		course.setActiveStep("unit_01", "vocabulary");
 		const { body } = render(StudyGuideBanner, {
 			props: { module: "matrix", stepKind: "vocabulary" },
@@ -36,7 +48,18 @@ describe("Guided Course and contextual study guides", () => {
 		expect(body).toContain("Unit 01");
 		expect(body).toContain("Next step: Hanzi");
 		expect(body).toContain("Course Path");
+		expect(body).toContain("Review the unit word bank with audio");
 		course.clearActiveStep();
+	});
+
+	it("renders beginner prompt in StudyGuideBanner when opening a module directly with 0 progress", () => {
+		course.clearActiveStep();
+		const { body } = render(StudyGuideBanner, {
+			props: { module: "lab", stepKind: "tones" },
+		});
+
+		expect(body).toContain("New to Mandarin? Follow Unit 1 step by step.");
+		expect(body).toContain("Start Unit 1");
 	});
 
 	it("renders HanziStudioView with stroke demo, blind recall, radical filter, and character index picker", () => {

@@ -342,10 +342,13 @@ export const en: TranslationSchema = {
 		},
 		stepGoals: {
 			tones: "Listen to this unit's tone contrasts, then try Listen and Pick.",
-			vocabulary: "Review the unit word bank with audio, then test yourself in Learn or Dictation.",
+			vocabulary:
+				"Review the unit word bank with audio, then test yourself in Learn or Dictation.",
 			hanzi: "Trace the target characters for this unit:",
-			sentences: "Assemble the unit's example sentences in S + T + L + V + O order.",
-			reader: "Read and listen to the story, then answer the comprehension check.",
+			sentences:
+				"Assemble the unit's example sentences in S + T + L + V + O order.",
+			reader:
+				"Read and listen to the story, then answer the comprehension check.",
 		},
 		levelAll: "All Units",
 		levelHsk1: "HSK 1",
