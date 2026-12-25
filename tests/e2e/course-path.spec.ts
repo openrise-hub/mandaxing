@@ -53,7 +53,10 @@ test.describe("Guided course path and contextual UX", () => {
 		await expect(page.getByText("Unit 01 · 2/6")).toBeVisible();
 		await expect(page.getByRole("button", { name: /✓ Grammar/ })).toBeVisible();
 
-		await page.getByRole("banner").getByRole("button", { name: /^Course/ }).click();
+		await page
+			.getByRole("banner")
+			.getByRole("button", { name: /^Course/ })
+			.click();
 		await expect(
 			page.getByRole("heading", { name: "Guided Mandarin Path" }),
 		).toBeVisible();
@@ -63,7 +66,10 @@ test.describe("Guided course path and contextual UX", () => {
 	test("walks through Guided Course steps, persists progress, and hands off across modules", async ({
 		page,
 	}) => {
-		await page.getByRole("banner").getByRole("button", { name: /^Course/ }).click();
+		await page
+			.getByRole("banner")
+			.getByRole("button", { name: /^Course/ })
+			.click();
 		await expect(
 			page.getByRole("heading", { name: "Guided Mandarin Path" }),
 		).toBeVisible();
