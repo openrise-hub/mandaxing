@@ -125,18 +125,15 @@
 			<p class="font-sans text-xs text-ink-muted">
 				{guide.summary}
 			</p>
-			<ol class="grid grid-cols-1 md:grid-cols-3 gap-2.5 list-none p-0 m-0">
-				{#each guide.steps as stepText, idx (stepText)}
-					<li class="bg-paper/70 border border-ink/20 p-2.5 flex items-start gap-2">
-						<span class="data-pill px-1.5 py-0.5 text-[10px] font-mono font-bold bg-card text-ink shrink-0">
-							0{idx + 1}
-						</span>
+			<ul class="grid grid-cols-1 md:grid-cols-3 gap-2.5 list-none p-0 m-0">
+				{#each guide.steps as stepText (stepText)}
+					<li class="bg-paper/70 border border-ink/20 p-2.5">
 						<span class="font-sans text-xs text-ink leading-snug">
 							{stepText}
 						</span>
 					</li>
 				{/each}
-			</ol>
+			</ul>
 		</CollapsiblePanel>
 	</Collapsible>
 </div>
