@@ -7,7 +7,6 @@ import {
 	type StudioCharacterEntry,
 } from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
-import { ensureCard } from "#lib/srs/queue";
 import { course } from "#lib/state/course.svelte";
 import {
 	fetchHanziData,
@@ -271,7 +270,6 @@ class HanziStudio {
 					});
 				}
 			});
-			await ensureCard("character", targetCharacter);
 			if (persistedClean) {
 				const next = new Set(this.masteredCharacters);
 				next.add(targetCharacter);

@@ -21,7 +21,6 @@ export const en: TranslationSchema = {
 	navigation: {
 		toneLab: "Pinyin and Tones",
 		hanziStudio: "Hanzi Studio",
-		dailyReview: "Daily Review",
 		singleTones: "Single Tones",
 		tonePairs: "Tone Pairs",
 		minimalPairs: "Minimal Pairs",
@@ -174,28 +173,6 @@ export const en: TranslationSchema = {
 		showHint: "Show hint",
 		practiceBlind: "Practice blind recall",
 	},
-	srs: {
-		title: "Daily Review",
-		subtitle: "Grade each card honestly; the scheduler plans the next review.",
-		dueCount: "Due now",
-		emptyState: "Nothing is due right now. Come back later.",
-		revealAnswer: "Show answer",
-		ratings: {
-			again: "Again",
-			hard: "Hard",
-			good: "Good",
-			easy: "Easy",
-		},
-		minutesUnit: "min",
-		hourUnit: "hr",
-		hoursUnit: "hrs",
-		dayUnit: "day",
-		daysUnit: "days",
-		lessThanAMinute: "under a minute",
-		shortcutsHint: "Press 1 to 4 to grade, Space to show the answer",
-		allCategories: "All categories",
-		openCourseCta: "Continue Guided Course",
-	},
 	backup: {
 		title: "Data backup",
 		exportAction: "Export JSON",
@@ -221,10 +198,8 @@ export const en: TranslationSchema = {
 		title: "Vocabulary Matrix",
 		subtitle: "Core high-yield vocabulary across 20 grammatical categories",
 		searchPlaceholder: "Search by character, pinyin, or meaning…",
-		practiceCategory: "Practice Category",
 		wordCountSingular: "word in category",
 		wordsCount: "words in category",
-		stability: "Stability",
 		character: "Character",
 		pinyin: "Pinyin",
 		meaning: "Meaning",
@@ -400,7 +375,7 @@ export const en: TranslationSchema = {
 				steps: [
 					"Choose a category bank and listen to pronunciation in Word List mode.",
 					"Switch tabs to Flashcards, Learn quiz, or Speed Match to drill active recall.",
-					"Click Practice Category at the bottom to send that exact word bank into Daily Review.",
+					"Use Dictation or switch between word types and topics anytime to revisit words.",
 				],
 			},
 			reader: {
@@ -410,15 +385,6 @@ export const en: TranslationSchema = {
 					"Press play on any sentence at 0.75x or 1.0x speed, and toggle Pinyin only when needed.",
 					"Click any character to open its dictionary popover and jump straight into Hanzi Studio.",
 					"Answer the Comprehension Check questions below each story to confirm understanding.",
-				],
-			},
-			review: {
-				summary:
-					"Daily spaced repetition (FSRS) schedules words and characters right before you forget them.",
-				steps: [
-					"Recall the pronunciation and meaning before clicking Show answer (or pressing Space).",
-					"Grade yourself honestly from 1 (Again) to 4 (Easy) so the scheduler sets the optimal interval.",
-					"Come back daily or filter by a specific Vocabulary category whenever you want focused review.",
 				],
 			},
 		},
@@ -449,7 +415,7 @@ export const en: TranslationSchema = {
 			stepsLabel: "Course steps",
 			checkpointsLabel: "Checkpoints passed",
 			hanziLabel: "Hanzi mastered",
-			reviewsLabel: "Total reviews",
+			activeDaysLabel: "Active days",
 			activityTitle: "14-Day Study Activity",
 			activitySubtitle:
 				"Combined study sessions across tones, Hanzi, reviews, and units",
@@ -471,7 +437,7 @@ export const en: TranslationSchema = {
 		languageSubtitle: "Select between Spanish and English",
 		architectureTitle: "Local-First Architecture",
 		architectureDesc:
-			"All learning data, FSRS retention intervals, and audio evaluations remain strictly inside your browser using IndexedDB. No external tracking or required accounts.",
+			"All learning progress, checkpoints, and audio evaluations remain strictly inside your browser using IndexedDB. No external tracking or required accounts.",
 		back: "Back",
 	},
 };

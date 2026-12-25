@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { Tabs, TabsList, TabsPanel, TabsTab } from "@ui-sdk/svelte/tabs";
 	import { Toggle, ToggleGroup } from "@ui-sdk/svelte/toggle";
-	import { onMount } from "svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
 	import VocabDictation from "#lib/components/vocab/VocabDictation.svelte";
@@ -72,10 +71,6 @@
 			wordMatrix.selectedCategory = match.key;
 		}
 	}
-
-	onMount(() => {
-		void wordMatrix.loadStability();
-	});
 </script>
 
 <div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">

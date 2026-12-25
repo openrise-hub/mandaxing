@@ -21,7 +21,6 @@ export interface TranslationSchema {
 	navigation: {
 		toneLab: string;
 		hanziStudio: string;
-		dailyReview: string;
 		singleTones: string;
 		tonePairs: string;
 		minimalPairs: string;
@@ -160,28 +159,6 @@ export interface TranslationSchema {
 		showHint: string;
 		practiceBlind: string;
 	};
-	srs: {
-		title: string;
-		subtitle: string;
-		dueCount: string;
-		emptyState: string;
-		revealAnswer: string;
-		ratings: {
-			again: string;
-			hard: string;
-			good: string;
-			easy: string;
-		};
-		minutesUnit: string;
-		hourUnit: string;
-		hoursUnit: string;
-		dayUnit: string;
-		daysUnit: string;
-		lessThanAMinute: string;
-		shortcutsHint: string;
-		allCategories: string;
-		openCourseCta: string;
-	};
 	backup: {
 		title: string;
 		exportAction: string;
@@ -206,10 +183,8 @@ export interface TranslationSchema {
 		title: string;
 		subtitle: string;
 		searchPlaceholder: string;
-		practiceCategory: string;
 		wordCountSingular: string;
 		wordsCount: string;
-		stability: string;
 		character: string;
 		pinyin: string;
 		meaning: string;
@@ -351,7 +326,6 @@ export interface TranslationSchema {
 			sentences: { summary: string; steps: [string, string, string] };
 			matrix: { summary: string; steps: [string, string, string] };
 			reader: { summary: string; steps: [string, string, string] };
-			review: { summary: string; steps: [string, string, string] };
 		};
 		tabs: {
 			curriculum: string;
@@ -379,7 +353,7 @@ export interface TranslationSchema {
 			stepsLabel: string;
 			checkpointsLabel: string;
 			hanziLabel: string;
-			reviewsLabel: string;
+			activeDaysLabel: string;
 			activityTitle: string;
 			activitySubtitle: string;
 			toneAccuracyTitle: string;

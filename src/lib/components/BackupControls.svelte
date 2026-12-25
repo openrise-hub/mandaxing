@@ -14,9 +14,7 @@
 	} from "#lib/db/backup";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { course } from "#lib/state/course.svelte";
-	import { review } from "#lib/state/daily-review.svelte";
 	import { studio } from "#lib/state/hanzi-studio.svelte";
-	import { wordMatrix } from "#lib/state/word-matrix.svelte";
 
 	type BackupStatus = "idle" | "success" | "error" | "exportError";
 
@@ -72,8 +70,6 @@
 			await importDatabaseFromJson(payload);
 			await Promise.all([
 				i18n.init(),
-				review.rehydrate(),
-				wordMatrix.loadStability(),
 				studio.refreshMastery(),
 				course.rehydrate(),
 			]);

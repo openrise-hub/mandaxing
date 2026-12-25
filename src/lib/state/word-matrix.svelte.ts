@@ -6,7 +6,6 @@ import {
 	type WordBankDefinition,
 	type WordCategory,
 } from "#lib/data/word-banks";
-import { db } from "#lib/db/database";
 
 export type { WordCategory };
 export type CategoryMeta = WordBankDefinition;
@@ -17,7 +16,6 @@ class WordMatrixState {
 	searchQuery = $state("");
 	playingId = $state<string | null>(null);
 	audioUnavailableId = $state<string | null>(null);
-	stabilityMap = $state<Record<string, number>>({});
 	private player = new AudioPlayer();
 
 	get activeCategory(): CategoryMeta {
@@ -39,19 +37,6 @@ class WordMatrixState {
 				item.en.toLowerCase().includes(rawQuery) ||
 				item.es.toLowerCase().includes(rawQuery),
 		);
-	}
-
-	async loadStability(): Promise<void> {
-		try {
-			const cards = await db.cards.where("itemType").equals("word").toArray();
-			const map: Record<string, number> = {};
-			for (const card of cards) {
-				map[card.itemId] = Math.round(card.stability * 10) / 10;
-			}
-			this.stabilityMap = map;
-		} catch {
-			this.stabilityMap = {};
-		}
 	}
 
 	async playAudio(item: AnyWordBankItem): Promise<void> {
