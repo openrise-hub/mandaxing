@@ -26,6 +26,12 @@
 			? CATEGORIES
 			: CATEGORIES.filter((cat) => cat.level === selectedLevel),
 	);
+	let wordTypeCategories = $derived(
+		visibleCategories.filter((cat) => cat.group === "word-type"),
+	);
+	let topicCategories = $derived(
+		visibleCategories.filter((cat) => cat.group === "topic"),
+	);
 
 	const modes = [
 		{ key: "word-list", labelKey: "wordList" },
@@ -152,17 +158,44 @@
 				value={[wordMatrix.selectedCategory]}
 				onValueChange={handleCategoryChange}
 				aria-label={t().matrix.title}
-				class="flex flex-wrap items-center gap-2"
+				class="flex flex-col gap-2.5"
 			>
-				{#each visibleCategories as cat (cat.key)}
-					<Toggle
-						value={cat.key}
-						class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
-					>
-						{i18n.current === "es" ? cat.labelEs : cat.labelEn}
-						<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
-					</Toggle>
-				{/each}
+				{#if wordTypeCategories.length > 0}
+					<div class="flex flex-col gap-1.5">
+						<span class="font-mono text-[11px] font-bold text-ink-muted">
+							{t().matrix.wordTypesGroup}
+						</span>
+						<div class="flex flex-wrap items-center gap-2">
+							{#each wordTypeCategories as cat (cat.key)}
+								<Toggle
+									value={cat.key}
+									class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+								>
+									{i18n.current === "es" ? cat.labelEs : cat.labelEn}
+									<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
+								</Toggle>
+							{/each}
+						</div>
+					</div>
+				{/if}
+				{#if topicCategories.length > 0}
+					<div class="flex flex-col gap-1.5">
+						<span class="font-mono text-[11px] font-bold text-ink-muted">
+							{t().matrix.topicsGroup}
+						</span>
+						<div class="flex flex-wrap items-center gap-2">
+							{#each topicCategories as cat (cat.key)}
+								<Toggle
+									value={cat.key}
+									class="data-pill px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer data-pressed:bg-card data-pressed:text-ink data-pressed:shadow-[2px_2px_0px_#1E1B18]"
+								>
+									{i18n.current === "es" ? cat.labelEs : cat.labelEn}
+									<span class="ml-1 text-ink-muted font-mono tabular-nums">({cat.items.length})</span>
+								</Toggle>
+							{/each}
+						</div>
+					</div>
+				{/if}
 			</ToggleGroup>
 		</div>
 
