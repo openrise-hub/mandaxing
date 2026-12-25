@@ -226,6 +226,7 @@ export const es: TranslationSchema = {
 		subtitle: "Vocabulario esencial en 20 categorías gramaticales",
 		searchPlaceholder: "Buscar por carácter, pinyin o significado…",
 		practiceCategory: "Practicar Categoría",
+		wordCountSingular: "palabra en categoría",
 		wordsCount: "palabras en categoría",
 		stability: "Estabilidad",
 		character: "Carácter",
@@ -241,6 +242,7 @@ export const es: TranslationSchema = {
 		score: "Puntaje",
 		matchPrompt: "Toca pares coincidentes para despejar el tablero",
 		matchComplete: "Tablero despejado en",
+		secondSingular: "segundo",
 		seconds: "segundos",
 		playAgain: "Jugar de Nuevo",
 		question: "Pregunta",
@@ -446,6 +448,7 @@ export const es: TranslationSchema = {
 		insights: {
 			streakCurrent: "Racha actual",
 			streakLongest: "Mejor racha",
+			dayUnit: "día",
 			daysUnit: "días",
 			stepsLabel: "Pasos completados",
 			checkpointsLabel: "Exámenes aprobados",
@@ -456,6 +459,7 @@ export const es: TranslationSchema = {
 				"Sesiones combinadas entre tonos, Hanzi, repasos y unidades",
 			toneAccuracyTitle: "Precisión Tonal por Tono",
 			earAccuracyLabel: "Precisión auditiva",
+			attemptLabel: "intento",
 			attemptsLabel: "intentos",
 			noToneData:
 				"Graba tu voz en Tonos y Pinyin para medir tu precisión por tono.",

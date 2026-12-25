@@ -2,6 +2,7 @@
 	import { onDestroy } from "svelte";
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { formatUnit } from "#lib/i18n/plural";
 	import { course } from "#lib/state/course.svelte";
 	import { shuffle } from "#lib/utils/shuffle";
 
@@ -154,7 +155,7 @@
 				{t().common.valid}
 			</span>
 			<h3 class="font-display text-2xl font-bold text-ink">
-				{t().matrix.matchComplete} {matchTimerSeconds.toFixed(1)} {t().matrix.seconds}
+				{t().matrix.matchComplete} {matchTimerSeconds.toFixed(1)} {formatUnit(i18n.locale, Number(matchTimerSeconds.toFixed(1)), t().matrix.secondSingular, t().matrix.seconds)}
 			</h3>
 			<button
 				type="button"
