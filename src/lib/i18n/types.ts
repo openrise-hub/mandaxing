@@ -222,6 +222,14 @@ export interface TranslationSchema {
 		levelAll: string;
 		levelHsk1: string;
 		levelHsk2: string;
+		wordTypesGroup: string;
+		topicsGroup: string;
+		wordDetails: string;
+		charactersInWord: string;
+		exampleSentences: string;
+		noExamples: string;
+		taughtInUnits: string;
+		inspectWord: string;
 	};
 	sentenceBuilder: {
 		title: string;
