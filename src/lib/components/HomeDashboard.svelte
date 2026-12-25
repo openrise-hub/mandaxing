@@ -121,7 +121,7 @@
 			>
 				{course.completedCount === 0
 					? t().course.startCourse
-					: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`} →
+					: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`}
 			</button>
 			<button
 				type="button"
@@ -212,14 +212,11 @@
 			<button
 				type="button"
 				onclick={() => launchCourseStep(recommended.unit, recommended.step)}
-				class="mech-btn bg-action text-card px-3.5 py-1.5 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1"
+				class="mech-btn bg-action text-card px-3.5 py-1.5 font-display text-xs font-bold cursor-pointer"
 			>
-				<span>
-					{course.completedCount === 0
-						? t().course.startCourse
-						: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`}
-				</span>
-				<span aria-hidden="true">→</span>
+				{course.completedCount === 0
+					? t().course.startCourse
+					: `${t().course.continueStep}: ${t().course.stepLabels[recommended.step]}`}
 			</button>
 			<button
 				type="button"

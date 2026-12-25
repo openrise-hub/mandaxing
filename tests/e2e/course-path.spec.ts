@@ -99,6 +99,6 @@ test.describe("Guided course path and contextual UX", () => {
 		).toBeVisible();
 
 		await page.getByRole("button", { name: "To a restaurant" }).click();
-		await expect(page.getByText("Correct answer!")).toBeVisible();
+		await expect(page.getByText("Correct answer")).toBeVisible();
 	});
 });

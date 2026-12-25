@@ -8,6 +8,7 @@
 	import { toneBadgeStyle } from "#lib/data/pinyin";
 	import { db } from "#lib/db/database";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { formatCount, formatUnit } from "#lib/i18n/plural";
 	import { appView } from "#lib/state/app-view.svelte";
 	import { course } from "#lib/state/course.svelte";
 	import { review } from "#lib/state/daily-review.svelte";
@@ -87,7 +88,7 @@
 				{t().course.insights.streakCurrent}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
-				{insights.currentStreakDays} <span class="text-xs font-mono font-normal">{t().course.insights.daysUnit}</span>
+				{insights.currentStreakDays} <span class="text-xs font-mono font-normal">{formatUnit(i18n.locale, insights.currentStreakDays, t().course.insights.dayUnit, t().course.insights.daysUnit)}</span>
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
@@ -95,7 +96,7 @@
 				{t().course.insights.streakLongest}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
-				{insights.longestStreakDays} <span class="text-xs font-mono font-normal">{t().course.insights.daysUnit}</span>
+				{insights.longestStreakDays} <span class="text-xs font-mono font-normal">{formatUnit(i18n.locale, insights.longestStreakDays, t().course.insights.dayUnit, t().course.insights.daysUnit)}</span>
 			</span>
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
@@ -190,7 +191,7 @@
 								{stat.attempts > 0 ? `${stat.averageAccuracy}%` : "-"}
 							</span>
 							<span class="font-mono text-[11px] text-ink-muted tabular-nums">
-								{stat.attempts} {t().course.insights.attemptsLabel}
+								{formatCount(i18n.locale, stat.attempts, t().course.insights.attemptLabel, t().course.insights.attemptsLabel)}
 							</span>
 						</div>
 					{/each}
@@ -224,10 +225,9 @@
 							type="button"
 							onclick={() => openRecommendation(spot)}
 							aria-label="{t().course.insights.practiceNow}: {i18n.locale === 'es' ? spot.labelEs : spot.labelEn}"
-							class="mech-btn self-start px-3 py-1.5 font-display text-xs font-bold bg-action text-card cursor-pointer inline-flex items-center gap-1"
+							class="mech-btn self-start px-3 py-1.5 font-display text-xs font-bold bg-action text-card cursor-pointer"
 						>
-							<span>{t().course.insights.practiceNow}</span>
-							<span aria-hidden="true">→</span>
+							{t().course.insights.practiceNow}
 						</button>
 					</div>
 				{/each}

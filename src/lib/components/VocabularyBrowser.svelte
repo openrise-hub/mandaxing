@@ -10,6 +10,7 @@
 	import VocabMatchGame from "#lib/components/vocab/VocabMatchGame.svelte";
 	import VocabWordList from "#lib/components/vocab/VocabWordList.svelte";
 	import { i18n, t } from "#lib/i18n/index.svelte";
+	import { formatCount } from "#lib/i18n/plural";
 	import { CATEGORIES, wordMatrix } from "#lib/state/word-matrix.svelte";
 
 	type MatrixMode =
@@ -83,7 +84,12 @@
 		subtitle={t().matrix.subtitle}
 	>
 		<span class="data-pill px-2.5 py-1 text-xs font-mono tabular-nums font-bold">
-			{wordMatrix.filteredWords.length} {t().matrix.wordsCount}
+			{formatCount(
+				i18n.locale,
+				wordMatrix.filteredWords.length,
+				t().matrix.wordCountSingular,
+				t().matrix.wordsCount,
+			)}
 		</span>
 	</SectionHeader>
 

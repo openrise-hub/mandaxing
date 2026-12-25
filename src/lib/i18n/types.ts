@@ -208,6 +208,7 @@ export interface TranslationSchema {
 		subtitle: string;
 		searchPlaceholder: string;
 		practiceCategory: string;
+		wordCountSingular: string;
 		wordsCount: string;
 		stability: string;
 		character: string;
@@ -223,6 +224,7 @@ export interface TranslationSchema {
 		score: string;
 		matchPrompt: string;
 		matchComplete: string;
+		secondSingular: string;
 		seconds: string;
 		playAgain: string;
 		question: string;
@@ -372,6 +374,7 @@ export interface TranslationSchema {
 		insights: {
 			streakCurrent: string;
 			streakLongest: string;
+			dayUnit: string;
 			daysUnit: string;
 			stepsLabel: string;
 			checkpointsLabel: string;
@@ -381,6 +384,7 @@ export interface TranslationSchema {
 			activitySubtitle: string;
 			toneAccuracyTitle: string;
 			earAccuracyLabel: string;
+			attemptLabel: string;
 			attemptsLabel: string;
 			noToneData: string;
 			weakSpotsTitle: string;

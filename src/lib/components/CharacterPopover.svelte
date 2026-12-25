@@ -68,7 +68,7 @@
 					onclick={practiceCharacter}
 					class="mech-btn w-full py-1.5 font-display text-xs font-bold text-center bg-panel hover:bg-card cursor-pointer transition-colors"
 				>
-					{t().reader.traceInStudio} →
+					{t().reader.traceInStudio}
 				</button>
 			</div>
 		{/if}

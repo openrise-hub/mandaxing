@@ -117,10 +117,9 @@
 			<button
 				type="button"
 				onclick={() => appView.set("course")}
-				class="mech-btn bg-action text-card px-4 py-2 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+				class="mech-btn bg-action text-card px-4 py-2 font-display text-xs font-bold cursor-pointer"
 			>
-				<span>{t().srs.openCourseCta}</span>
-				<span aria-hidden="true">→</span>
+				{t().srs.openCourseCta}
 			</button>
 		</div>
 	{/if}

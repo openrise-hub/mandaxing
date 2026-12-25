@@ -53,7 +53,7 @@ test.describe("Dictation mode and interactive dialogue roleplay", () => {
 		await expect(page.getByText("你是老师吗？")).toBeVisible();
 
 		await page.getByRole("button", { name: /我不是老师，我是学生。/ }).click();
-		await expect(page.getByText("Conversation complete!")).toBeVisible();
+		await expect(page.getByText("Conversation complete")).toBeVisible();
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		const overflow = await page.evaluate(

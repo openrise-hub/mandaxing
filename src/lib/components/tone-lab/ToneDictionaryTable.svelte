@@ -29,7 +29,7 @@
 		{ key: "jqx", label: "j, q, x", test: (s) => /^(j|q|x)/.test(s) },
 		{ key: "zhchshr", label: "zh, ch, sh, r", test: (s) => /^(zh|ch|sh|r)/.test(s) },
 		{ key: "zcs", label: "z, c, s", test: (s) => /^(z(?!h)|c(?!h)|s(?!h))/.test(s) },
-		{ key: "vowels", label: "a, o, e... / w, y", test: (s) => /^(a|o|e|w|y)/.test(s) },
+		{ key: "vowels", label: "a, o, e… / w, y", test: (s) => /^(a|o|e|w|y)/.test(s) },
 	];
 
 	const toneKeys = {
@@ -259,7 +259,7 @@
 							selectedPairStartFilter = selectedPairStartFilter === toneNum ? null : toneNum;
 						}}
 					>
-						T{toneNum} + ...
+						T{toneNum} + …
 					</button>
 				{/each}
 			</div>
