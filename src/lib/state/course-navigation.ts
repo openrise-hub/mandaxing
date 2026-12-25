@@ -41,3 +41,9 @@ export function launchCourseStep(unit: CourseUnit, step: CourseStepKind): void {
 	gradedReader.selectPassageById(unit.passageId);
 	appView.set("reader");
 }
+
+export function launchUnitCheckpoint(unit: CourseUnit): void {
+	course.clearActiveStep();
+	course.openCheckpoint(unit.id);
+	appView.set("course");
+}

@@ -319,6 +319,9 @@ export const en: TranslationSchema = {
 		startHereBadge: "Start Here",
 		startCourse: "Start Unit 1",
 		continueStep: "Continue",
+		continueToTones: "Continue to Tones",
+		takeCheckpointNext: "Take Unit Checkpoint",
+		beginnerPrompt: "New to Mandarin? Follow Unit 1 step by step.",
 		viewCourse: "All 16 Units",
 		unitLabel: "Unit",
 		stepsCompleted: "steps",
@@ -336,6 +339,16 @@ export const en: TranslationSchema = {
 			hanzi: "Hanzi",
 			sentences: "Sentences",
 			reader: "Story",
+		},
+		stepGoals: {
+			tones: "Listen to this unit's tone contrasts, then try Listen and Pick.",
+			vocabulary:
+				"Review the unit word bank with audio, then test yourself in Learn or Dictation.",
+			hanzi: "Trace the target characters for this unit:",
+			sentences:
+				"Assemble the unit's example sentences in S + T + L + V + O order.",
+			reader:
+				"Read and listen to the story, then answer the comprehension check.",
 		},
 		levelAll: "All Units",
 		levelHsk1: "HSK 1",

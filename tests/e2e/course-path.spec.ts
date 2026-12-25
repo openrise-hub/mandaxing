@@ -37,10 +37,39 @@ test.describe("Guided course path and contextual UX", () => {
 		).toBeVisible();
 	});
 
+	test("opens focused lesson runner from Study Path and advances into Tone Lab", async ({
+		page,
+	}) => {
+		await page.getByRole("button", { name: "Study Path", exact: true }).click();
+		await expect(page.getByText("1/6 · Grammar")).toBeVisible();
+		await expect(
+			page.getByRole("heading", { name: "Sounds, Tones, and First Greetings" }),
+		).toBeVisible();
+
+		await page.getByRole("button", { name: "Continue to Tones" }).click();
+		await expect(
+			page.getByRole("heading", { name: "Pinyin and Tones" }),
+		).toBeVisible();
+		await expect(page.getByText("Unit 01 · 2/6")).toBeVisible();
+		await expect(page.getByRole("button", { name: /✓ Grammar/ })).toBeVisible();
+
+		await page
+			.getByRole("banner")
+			.getByRole("button", { name: /^Course/ })
+			.click();
+		await expect(
+			page.getByRole("heading", { name: "Guided Mandarin Path" }),
+		).toBeVisible();
+		await expect(page.getByText("1 / 96 steps")).toBeVisible();
+	});
+
 	test("walks through Guided Course steps, persists progress, and hands off across modules", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: /^Course/ }).click();
+		await page
+			.getByRole("banner")
+			.getByRole("button", { name: /^Course/ })
+			.click();
 		await expect(
 			page.getByRole("heading", { name: "Guided Mandarin Path" }),
 		).toBeVisible();

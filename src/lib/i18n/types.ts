@@ -298,6 +298,9 @@ export interface TranslationSchema {
 		startHereBadge: string;
 		startCourse: string;
 		continueStep: string;
+		continueToTones: string;
+		takeCheckpointNext: string;
+		beginnerPrompt: string;
 		viewCourse: string;
 		unitLabel: string;
 		stepsCompleted: string;
@@ -310,6 +313,13 @@ export interface TranslationSchema {
 		backToCourse: string;
 		stepLabels: {
 			grammar: string;
+			tones: string;
+			vocabulary: string;
+			hanzi: string;
+			sentences: string;
+			reader: string;
+		};
+		stepGoals: {
 			tones: string;
 			vocabulary: string;
 			hanzi: string;

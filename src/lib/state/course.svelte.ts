@@ -20,6 +20,7 @@ class CourseState {
 	completedSteps = $state<Set<string>>(new Set());
 	checkpointResults = $state<Map<string, CheckpointResultRecord>>(new Map());
 	activeStep = $state<GuidedStepRef | null>(null);
+	pendingCheckpointUnitId = $state<string | null>(null);
 	loaded = $state(false);
 
 	async init(): Promise<void> {
@@ -245,6 +246,16 @@ class CourseState {
 
 	clearActiveStep(): void {
 		this.activeStep = null;
+	}
+
+	openCheckpoint(unitId: string): void {
+		this.pendingCheckpointUnitId = unitId;
+	}
+
+	consumePendingCheckpoint(): string | null {
+		const target = this.pendingCheckpointUnitId;
+		this.pendingCheckpointUnitId = null;
+		return target;
 	}
 }
 
