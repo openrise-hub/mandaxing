@@ -22,30 +22,25 @@ test.describe("Guided course path and contextual UX", () => {
 		await page.goto("/");
 	});
 
-	test("displays front-page Guided Path strip while keeping all 6 study emblems", async ({
-		page,
-	}) => {
-		await expect(
-			page.getByText(/Guided Path · Unit 1\/16/i).filter({ visible: true }),
-		).toBeVisible();
-		await expect(
-			page.getByRole("button", { name: /Start Unit 1/i }),
-		).toBeVisible();
-		await expect(
-			page.getByRole("button", { name: "All 16 Units" }),
-		).toBeVisible();
-		await expect(
-			page.getByRole("button", { name: "Daily Review", exact: true }),
-		).toBeVisible();
+	test("displays Study Path hero and all 5 study emblems", async ({ page }) => {
+		const pathBtn = page.getByRole("button", {
+			name: "Study Path",
+			exact: true,
+		});
+		await expect(pathBtn).toBeVisible();
+		await expect(pathBtn).toHaveAccessibleDescription(/Start Here/);
 		await expect(
 			page.getByRole("button", { name: "Tones", exact: true }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("button", { name: "Vocabulary", exact: true }),
 		).toBeVisible();
 	});
 
 	test("walks through Guided Course steps, persists progress, and hands off across modules", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: "All 16 Units" }).click();
+		await page.getByRole("button", { name: /^Course/ }).click();
 		await expect(
 			page.getByRole("heading", { name: "Guided Mandarin Path" }),
 		).toBeVisible();

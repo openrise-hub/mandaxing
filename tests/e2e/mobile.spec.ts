@@ -16,12 +16,12 @@ test.describe("Mobile viewport accessibility and layout", () => {
 		await interceptAudioCdn(page);
 		await page.goto("/");
 
-		const reviewBtn = page.getByRole("button", {
-			name: "Daily Review",
+		const pathBtn = page.getByRole("button", {
+			name: "Study Path",
 			exact: true,
 		});
-		await expect(reviewBtn).toBeVisible();
-		await expect(reviewBtn).toHaveAccessibleDescription(/20 Due/);
+		await expect(pathBtn).toBeVisible();
+		await expect(pathBtn).toHaveAccessibleDescription(/Start Here/);
 
 		const overflow = await page.evaluate(
 			() => document.documentElement.scrollWidth - window.innerWidth,
