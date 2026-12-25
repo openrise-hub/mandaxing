@@ -243,13 +243,20 @@
 
 			{#if dictationMode === "pinyin"}
 				<form onsubmit={submitPinyin} class="flex flex-col gap-3">
+					<label for="dictation-pinyin-input" class="sr-only">
+						{t().matrix.dictationTypePinyin}
+					</label>
 					<input
+						id="dictation-pinyin-input"
+						name="pinyin"
 						type="text"
+						autocomplete="off"
+						spellcheck={false}
+						autocapitalize="none"
 						bind:value={typedAnswer}
 						disabled={answered}
 						placeholder={t().matrix.dictationInputPlaceholder}
-						aria-label={t().matrix.dictationTypePinyin}
-						class="w-full border-[1.5px] border-ink bg-paper px-3.5 py-2.5 font-mono text-base font-bold text-ink focus:outline-none focus:ring-2 focus:ring-action disabled:opacity-80"
+						class="w-full border-[1.5px] border-ink bg-paper px-3.5 py-2.5 font-mono text-base font-bold text-ink focus-visible:outline-2 focus-visible:outline-action focus-visible:outline-offset-1 disabled:opacity-80"
 					/>
 					<div class="flex flex-wrap items-center justify-between gap-2">
 						<span class="font-mono text-xs text-ink-muted">
