@@ -18,6 +18,7 @@
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import {
 		COURSE_STEP_KINDS,
+		COURSE_UNIT_BY_ID,
 		COURSE_UNITS,
 		type CourseStepKind,
 		type CourseUnit,
@@ -50,6 +51,27 @@
 			(filteredUnits[0] as CourseUnit),
 	);
 	let activeCheckpoint = $derived(course.getCheckpointResult(activeUnit.id));
+	let lessonUnit = $derived(
+		course.activeStep?.step === "grammar" && checkpointUnitId === null
+			? (COURSE_UNIT_BY_ID.get(course.activeStep.unitId) ?? null)
+			: null,
+	);
+	let lessonCheckpoint = $derived(
+		lessonUnit ? course.getCheckpointResult(lessonUnit.id) : null,
+	);
+
+	$effect(() => {
+		const pending = course.consumePendingCheckpoint();
+		if (pending) {
+			selectedUnitId = pending;
+			checkpointUnitId = pending;
+		}
+	});
+
+	async function continueFromGrammar(unit: CourseUnit): Promise<void> {
+		await course.markStepComplete(unit.id, "grammar");
+		launchCourseStep(unit, "tones");
+	}
 
 	onMount(() => {
 		void course.init();
@@ -132,6 +154,108 @@
 </script>
 
 <div class="w-full max-w-5xl mx-auto px-4 py-6 md:py-8 flex flex-col gap-6">
+	{#if lessonUnit}
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<div class="flex flex-wrap items-center gap-2">
+				<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold bg-ink text-card">
+					{t().course.unitLabel} {String(lessonUnit.order).padStart(2, "0")} · {lessonUnit.level}
+				</span>
+				<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold bg-card text-ink">
+					1/6 · {t().course.stepLabels.grammar}
+				</span>
+			</div>
+			<button
+				type="button"
+				onclick={() => course.clearActiveStep()}
+				class="mech-btn px-3 py-1.5 font-display text-xs font-bold bg-panel text-ink cursor-pointer"
+			>
+				{t().course.viewCourse}
+			</button>
+		</div>
+
+		<nav aria-label={t().course.title} class="flex flex-wrap items-center gap-1.5">
+			{#each COURSE_STEP_KINDS as step, idx (step)}
+				{@const done = course.isStepComplete(lessonUnit.id, step)}
+				{@const isCurrent = step === "grammar"}
+				<button
+					type="button"
+					onclick={() => launchCourseStep(lessonUnit, step)}
+					aria-current={isCurrent ? "step" : undefined}
+					class="data-pill min-h-8 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer transition-colors {isCurrent
+						? 'bg-ink text-card'
+						: done
+							? 'bg-success text-card'
+							: 'bg-card text-ink hover:bg-panel'}"
+				>
+					{done ? "✓" : idx + 1} {t().course.stepLabels[step]}
+				</button>
+			{/each}
+			<button
+				type="button"
+				onclick={() => {
+					selectedUnitId = lessonUnit.id;
+					checkpointUnitId = lessonUnit.id;
+				}}
+				class="data-pill min-h-8 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer transition-colors {lessonCheckpoint?.passed
+					? 'bg-success text-card'
+					: 'bg-panel text-ink hover:bg-card'}"
+			>
+				{lessonCheckpoint?.passed ? "✓ " : ""}{t().course.checkpoint.passedBadge}
+			</button>
+		</nav>
+
+		<article class="mech-card p-5 md:p-6 bg-card flex flex-col gap-5">
+			<header class="flex flex-col gap-1.5 border-b border-ink/15 pb-4">
+				<h1 class="font-display text-2xl md:text-3xl font-extrabold text-ink">
+					{i18n.locale === "es" ? lessonUnit.titleEs : lessonUnit.titleEn}
+				</h1>
+				<p class="font-sans text-sm text-ink-muted">
+					{i18n.locale === "es" ? lessonUnit.goalEs : lessonUnit.goalEn}
+				</p>
+			</header>
+
+			<section class="flex flex-col gap-3">
+				<h2 class="font-display text-lg font-bold text-ink">
+					{i18n.locale === "es"
+						? lessonUnit.grammar.titleEs
+						: lessonUnit.grammar.titleEn}
+				</h2>
+				<p class="font-sans text-sm md:text-base text-ink leading-relaxed">
+					{i18n.locale === "es"
+						? lessonUnit.grammar.summaryEs
+						: lessonUnit.grammar.summaryEn}
+				</p>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+					{#each lessonUnit.grammar.examples as example (example.hanzi)}
+						<div class="bg-paper border-[1.5px] border-ink p-4 flex flex-col gap-1">
+							<p class="font-hanzi text-2xl font-bold text-ink">{example.hanzi}</p>
+							<p class="font-mono text-sm font-bold text-tone-2-strong">{example.pinyin}</p>
+							<p class="font-sans text-sm text-ink-muted">
+								{i18n.locale === "es" ? example.es : example.en}
+							</p>
+						</div>
+					{/each}
+				</div>
+			</section>
+
+			<div class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/15 pt-4">
+				<button
+					type="button"
+					onclick={() => course.clearActiveStep()}
+					class="mech-btn px-3.5 py-2 font-display text-xs font-bold bg-panel text-ink cursor-pointer"
+				>
+					{t().course.viewCourse}
+				</button>
+				<button
+					type="button"
+					onclick={() => void continueFromGrammar(lessonUnit)}
+					class="mech-btn px-5 py-2.5 font-display text-sm font-bold bg-action text-card cursor-pointer"
+				>
+					{t().course.continueToTones}
+				</button>
+			</div>
+		</article>
+	{:else}
 	<SectionHeader title={t().course.title} subtitle={t().course.subtitle}>
 		<span class="data-pill px-2.5 py-1 text-xs font-mono font-bold tabular-nums">
 			{course.completedCount} / {course.totalSteps} {t().course.stepsCompleted}
@@ -425,4 +549,5 @@
 			<CourseInsightsPanel />
 		</TabsPanel>
 	</Tabs>
+	{/if}
 </div>

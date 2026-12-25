@@ -49,7 +49,10 @@
 			<div class="flex items-center gap-1.5 sm:gap-2">
 				<button
 					type="button"
-					onclick={() => appView.set("course")}
+					onclick={() => {
+						course.clearActiveStep();
+						appView.set("course");
+					}}
 					aria-current={appView.current === "course" ? "page" : undefined}
 					class="mech-btn px-2 py-1 sm:px-2.5 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1 sm:gap-1.5 {appView.current === 'course'
 						? 'bg-panel text-ink'
