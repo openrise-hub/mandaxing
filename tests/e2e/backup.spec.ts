@@ -5,15 +5,11 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	page,
 }) => {
 	await page.goto("/");
-	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 20")).toBeVisible();
+	await page.getByRole("button", { name: /^Course/ }).click();
+	await expect(page.getByText("0 / 96 steps")).toBeVisible();
 
-	await page.getByRole("button", { name: "Show answer" }).click();
-	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 19")).toBeVisible();
-	await page.getByRole("button", { name: "Show answer" }).click();
-	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 18")).toBeVisible();
+	await page.getByRole("button", { name: "Grammar: Mark done" }).click();
+	await expect(page.getByText("1 / 96 steps")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const [download] = await Promise.all([
@@ -28,14 +24,11 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 		unknown
 	>;
 	expect(payload.version).toBe(2);
-	expect((payload.reviews as unknown[]).length).toBe(2);
-	expect((payload.cards as unknown[]).length).toBe(444);
+	expect((payload.lessonProgress as unknown[]).length).toBe(1);
 
-	await page.getByRole("button", { name: "Mandaxing" }).click();
-	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await page.getByRole("button", { name: "Show answer" }).click();
-	await page.keyboard.press("Digit3");
-	await expect(page.getByText("Due now: 17")).toBeVisible();
+	await page.getByRole("button", { name: /^Course/ }).click();
+	await page.getByRole("button", { name: "Tones: Mark done" }).click();
+	await expect(page.getByText("2 / 96 steps")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const importButton = page.getByRole("button", { name: "Import JSON" });
@@ -49,9 +42,8 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	await dialog.getByRole("button", { name: "Cancel" }).click();
 	await expect(dialog).not.toBeVisible();
 
-	await page.getByRole("button", { name: "Mandaxing" }).click();
-	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 17")).toBeVisible();
+	await page.getByRole("button", { name: /^Course/ }).click();
+	await expect(page.getByText("2 / 96 steps")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
@@ -59,25 +51,24 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	await dialog.getByRole("button", { name: "Replace data" }).click();
 	await expect(page.getByText("Backup restored")).toBeVisible();
 
-	await page.getByRole("button", { name: "Mandaxing" }).click();
-	await page.getByRole("button", { name: "Daily Review", exact: true }).click();
-	await expect(page.getByText("Due now: 18")).toBeVisible();
+	await page.getByRole("button", { name: /^Course/ }).click();
+	await expect(page.getByText("1 / 96 steps")).toBeVisible();
 
 	await page.reload();
-	await expect(page.getByText("Due now: 18")).toBeVisible();
+	await expect(page.getByText("1 / 96 steps")).toBeVisible();
 
-	const reviewCount = await page.evaluate(async () => {
+	const progressCount = await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
 			const request = indexedDB.open("mandaxing");
 			request.onsuccess = () => resolve(request.result);
 			request.onerror = () => reject(request.error);
 		});
 		return await new Promise<number>((resolve, reject) => {
-			const transaction = db.transaction("reviews", "readonly");
-			const count = transaction.objectStore("reviews").count();
+			const transaction = db.transaction("lessonProgress", "readonly");
+			const count = transaction.objectStore("lessonProgress").count();
 			count.onsuccess = () => resolve(count.result);
 			count.onerror = () => reject(count.error);
 		});
 	});
-	expect(reviewCount).toBe(2);
+	expect(progressCount).toBe(1);
 });
