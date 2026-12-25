@@ -16,7 +16,6 @@
 		{
 			tone: 1,
 			badge: "T1",
-			colorVar: "var(--color-tone-1)",
 			iconClass: "w-8 h-5 text-tone-1-text",
 			key: "tone1" as const,
 			cueKey: "tone1Cue" as const,
@@ -24,7 +23,6 @@
 		{
 			tone: 2,
 			badge: "T2",
-			colorVar: "var(--color-tone-2)",
 			iconClass: "w-8 h-5 text-tone-2-strong",
 			key: "tone2" as const,
 			cueKey: "tone2Cue" as const,
@@ -32,7 +30,6 @@
 		{
 			tone: 3,
 			badge: "T3",
-			colorVar: "var(--color-tone-3)",
 			iconClass: "w-8 h-5 text-tone-3",
 			key: "tone3" as const,
 			cueKey: "tone3Cue" as const,
@@ -40,7 +37,6 @@
 		{
 			tone: 4,
 			badge: "T4",
-			colorVar: "var(--color-tone-4)",
 			iconClass: "w-8 h-5 text-tone-4",
 			key: "tone4" as const,
 			cueKey: "tone4Cue" as const,
@@ -48,7 +44,6 @@
 		{
 			tone: 0,
 			badge: "T0",
-			colorVar: "var(--color-tone-neutral)",
 			iconClass: "w-8 h-5 text-ink-muted",
 			key: "neutral" as const,
 			cueKey: "neutralCue" as const,
@@ -79,8 +74,7 @@
 			{#each toneCards as card (card.tone)}
 				<button
 					type="button"
-					class="mech-btn p-3 flex flex-col gap-1.5 text-left cursor-pointer border-l-4"
-					style="border-left-color: {card.colorVar};"
+					class="mech-btn p-3 flex flex-col gap-1.5 text-left cursor-pointer"
 					class:ring-2={selectedToneFilter === card.tone}
 					class:ring-action={selectedToneFilter === card.tone}
 					aria-pressed={selectedToneFilter === card.tone}
@@ -122,7 +116,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-			<div class="mech-card p-3.5 flex flex-col gap-1.5 border-l-4" style="border-left-color: var(--color-tone-3);">
+			<div class="mech-card p-3.5 flex flex-col gap-1.5">
 				<div class="font-display text-xs font-bold text-ink flex items-center gap-2">
 					<span class="data-pill px-2 py-0.5 text-xs text-card font-bold bg-tone-3">3 + 3</span>
 					<span>{t().toneLab.pairsGuideSandhiTitle}</span>
@@ -132,7 +126,7 @@
 				</p>
 			</div>
 
-			<div class="mech-card p-3.5 flex flex-col gap-1.5 border-l-4" style="border-left-color: var(--color-tone-neutral);">
+			<div class="mech-card p-3.5 flex flex-col gap-1.5">
 				<div class="font-display text-xs font-bold text-ink flex items-center gap-2">
 					<span class="data-pill px-2 py-0.5 text-xs text-card font-bold bg-ink-muted">T0</span>
 					<span>{t().toneLab.pairsGuideNeutralTitle}</span>
@@ -163,7 +157,7 @@
 		</div>
 
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-			<div class="mech-card p-3 flex flex-col gap-1.5 border-l-4" style="border-left-color: var(--color-tone-1);">
+			<div class="mech-card p-3 flex flex-col gap-1.5">
 				<div class="font-display text-xs font-bold text-ink">
 					{t().toneLab.minimalGuideAspirationTitle}
 				</div>
@@ -172,7 +166,7 @@
 				</p>
 			</div>
 
-			<div class="mech-card p-3 flex flex-col gap-1.5 border-l-4" style="border-left-color: var(--color-tone-2);">
+			<div class="mech-card p-3 flex flex-col gap-1.5">
 				<div class="font-display text-xs font-bold text-ink">
 					{t().toneLab.minimalGuideSibilantsTitle}
 				</div>
@@ -181,7 +175,7 @@
 				</p>
 			</div>
 
-			<div class="mech-card p-3 flex flex-col gap-1.5 border-l-4" style="border-left-color: var(--color-tone-4);">
+			<div class="mech-card p-3 flex flex-col gap-1.5">
 				<div class="font-display text-xs font-bold text-ink">
 					{t().toneLab.minimalGuideTonesTitle}
 				</div>

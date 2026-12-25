@@ -182,7 +182,7 @@
 				{#if turn.speaker === "A"}
 					<div class="self-start max-w-xl mech-card p-4 bg-paper flex flex-col gap-1.5">
 						<div class="flex items-center justify-between gap-3">
-							<span class="font-mono text-[11px] font-bold uppercase text-ink-muted">
+							<span class="font-mono text-[11px] font-bold text-ink-muted">
 								{i18n.current === "es" ? scene.speakerAEs : scene.speakerAEn}
 							</span>
 							<button
@@ -212,7 +212,7 @@
 					{#if chosen}
 						<div class="self-end max-w-xl mech-card p-4 bg-card flex flex-col gap-1.5">
 							<div class="flex items-center justify-between gap-3">
-								<span class="font-mono text-[11px] font-bold uppercase text-success">
+								<span class="font-mono text-[11px] font-bold text-success">
 									{i18n.current === "es" ? scene.speakerBEs : scene.speakerBEn} · {t().reader.roleplayNatural}
 								</span>
 								<button

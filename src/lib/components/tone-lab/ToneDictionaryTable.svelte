@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ToneContourIcon from "#lib/components/tone-lab/ToneContourIcon.svelte";
 	import isolatedTones from "#lib/data/isolated-tones.json";
-	import { normalizePinyinSearch, toneBadgeStyle, toneCssVar } from "#lib/data/pinyin";
+	import { normalizePinyinSearch, toneBadgeStyle } from "#lib/data/pinyin";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { lab, type Stimulus } from "#lib/state/tone-lab.svelte";
 	import type { IsolatedToneItem } from "#lib/types/catalogs";
@@ -344,8 +344,7 @@
 													lab.selectStimulusById(`syl_${item.syllable}-${toneNum}`);
 													void lab.play();
 												}}
-												class="mech-btn min-w-[42px] h-[34px] px-1.5 inline-flex items-center justify-center gap-1 cursor-pointer transition-colors border-l-3 rounded-xs text-xs font-mono font-bold shadow-[2px_2px_0px_#1E1B18]"
-												style="border-left-color: {toneCssVar(toneNum)};"
+												class="mech-btn min-w-[42px] h-[34px] px-1.5 inline-flex items-center justify-center gap-1 cursor-pointer transition-colors rounded-xs text-xs font-mono font-bold shadow-[2px_2px_0px_#1E1B18]"
 												aria-label="{t().common.playAudio}: {variant.pinyin}"
 											>
 												<span class="text-ink">{variant.pinyin}</span>
