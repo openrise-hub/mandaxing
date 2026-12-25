@@ -23,7 +23,7 @@ test.describe("Home dashboard navigation", () => {
 			page.getByRole("button", { name: "Vocabulary", exact: true }),
 		).toBeVisible();
 		await expect(
-			page.getByRole("button", { name: "Daily Review", exact: true }),
+			page.getByRole("button", { name: "Study Path", exact: true }),
 		).toBeVisible();
 		await expect(
 			page.getByRole("button", { name: /Graded Reader/i }),

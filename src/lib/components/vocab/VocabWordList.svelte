@@ -1,5 +1,4 @@
 <script lang="ts">
-	import CategoryReviewButton from "#lib/components/CategoryReviewButton.svelte";
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { wordMatrix } from "#lib/state/word-matrix.svelte";
@@ -44,14 +43,13 @@
 					<th scope="col" class="py-3 px-4">{t().matrix.character}</th>
 					<th scope="col" class="py-3 px-4">{t().matrix.pinyin}</th>
 					<th scope="col" class="py-3 px-4">{t().matrix.meaning}</th>
-					<th scope="col" class="py-3 px-4 text-center">{t().matrix.stability}</th>
 					<th scope="col" class="py-3 px-4 text-right">{t().matrix.audio}</th>
 				</tr>
 			</thead>
 			<tbody class="divide-y divide-ink/15">
 				{#if wordMatrix.filteredWords.length === 0}
 					<tr>
-						<td colspan="5" class="py-8 text-center text-sm text-ink-muted">
+						<td colspan="4" class="py-8 text-center text-sm text-ink-muted">
 							{t().matrix.noResults}
 						</td>
 					</tr>
@@ -66,17 +64,6 @@
 							</td>
 							<td class="py-3 px-4 font-sans text-sm text-ink-muted">
 								{itemMeaning(item)}
-							</td>
-							<td class="py-3 px-4 text-center">
-								{#if wordMatrix.stabilityMap[item.id]}
-									<span class="data-pill px-2 py-0.5 text-xs text-success bg-paper font-mono tabular-nums">
-										{wordMatrix.stabilityMap[item.id]}d
-									</span>
-								{:else}
-									<span class="font-mono text-xs text-ink-muted tabular-nums">
-										-
-									</span>
-								{/if}
 							</td>
 							<td class="py-3 px-4 text-right">
 								<button
@@ -99,6 +86,4 @@
 			</tbody>
 		</table>
 	</div>
-
-	<CategoryReviewButton />
 </div>

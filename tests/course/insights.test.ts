@@ -18,7 +18,6 @@ describe("study insights analytics", () => {
 		const insights = computeStudyInsights({
 			now,
 			nextUnit: unit1,
-			dueCount: 4,
 			calibrations: [
 				{
 					timestamp: day0,
@@ -59,12 +58,38 @@ describe("study insights analytics", () => {
 					correct: false,
 					responseTimeMs: 1100,
 				},
-			],
-			reviews: [
-				{ cardId: 1, reviewTime: olderDay1, rating: 3 },
-				{ cardId: 1, reviewTime: olderDay2, rating: 3 },
-				{ cardId: 1, reviewTime: olderDay3, rating: 3 },
-				{ cardId: 1, reviewTime: olderDay4, rating: 3 },
+				{
+					timestamp: olderDay1,
+					testType: "SINGLE",
+					targetPrompt: "mā",
+					userSelection: "1",
+					correct: true,
+					responseTimeMs: 850,
+				},
+				{
+					timestamp: olderDay2,
+					testType: "SINGLE",
+					targetPrompt: "mā",
+					userSelection: "1",
+					correct: true,
+					responseTimeMs: 850,
+				},
+				{
+					timestamp: olderDay3,
+					testType: "SINGLE",
+					targetPrompt: "mā",
+					userSelection: "1",
+					correct: true,
+					responseTimeMs: 850,
+				},
+				{
+					timestamp: olderDay4,
+					testType: "SINGLE",
+					targetPrompt: "mā",
+					userSelection: "1",
+					correct: true,
+					responseTimeMs: 850,
+				},
 			],
 			characterMastery: [
 				{
@@ -100,15 +125,14 @@ describe("study insights analytics", () => {
 		expect(insights.toneStats.find((s) => s.tone === 3)?.averageAccuracy).toBe(
 			60,
 		);
-		expect(insights.discriminationAccuracy).toBe(50);
+		expect(insights.discriminationAccuracy).toBe(83);
+		expect(insights.totalActiveDays).toBe(7);
+		expect(insights.toneDrillsCount).toBe(9);
 		expect(insights.weakSpots.some((spot) => spot.id === "weak-tone-3")).toBe(
 			true,
 		);
 		expect(
 			insights.weakSpots.some((spot) => spot.id === `weak-hanzi-${unit1.id}`),
 		).toBe(true);
-		expect(insights.weakSpots.some((spot) => spot.id === "weak-srs-due")).toBe(
-			true,
-		);
 	});
 });

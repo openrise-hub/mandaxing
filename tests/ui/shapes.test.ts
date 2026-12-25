@@ -2,9 +2,9 @@ import { render } from "svelte/server";
 import { describe, expect, it } from "vitest";
 import HomeDashboard from "#lib/components/HomeDashboard.svelte";
 import MizigeVisual from "#lib/components/shapes/MizigeVisual.svelte";
+import PathVisual from "#lib/components/shapes/PathVisual.svelte";
 import PerspectiveStripes from "#lib/components/shapes/PerspectiveStripes.svelte";
 import ReaderVisual from "#lib/components/shapes/ReaderVisual.svelte";
-import ReviewVisual from "#lib/components/shapes/ReviewVisual.svelte";
 import SentenceVisual from "#lib/components/shapes/SentenceVisual.svelte";
 import SerpentineRibbon from "#lib/components/shapes/SerpentineRibbon.svelte";
 import TonesVisual from "#lib/components/shapes/TonesVisual.svelte";
@@ -19,7 +19,7 @@ describe("retrofuturistic shape visual components", () => {
 			MizigeVisual,
 			SentenceVisual,
 			VocabularyVisual,
-			ReviewVisual,
+			PathVisual,
 			ReaderVisual,
 		];
 
@@ -30,7 +30,7 @@ describe("retrofuturistic shape visual components", () => {
 		}
 	});
 
-	it("generates unique clipPath IDs across multiple ReviewVisual instances in one document", () => {
+	it("generates unique clipPath IDs across multiple PathVisual instances in one document", () => {
 		const { body } = render(HomeDashboard);
 		const ids = Array.from(body.matchAll(/clipPath id="([^"]+)"/g)).map(
 			(match) => match[1],

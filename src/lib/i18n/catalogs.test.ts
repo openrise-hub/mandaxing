@@ -45,7 +45,6 @@ describe("translation catalogs", () => {
 			"reader",
 			"sentenceBuilder",
 			"settings",
-			"srs",
 			"toneLab",
 		];
 		expect(Object.keys(en).sort()).toEqual(sections);

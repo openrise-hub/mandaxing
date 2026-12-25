@@ -10,7 +10,7 @@ test.describe("Unit checkpoints, insights, and automatic step progress", () => {
 	test("completes a Unit Checkpoint, records score, and renders Progress & Insights cleanly", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: "All 16 Units" }).click();
+		await page.getByRole("button", { name: /^Course/ }).click();
 		await page.getByRole("button", { name: "Take Unit Checkpoint" }).click();
 
 		await expect(
@@ -50,7 +50,7 @@ test.describe("Unit checkpoints, insights, and automatic step progress", () => {
 	test("automatically marks Reader step complete when answering story comprehension questions", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: "All 16 Units" }).click();
+		await page.getByRole("button", { name: /^Course/ }).click();
 		await page
 			.getByRole("button", { name: /Practice/i })
 			.nth(4)

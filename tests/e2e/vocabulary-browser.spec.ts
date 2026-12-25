@@ -49,18 +49,4 @@ test.describe("Vocabulary browser workspace", () => {
 			page.getByRole("cell", { name: "他", exact: true }),
 		).toBeVisible();
 	});
-
-	test("launches targeted review for active category", async ({ page }) => {
-		await page.getByRole("button", { name: /Survival Nouns/i }).click();
-		const reviewBtn = page.getByRole("button", {
-			name: /Practice Category/i,
-		});
-		await expect(reviewBtn).toBeVisible();
-		await reviewBtn.click();
-
-		await expect(
-			page.getByRole("heading", { name: "Daily Review" }),
-		).toBeVisible();
-		await expect(page.getByText("Due now: 16")).toBeVisible();
-	});
 });

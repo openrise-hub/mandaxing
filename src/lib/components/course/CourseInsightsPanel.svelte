@@ -11,18 +11,15 @@
 	import { formatCount, formatUnit } from "#lib/i18n/plural";
 	import { appView } from "#lib/state/app-view.svelte";
 	import { course } from "#lib/state/course.svelte";
-	import { review } from "#lib/state/daily-review.svelte";
 	import { studio } from "#lib/state/hanzi-studio.svelte";
 
 	let insights = $state<StudyInsights>(
 		computeStudyInsights({
 			calibrations: [],
 			discriminationTests: [],
-			reviews: [],
 			characterMastery: [],
 			lessonProgress: [],
 			checkpointResults: [],
-			dueCount: review.dueCount,
 			nextUnit: course.nextRecommendedStep.unit,
 		}),
 	);
@@ -32,14 +29,12 @@
 			const [
 				calibrations,
 				discriminationTests,
-				reviews,
 				characterMastery,
 				lessonProgress,
 				checkpointResults,
 			] = await Promise.all([
 				db.calibrations.toArray(),
 				db.discriminationTests.toArray(),
-				db.reviews.toArray(),
 				db.characterMastery.toArray(),
 				db.lessonProgress.toArray(),
 				db.checkpointResults.toArray(),
@@ -47,11 +42,9 @@
 			insights = computeStudyInsights({
 				calibrations,
 				discriminationTests,
-				reviews,
 				characterMastery,
 				lessonProgress,
 				checkpointResults,
-				dueCount: review.dueCount,
 				nextUnit: course.nextRecommendedStep.unit,
 			});
 		} catch {
@@ -66,9 +59,6 @@
 	function openRecommendation(spot: WeakSpotRecommendation): void {
 		if (spot.targetView === "studio" && spot.targetChar) {
 			void studio.selectCharacter(spot.targetChar);
-		}
-		if (spot.targetView === "review") {
-			review.setCategoryFilter(null);
 		}
 		appView.set(spot.targetView);
 	}
@@ -125,10 +115,10 @@
 		</div>
 		<div class="mech-card p-3.5 bg-card flex flex-col gap-1">
 			<span class="font-mono text-[11px] text-ink-muted">
-				{t().course.insights.reviewsLabel}
+				{t().course.insights.activeDaysLabel}
 			</span>
 			<span class="font-display text-2xl font-bold text-ink tabular-nums">
-				{insights.totalReviewsCount}
+				{insights.totalActiveDays}
 			</span>
 		</div>
 	</section>

@@ -61,7 +61,6 @@
 		"@ui-sdk/core": "0.1.0-beta.25",
 		"@ui-sdk/svelte": "0.1.0-beta.25",
 		"dexie": "4.4.7",
-		"pitchfinder": "2.3.4",
-		"ts-fsrs": "6.0.1"
+		"pitchfinder": "2.3.4"
 	}
 }

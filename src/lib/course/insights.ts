@@ -4,7 +4,6 @@ import type {
 	CheckpointResultRecord,
 	DiscriminationTestRecord,
 	LessonProgressRecord,
-	SRSReviewHistoryRecord,
 	ToneCalibrationRecord,
 } from "#lib/db/database";
 
@@ -22,12 +21,12 @@ export interface ToneStatSummary {
 
 export interface WeakSpotRecommendation {
 	id: string;
-	kind: "tone" | "hanzi" | "review";
+	kind: "tone" | "hanzi";
 	labelEn: string;
 	labelEs: string;
 	detailEn: string;
 	detailEs: string;
-	targetView: "lab" | "studio" | "review";
+	targetView: "lab" | "studio";
 	targetChar?: string;
 }
 
@@ -42,18 +41,16 @@ export interface StudyInsights {
 	masteredCharactersCount: number;
 	completedStepsCount: number;
 	passedCheckpointsCount: number;
-	totalReviewsCount: number;
+	toneDrillsCount: number;
 	weakSpots: WeakSpotRecommendation[];
 }
 
 export interface InsightsInput {
 	calibrations: readonly ToneCalibrationRecord[];
 	discriminationTests: readonly DiscriminationTestRecord[];
-	reviews: readonly SRSReviewHistoryRecord[];
 	characterMastery: readonly CharacterMasteryRecord[];
 	lessonProgress: readonly LessonProgressRecord[];
 	checkpointResults: readonly CheckpointResultRecord[];
-	dueCount: number;
 	nextUnit: CourseUnit;
 	now?: Date;
 }
@@ -83,7 +80,6 @@ export function computeStudyInsights(input: InsightsInput): StudyInsights {
 
 	for (const c of input.calibrations) recordEvent(c.timestamp);
 	for (const d of input.discriminationTests) recordEvent(d.timestamp);
-	for (const r of input.reviews) recordEvent(r.reviewTime);
 	for (const m of input.characterMastery) recordEvent(m.lastPracticed);
 	for (const l of input.lessonProgress) recordEvent(l.completedAt);
 	for (const p of input.checkpointResults) recordEvent(p.completedAt);
@@ -198,19 +194,6 @@ export function computeStudyInsights(input: InsightsInput): StudyInsights {
 		});
 	}
 
-	if (input.dueCount > 0) {
-		weakSpots.push({
-			id: "weak-srs-due",
-			kind: "review",
-			labelEn: `${input.dueCount} SRS Cards Ready`,
-			labelEs: `${input.dueCount} tarjetas pendientes`,
-			detailEn: "Clear due flashcards today to lock in long-term retention.",
-			detailEs:
-				"Completa tus tarjetas pendientes hoy para consolidar la memoria.",
-			targetView: "review",
-		});
-	}
-
 	return {
 		currentStreakDays,
 		longestStreakDays,
@@ -224,7 +207,8 @@ export function computeStudyInsights(input: InsightsInput): StudyInsights {
 		passedCheckpointsCount: input.checkpointResults.filter(
 			(item) => item.passed,
 		).length,
-		totalReviewsCount: input.reviews.length,
+		toneDrillsCount:
+			input.calibrations.length + input.discriminationTests.length,
 		weakSpots,
 	};
 }

@@ -9,10 +9,10 @@ describe("Home Dashboard and View Navigation", () => {
 		appView.set("dashboard");
 	});
 
-	it("renders all six study modules cleanly without card subtitles or index badges", () => {
+	it("renders Study Path hero and five study modules without card subtitles or index badges", () => {
 		const { body } = render(HomeDashboard);
 		for (const title of [
-			"Daily Review",
+			"Study Path",
 			"Tones",
 			"Hanzi",
 			"Sentences",
@@ -21,16 +21,15 @@ describe("Home Dashboard and View Navigation", () => {
 		]) {
 			expect(body).toContain(title);
 		}
+		expect(body).not.toContain("Daily Review");
 		expect(body).not.toContain("Spaced Repetition");
 		expect(body).not.toContain("Pitch and Pronunciation");
 		expect(body).not.toContain("border-l-6");
 		expect(body).toContain("aria-labelledby=");
-		expect(body).not.toContain('aria-label="Daily Review"');
+		expect(body).not.toContain('aria-label="Study Path"');
 		expect(body).toContain("<h1");
-		expect(body).toContain("Guided Path");
-		expect(body).toContain("Unit 1/16");
-		expect(body).toContain("All 16 Units");
-		expect(body).toContain('role="progressbar"');
+		expect(body).toContain("Start Here");
+		expect(body).not.toContain("Guided Path · Unit 1/16");
 	});
 
 	it("renders SettingsView with language toggles and keyboard-reachable backup import", () => {
@@ -59,8 +58,8 @@ describe("Home Dashboard and View Navigation", () => {
 		appView.set("matrix");
 		expect(appView.current).toBe("matrix");
 
-		appView.set("review");
-		expect(appView.current).toBe("review");
+		appView.set("course");
+		expect(appView.current).toBe("course");
 
 		appView.set("reader");
 		expect(appView.current).toBe("reader");

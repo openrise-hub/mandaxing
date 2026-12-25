@@ -1,12 +1,10 @@
 import { render } from "svelte/server";
-import { Rating } from "ts-fsrs";
 import { describe, expect, it } from "vitest";
 import PitchCanvas from "#lib/components/PitchCanvas.svelte";
-import RatingControlBar from "#lib/components/RatingControlBar.svelte";
 import ToneLabView from "#lib/components/ToneLabView.svelte";
 import { lab } from "#lib/state/tone-lab.svelte";
 
-describe("ToneLabView, PitchCanvas, and RatingControlBar components", () => {
+describe("ToneLabView and PitchCanvas components", () => {
 	it("renders ToneLabView with toggle-group mode controls and accessible tone badges", () => {
 		lab.setMode("single");
 		const { body } = render(ToneLabView);
@@ -41,25 +39,6 @@ describe("ToneLabView, PitchCanvas, and RatingControlBar components", () => {
 			'aria-label="Pitch contour graph comparing reference and voice pitch"',
 		);
 		expect(body).toContain('data-samples="2"');
-	});
-
-	it("renders RatingControlBar with high-contrast Hard button fill", () => {
-		const { body } = render(RatingControlBar, {
-			props: {
-				previews: [
-					{ rating: Rating.Again, intervalMinutes: 1 },
-					{ rating: Rating.Hard, intervalMinutes: 10 },
-					{ rating: Rating.Good, intervalMinutes: 1440 },
-					{ rating: Rating.Easy, intervalMinutes: 4320 },
-				],
-				onGrade: () => {},
-			},
-		});
-
-		expect(body).toContain("bg-tone-2-strong");
-		expect(body).not.toContain("bg-tone-2 ");
-		expect(body).toContain("Hard");
-		expect(body).toContain("1 day");
 	});
 
 	it("initializes with valid default mode and stimuli", () => {

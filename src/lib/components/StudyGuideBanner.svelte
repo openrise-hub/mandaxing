@@ -19,8 +19,7 @@
 		| "studio"
 		| "sentences"
 		| "matrix"
-		| "reader"
-		| "review";
+		| "reader";
 
 	interface Props {
 		module: GuideModule;

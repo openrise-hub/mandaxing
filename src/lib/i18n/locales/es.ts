@@ -21,7 +21,6 @@ export const es: TranslationSchema = {
 	navigation: {
 		toneLab: "Tonos y Pinyin",
 		hanziStudio: "Estudio Hanzi",
-		dailyReview: "Repaso diario",
 		singleTones: "Tonos individuales",
 		tonePairs: "Combinaciones de tonos",
 		minimalPairs: "Pares mínimos",
@@ -175,30 +174,6 @@ export const es: TranslationSchema = {
 		showHint: "Ver pista",
 		practiceBlind: "Practicar sin guía",
 	},
-	srs: {
-		title: "Repaso diario",
-		subtitle:
-			"Califica cada tarjeta con honestidad; el planificador decide el próximo repaso.",
-		dueCount: "Pendientes ahora",
-		emptyState: "No hay repasos pendientes por ahora. Vuelve más tarde.",
-		revealAnswer: "Mostrar respuesta",
-		ratings: {
-			again: "Otra vez",
-			hard: "Difícil",
-			good: "Bien",
-			easy: "Fácil",
-		},
-		minutesUnit: "min",
-		hourUnit: "h",
-		hoursUnit: "h",
-		dayUnit: "día",
-		daysUnit: "días",
-		lessThanAMinute: "menos de un minuto",
-		shortcutsHint:
-			"Pulsa 1 a 4 para calificar, Espacio para mostrar la respuesta",
-		allCategories: "Todas las categorías",
-		openCourseCta: "Continuar Ruta Guiada",
-	},
 	backup: {
 		title: "Respaldo de datos",
 		exportAction: "Exportar JSON",
@@ -217,18 +192,15 @@ export const es: TranslationSchema = {
 		hanziTitle: "Caracteres",
 		sentencesTitle: "Oraciones",
 		vocabularyTitle: "Vocabulario",
-		reviewTitle: "Repaso Diario",
-		dueBadge: "Pendientes",
+		studyPathTitle: "Ruta de Estudio",
 		readerTitle: "Lecturas Graduadas",
 	},
 	matrix: {
 		title: "Matriz de Vocabulario",
 		subtitle: "Vocabulario esencial en 20 categorías gramaticales",
 		searchPlaceholder: "Buscar por carácter, pinyin o significado…",
-		practiceCategory: "Practicar Categoría",
 		wordCountSingular: "palabra en categoría",
 		wordsCount: "palabras en categoría",
-		stability: "Estabilidad",
 		character: "Carácter",
 		pinyin: "Pinyin",
 		meaning: "Significado",
@@ -346,6 +318,7 @@ export const es: TranslationSchema = {
 		subtitle:
 			"Sigue 16 unidades paso a paso (HSK 1-2) que combinan gramática, tonos, vocabulario, escritura, sintaxis y lecturas.",
 		bannerLabel: "Ruta Guiada",
+		startHereBadge: "Empieza Aquí",
 		startCourse: "Empezar Unidad 1",
 		continueStep: "Continuar",
 		viewCourse: "Ver 16 Unidades",
@@ -404,7 +377,7 @@ export const es: TranslationSchema = {
 				steps: [
 					"Elige una categoría y escucha la pronunciación nativa en Lista de Palabras.",
 					"Cambia de pestaña a Tarjetas, Aprender o Emparejar para practicar recuerdo activo.",
-					"Pulsa Practicar Categoría abajo para repasar ese banco en Repaso Diario.",
+					"Usa Dictado o cambia entre tipos de palabras y temas cuando quieras repasar.",
 				],
 			},
 			reader: {
@@ -414,15 +387,6 @@ export const es: TranslationSchema = {
 					"Reproduce cada oración a velocidad 0.75x o 1.0x y muestra el pinyin solo cuando lo necesites.",
 					"Haz clic en cualquier carácter para ver su significado y abrirlo directo en Estudio Hanzi.",
 					"Responde las preguntas de Comprensión lectora al final de cada texto.",
-				],
-			},
-			review: {
-				summary:
-					"La repetición espaciada (FSRS) programa palabras y caracteres justo antes de que los olvides.",
-				steps: [
-					"Intenta recordar pronunciación y significado antes de pulsar Mostrar respuesta (o Espacio).",
-					"Califícate con honestidad del 1 (Otra vez) al 4 (Fácil) para ajustar el intervalo ideal.",
-					"Vuelve cada día o filtra por una categoría específica desde Vocabulario.",
 				],
 			},
 		},
@@ -453,7 +417,7 @@ export const es: TranslationSchema = {
 			stepsLabel: "Pasos completados",
 			checkpointsLabel: "Exámenes aprobados",
 			hanziLabel: "Hanzi dominados",
-			reviewsLabel: "Repasos totales",
+			activeDaysLabel: "Días activos",
 			activityTitle: "Actividad de los Últimos 14 Días",
 			activitySubtitle:
 				"Sesiones combinadas entre tonos, Hanzi, repasos y unidades",
@@ -476,7 +440,7 @@ export const es: TranslationSchema = {
 		languageSubtitle: "Seleccione entre español e inglés",
 		architectureTitle: "Arquitectura Local",
 		architectureDesc:
-			"Toda la información de aprendizaje, curvas de retención FSRS y grabaciones de audio se almacenan exclusivamente en su navegador mediante IndexedDB. Sin rastreadores ni cuentas externas.",
+			"Todo tu progreso de aprendizaje, exámenes y evaluaciones de audio se almacenan exclusivamente en tu navegador mediante IndexedDB. Sin rastreadores ni cuentas externas.",
 		back: "Volver",
 	},
 };

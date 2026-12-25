@@ -7,7 +7,6 @@ export type AppView =
 	| "studio"
 	| "sentences"
 	| "matrix"
-	| "review"
 	| "reader"
 	| "settings";
 
@@ -18,7 +17,6 @@ const VALID_VIEWS = new Set<AppView>([
 	"studio",
 	"sentences",
 	"matrix",
-	"review",
 	"reader",
 	"settings",
 ]);

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import CoursePathView from "#lib/components/CoursePathView.svelte";
-	import DailyReviewView from "#lib/components/DailyReviewView.svelte";
 	import GradedReaderView from "#lib/components/GradedReaderView.svelte";
 	import HanziStudioView from "#lib/components/HanziStudioView.svelte";
 	import HomeDashboard from "#lib/components/HomeDashboard.svelte";
@@ -21,8 +20,6 @@
 	<ToneLabView />
 {:else if appView.current === "studio"}
 	<HanziStudioView />
-{:else if appView.current === "review"}
-	<DailyReviewView />
 {:else if appView.current === "matrix"}
 	<VocabularyBrowser />
 {:else if appView.current === "sentences"}
