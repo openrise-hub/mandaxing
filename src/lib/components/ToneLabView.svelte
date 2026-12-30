@@ -101,7 +101,7 @@
 			</ToggleGroup>
 		</SectionHeader>
 
-		<StudyGuideBanner module="lab" stepKind="tones" />
+		<StudyGuideBanner module="lab" />
 
 		{#if activeSection === "chart"}
 			<PinyinChartPanel />

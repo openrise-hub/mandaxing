@@ -19,7 +19,7 @@
 	} from "#lib/data/word-details";
 	import { i18n, t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
-	import { launchCourseStep } from "#lib/state/course-navigation";
+	import { course } from "#lib/state/course.svelte";
 	import { studio } from "#lib/state/hanzi-studio.svelte";
 	import { wordMatrix } from "#lib/state/word-matrix.svelte";
 
@@ -190,13 +190,14 @@
 						{#each units as unit (unit.id)}
 							<button
 								type="button"
+								disabled={!course.available(unit)}
 								onclick={() => {
 									onOpenChange(false);
-									launchCourseStep(unit, "grammar");
+									appView.lesson(unit.order, course.resume(unit));
 								}}
-								class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold bg-card hover:bg-panel cursor-pointer"
+								class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold bg-card enabled:hover:bg-panel cursor-pointer disabled:opacity-60 disabled:cursor-default"
 							>
-								{t().course.unitLabel} {String(unit.order).padStart(2, "0")}
+								{t().course.lesson} {unit.order}
 							</button>
 						{/each}
 					</div>

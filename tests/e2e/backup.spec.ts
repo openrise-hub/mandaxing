@@ -1,15 +1,17 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { completeListening, interceptAudioCdn } from "./helpers";
 
 test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	page,
 }) => {
+	await interceptAudioCdn(page);
 	await page.goto("/");
 	await page.getByRole("button", { name: /^Course/ }).click();
-	await expect(page.getByText("0 / 96 steps")).toBeVisible();
+	await page.getByRole("button", { name: "Start Lesson 1" }).click();
 
-	await page.getByRole("button", { name: "Grammar: Mark done" }).click();
-	await expect(page.getByText("1 / 96 steps")).toBeVisible();
+	await page.getByRole("button", { name: "Next", exact: true }).click();
+	await expect(page.getByText("2 of 6")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const [download] = await Promise.all([
@@ -27,8 +29,10 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	expect((payload.lessonProgress as unknown[]).length).toBe(1);
 
 	await page.getByRole("button", { name: /^Course/ }).click();
-	await page.getByRole("button", { name: "Tones: Mark done" }).click();
-	await expect(page.getByText("2 / 96 steps")).toBeVisible();
+	await page.getByRole("button", { name: "Resume Lesson 1" }).click();
+	await completeListening(page);
+	await page.getByRole("button", { name: "Back to Study Path" }).click();
+	await expect(page.getByText("3 of 6")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	const importButton = page.getByRole("button", { name: "Import JSON" });
@@ -43,7 +47,7 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	await expect(dialog).not.toBeVisible();
 
 	await page.getByRole("button", { name: /^Course/ }).click();
-	await expect(page.getByText("2 / 96 steps")).toBeVisible();
+	await expect(page.getByText("3 of 6")).toBeVisible();
 
 	await page.getByRole("button", { name: "Settings and Data" }).click();
 	await page.locator('input[type="file"]').setInputFiles(exportPath);
@@ -52,10 +56,10 @@ test("exports a JSON backup, confirms overwrite, and restores it", async ({
 	await expect(page.getByText("Backup restored")).toBeVisible();
 
 	await page.getByRole("button", { name: /^Course/ }).click();
-	await expect(page.getByText("1 / 96 steps")).toBeVisible();
+	await expect(page.getByText("2 of 6")).toBeVisible();
 
 	await page.reload();
-	await expect(page.getByText("1 / 96 steps")).toBeVisible();
+	await expect(page.getByText("2 of 6")).toBeVisible();
 
 	const progressCount = await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {

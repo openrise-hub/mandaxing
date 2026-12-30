@@ -18,7 +18,7 @@ import minimalPairs from "#lib/data/minimal-pairs.json";
 import tonePairs from "#lib/data/tone-pairs.json";
 import { db } from "#lib/db/database";
 import { evaluateContour, type ScoreResult } from "#lib/dsp/scoring";
-import { course } from "#lib/state/course.svelte";
+
 import type {
 	IsolatedToneItem,
 	MinimalPairItem,
@@ -156,7 +156,6 @@ class ToneLab {
 	private player = new AudioPlayer();
 	private requestToken = 0;
 	private promptStartedAt = 0;
-	private sessionDiscriminationWins = 0;
 
 	get list(): Stimulus[] {
 		if (this.mode === "single") return this.singleList;
@@ -361,9 +360,6 @@ class ToneLab {
 		this.result = evaluateContour(this.user, this.reference);
 		this.status = "idle";
 		await this.persistCalibration();
-		if (this.result?.passed && course.activeStep?.step === "tones") {
-			await course.markStepComplete(course.activeStep.unitId, "tones");
-		}
 	}
 
 	async playMinimalPrompt(): Promise<void> {
@@ -410,9 +406,6 @@ class ToneLab {
 			selected.pinyin,
 			choice === this.minimalTarget,
 		);
-		if (choice === this.minimalTarget) {
-			await this.maybeCompleteTonesStep();
-		}
 	}
 
 	get minimalResult(): boolean | null {
@@ -464,19 +457,6 @@ class ToneLab {
 			String(tone),
 			this.blindFeedback === "correct",
 		);
-		if (this.blindFeedback === "correct") {
-			await this.maybeCompleteTonesStep();
-		}
-	}
-
-	private async maybeCompleteTonesStep(): Promise<void> {
-		this.sessionDiscriminationWins += 1;
-		if (
-			this.sessionDiscriminationWins >= 3 &&
-			course.activeStep?.step === "tones"
-		) {
-			await course.markStepComplete(course.activeStep.unitId, "tones");
-		}
 	}
 
 	private async persistCalibration(): Promise<void> {

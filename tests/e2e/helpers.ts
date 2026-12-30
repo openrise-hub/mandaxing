@@ -41,3 +41,19 @@ export function earTrainingPad(page: Page) {
 		})
 		.last();
 }
+
+export async function completeListening(page: Page) {
+	const tones = ["mā", "má", "mǎ", "mà"];
+	for (let i = 0; i < 4; i++) {
+		const request = page.waitForRequest(/ma[1-4]\.mp3$/);
+		await page.getByRole("button", { name: "Listen", exact: true }).click();
+		const url = (await request).url();
+		const answer = Number(url.match(/ma([1-4])\.mp3/)?.[1]) - 1;
+		await page
+			.getByRole("button", { name: new RegExp(`^${tones[answer]} ·`) })
+			.click();
+		if (i < 3)
+			await page.getByRole("button", { name: "Next question" }).click();
+	}
+	await page.getByRole("button", { name: "Next", exact: true }).click();
+}

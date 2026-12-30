@@ -15,11 +15,11 @@
 		title,
 		subtitle,
 		backLabel,
-		onBack = () => appView.set("dashboard"),
+		onBack = () => appView.back(),
 		children,
 	}: Props = $props();
 
-	let label = $derived(backLabel ?? t().common.backToDashboard);
+	let label = $derived(backLabel ?? t().settings.back);
 </script>
 
 <div class="flex flex-col gap-3 border-b-2 border-ink/15 pb-4">

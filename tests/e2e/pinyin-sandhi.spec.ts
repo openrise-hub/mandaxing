@@ -46,3 +46,22 @@ test.describe("Pinyin sound chart and tone sandhi trainer", () => {
 		await expect(page.getByText(/Correct shift: T2 \+ T3/)).toBeVisible();
 	});
 });
+
+test("keeps the tone pair badge readable", async ({ page }) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: "Tones", exact: true }).click();
+	await page.getByText("Tone Pairs", { exact: true }).first().click();
+	const badge = page.getByText("Sandhi 3+3 -> 2+3", { exact: true }).first();
+	const ratio = await badge.evaluate((el) => {
+		function luminance(color: string) {
+			const [r = 0, g = 0, b = 0] = (color.match(/\d+/g) ?? [])
+				.map((x) => Number(x) / 255)
+				.map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+			return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+		}
+		const style = getComputedStyle(el);
+		const value = luminance(style.color) / luminance(style.backgroundColor);
+		return Math.max(value, 1 / value);
+	});
+	expect(ratio).toBeGreaterThanOrEqual(4.5);
+});

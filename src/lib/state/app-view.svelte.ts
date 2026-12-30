@@ -1,16 +1,7 @@
+import { tick } from "svelte";
 import { browser } from "$app/env";
 
-export type AppView =
-	| "dashboard"
-	| "course"
-	| "lab"
-	| "studio"
-	| "sentences"
-	| "matrix"
-	| "reader"
-	| "settings";
-
-const VALID_VIEWS = new Set<AppView>([
+const views = [
 	"dashboard",
 	"course",
 	"lab",
@@ -19,39 +10,73 @@ const VALID_VIEWS = new Set<AppView>([
 	"matrix",
 	"reader",
 	"settings",
-]);
+] as const;
+export type AppView = (typeof views)[number];
 
-function parseHashView(hash: string): AppView {
-	const cleaned = hash.replace(/^#/, "").trim() as AppView;
-	return VALID_VIEWS.has(cleaned) ? cleaned : "dashboard";
+function readRoute() {
+	const route = window.location.hash.slice(1);
+	return views.includes(route as AppView) ||
+		/^course\/(progress|\d+\/([1-6]|quiz))$/.test(route)
+		? route
+		: "dashboard";
 }
 
 class AppViewStore {
-	current = $state<AppView>(
-		browser ? parseHashView(window.location.hash) : "dashboard",
-	);
-
+	route = $state(browser ? readRoute() : "dashboard");
+	get current() {
+		return this.route.split("/")[0] as AppView;
+	}
 	constructor() {
 		if (browser) {
-			const syncFromLocation = () => {
-				this.current = parseHashView(window.location.hash);
+			const sync = () => {
+				const route = readRoute();
+				if (this.route === route) return;
+				this.route = route;
+				void this.focusView();
 			};
-			window.addEventListener("popstate", syncFromLocation);
-			window.addEventListener("hashchange", syncFromLocation);
+			window.addEventListener("popstate", sync);
+			window.addEventListener("hashchange", sync);
 		}
 	}
-
-	set(view: AppView): void {
-		if (this.current === view) return;
-		this.current = view;
+	private async focusView() {
+		await tick();
+		window.scrollTo(0, 0);
+		document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true });
+	}
+	private navigate(route: string, replace = false) {
+		if (route === this.route) return;
 		if (browser) {
-			const nextUrl =
-				view === "dashboard"
-					? `${window.location.pathname}${window.location.search}`
-					: `#${view}`;
-			window.history.pushState({ view }, "", nextUrl);
+			const url =
+				route === "dashboard"
+					? location.pathname + location.search
+					: `#${route}`;
+			const state = {
+				...history.state,
+				mandaxingFrom: replace ? history.state?.mandaxingFrom : this.route,
+			};
+			if (replace) history.replaceState(state, "", url);
+			else history.pushState(state, "", url);
 		}
+		this.route = route;
+		if (browser) void this.focusView();
+	}
+	set(view: AppView) {
+		if (view === "course" && this.route.startsWith("course/")) this.path();
+		else this.navigate(view);
+	}
+	lesson(order: number, part: number | "quiz", replace = false) {
+		this.navigate(`course/${order}/${part}`, replace);
+	}
+	progress() {
+		this.navigate("course/progress");
+	}
+	path() {
+		if (browser && history.state?.mandaxingFrom === "course") history.back();
+		else this.navigate("course", true);
+	}
+	back() {
+		if (browser && history.state?.mandaxingFrom) history.back();
+		else this.navigate("dashboard", true);
 	}
 }
-
 export const appView = new AppViewStore();

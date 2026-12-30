@@ -1,6 +1,5 @@
 import {
 	COURSE_STEP_KINDS,
-	COURSE_UNIT_BY_ID,
 	COURSE_UNITS,
 	type CourseStepKind,
 	type CourseUnit,
@@ -9,18 +8,12 @@ import {
 } from "#lib/data/course-units";
 import { type CheckpointResultRecord, db } from "#lib/db/database";
 
-export interface GuidedStepRef {
-	unitId: string;
-	step: CourseStepKind;
-}
-
 export const CHECKPOINT_PASS_RATIO = 0.75;
 
 class CourseState {
 	completedSteps = $state<Set<string>>(new Set());
 	checkpointResults = $state<Map<string, CheckpointResultRecord>>(new Map());
-	activeStep = $state<GuidedStepRef | null>(null);
-	pendingCheckpointUnitId = $state<string | null>(null);
+	storageFailed = $state(false);
 	loaded = $state(false);
 
 	async init(): Promise<void> {
@@ -29,6 +22,7 @@ class CourseState {
 	}
 
 	async rehydrate(): Promise<void> {
+		this.storageFailed = false;
 		try {
 			const [rows, checkpoints] = await Promise.all([
 				db.lessonProgress.toArray(),
@@ -39,6 +33,7 @@ class CourseState {
 				checkpoints.map((row) => [row.unitId, row]),
 			);
 		} catch {
+			this.storageFailed = true;
 			this.completedSteps = new Set();
 			this.checkpointResults = new Map();
 		} finally {
@@ -119,67 +114,7 @@ class CourseState {
 				completedAt: new Date(),
 			});
 		} catch {
-			return;
-		}
-	}
-
-	async toggleStepComplete(
-		unitId: string,
-		step: CourseStepKind,
-	): Promise<void> {
-		const stepKey = makeStepKey(unitId, step);
-		if (this.completedSteps.has(stepKey)) {
-			const next = new Set(this.completedSteps);
-			next.delete(stepKey);
-			this.completedSteps = next;
-			try {
-				await db.lessonProgress.where("stepKey").equals(stepKey).delete();
-			} catch {
-				return;
-			}
-		} else {
-			await this.markStepComplete(unitId, step);
-		}
-	}
-
-	async checkHanziUnitsComplete(mastered: Set<string>): Promise<void> {
-		for (const unit of COURSE_UNITS) {
-			if (
-				unit.targetCharacters.length > 0 &&
-				unit.targetCharacters.every((char) => mastered.has(char))
-			) {
-				await this.markStepComplete(unit.id, "hanzi");
-			}
-		}
-	}
-
-	async checkSentenceUnitsComplete(solvedIds: Set<string>): Promise<void> {
-		for (const unit of COURSE_UNITS) {
-			if (
-				unit.sentenceIds.length > 0 &&
-				unit.sentenceIds.every((id) => solvedIds.has(id))
-			) {
-				await this.markStepComplete(unit.id, "sentences");
-			}
-		}
-	}
-
-	async markVocabularyCompleteForCategory(categoryKey: string): Promise<void> {
-		for (const unit of COURSE_UNITS) {
-			if (
-				unit.wordBank === categoryKey ||
-				unit.secondaryWordBanks?.includes(categoryKey as CourseUnit["wordBank"])
-			) {
-				await this.markStepComplete(unit.id, "vocabulary");
-			}
-		}
-	}
-
-	async markReaderCompleteForPassage(passageId: string): Promise<void> {
-		for (const unit of COURSE_UNITS) {
-			if (unit.passageId === passageId) {
-				await this.markStepComplete(unit.id, "reader");
-			}
+			this.storageFailed = true;
 		}
 	}
 
@@ -222,40 +157,24 @@ class CourseState {
 		return { unit: lastUnit, step: "reader" };
 	}
 
-	get nextStepAfterActive(): { unit: CourseUnit; step: CourseStepKind } | null {
-		const current = this.activeStep;
-		if (!current) return null;
-		const unit = COURSE_UNIT_BY_ID.get(current.unitId);
-		if (!unit) return null;
-		const idx = COURSE_STEP_KINDS.indexOf(current.step);
-		if (idx >= 0 && idx < COURSE_STEP_KINDS.length - 1) {
-			const nextStep = COURSE_STEP_KINDS[idx + 1];
-			if (nextStep) return { unit, step: nextStep };
-		}
-		const unitIdx = COURSE_UNITS.findIndex((entry) => entry.id === unit.id);
-		const nextUnit = COURSE_UNITS[unitIdx + 1];
-		if (nextUnit) {
-			return { unit: nextUnit, step: "grammar" };
-		}
-		return null;
+	get lessonCount() {
+		return COURSE_UNITS.length;
 	}
-
-	setActiveStep(unitId: string, step: CourseStepKind): void {
-		this.activeStep = { unitId, step };
+	get completedLessons() {
+		return COURSE_UNITS.filter((unit) => this.isUnitComplete(unit.id)).length;
 	}
-
-	clearActiveStep(): void {
-		this.activeStep = null;
+	available(unit: CourseUnit) {
+		return (
+			this.loaded &&
+			(this.isUnitComplete(unit.id) ||
+				unit.order === this.nextRecommendedStep.unit.order)
+		);
 	}
-
-	openCheckpoint(unitId: string): void {
-		this.pendingCheckpointUnitId = unitId;
-	}
-
-	consumePendingCheckpoint(): string | null {
-		const target = this.pendingCheckpointUnitId;
-		this.pendingCheckpointUnitId = null;
-		return target;
+	resume(unit: CourseUnit) {
+		const first = COURSE_STEP_KINDS.findIndex(
+			(kind) => !this.isStepComplete(unit.id, kind),
+		);
+		return first < 0 ? 1 : first + 1;
 	}
 }
 

@@ -7,7 +7,7 @@ import {
 	type StudioCharacterEntry,
 } from "#lib/data/word-banks";
 import { db } from "#lib/db/database";
-import { course } from "#lib/state/course.svelte";
+
 import {
 	fetchHanziData,
 	HanziDataUnavailableError,
@@ -34,7 +34,7 @@ export interface AdHocCharacterLookup {
 
 export const STUDIO_CHARACTERS = ALL_STUDIO_CHARACTERS;
 
-class HanziStudio {
+export class HanziStudio {
 	index = $state(0);
 	adHocCharacter = $state<StudioCharacter | null>(null);
 	status = $state<StudioStatus>("idle");
@@ -123,6 +123,12 @@ class HanziStudio {
 			return;
 		}
 		await this.load();
+	}
+
+	dispose(): void {
+		this.loadToken++;
+		this.loadController?.abort();
+		this.player.stop();
 	}
 
 	async load(): Promise<void> {
@@ -274,7 +280,6 @@ class HanziStudio {
 				const next = new Set(this.masteredCharacters);
 				next.add(targetCharacter);
 				this.masteredCharacters = next;
-				await course.checkHanziUnitsComplete(next);
 			}
 			if (
 				token === this.loadToken &&

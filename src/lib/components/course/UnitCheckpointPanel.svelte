@@ -83,7 +83,7 @@
 		<div class="flex flex-col gap-1">
 			<div class="flex items-center gap-2">
 				<span class="data-pill px-2 py-0.5 text-xs font-mono font-bold bg-ink text-card">
-					{t().course.unitLabel} {String(unit.order).padStart(2, "0")}
+					{t().course.lesson} {unit.order}
 				</span>
 				<span class="font-mono text-xs text-ink-muted">
 					{t().course.checkpoint.passThreshold}

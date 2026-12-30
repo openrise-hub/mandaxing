@@ -12,10 +12,9 @@
 	import MizigeCanvas from "#lib/components/MizigeCanvas.svelte";
 	import SectionHeader from "#lib/components/SectionHeader.svelte";
 	import StudyGuideBanner from "#lib/components/StudyGuideBanner.svelte";
-	import { COURSE_UNIT_BY_ID } from "#lib/data/course-units";
 	import { getRadicalGroup, RADICAL_GROUPS } from "#lib/data/radicals";
 	import { i18n, t } from "#lib/i18n/index.svelte";
-	import { course } from "#lib/state/course.svelte";
+
 	import { studio } from "#lib/state/hanzi-studio.svelte";
 
 	const hintKeys = {
@@ -24,26 +23,12 @@
 		deviation: "strokeHintDeviation",
 	} as const;
 
-	let scope = $state<"unit" | "all" | "radical">(
-		course.activeStep?.step === "hanzi" ? "unit" : "all",
-	);
+	let scope = $state<"all" | "radical">("all");
 	let selectedRadical = $state<string>(RADICAL_GROUPS[0]?.radical ?? "");
 	let demoPlaying = $state(false);
 
 	let current = $derived(studio.current);
-	let activeUnit = $derived(
-		course.activeStep?.step === "hanzi"
-			? (COURSE_UNIT_BY_ID.get(course.activeStep.unitId) ?? null)
-			: null,
-	);
 	let visibleCharacters = $derived.by(() => {
-		if (scope === "unit" && activeUnit) {
-			const targetSet = new Set(activeUnit.targetCharacters);
-			const matched = studio.characters.filter((entry) =>
-				targetSet.has(entry.character),
-			);
-			if (matched.length > 0) return matched;
-		}
 		if (scope === "radical") {
 			const group = getRadicalGroup(selectedRadical);
 			if (group) return group.characters;
@@ -95,7 +80,7 @@
 		</span>
 	</SectionHeader>
 
-	<StudyGuideBanner module="studio" stepKind="hanzi" />
+	<StudyGuideBanner module="studio" />
 
 	<div class="grid items-start gap-6 lg:grid-cols-2">
 		<div class="flex min-w-0 flex-col gap-4">
@@ -242,18 +227,6 @@
 				</span>
 			</div>
 			<div class="flex flex-wrap items-center gap-1.5">
-				{#if activeUnit}
-					<button
-						type="button"
-						onclick={() => { scope = "unit"; }}
-						aria-pressed={scope === "unit"}
-						class="data-pill min-h-7 px-2.5 py-1 text-xs font-mono font-bold cursor-pointer {scope === 'unit'
-							? 'bg-card text-ink shadow-[1px_1px_0_0_var(--color-ink)]'
-							: 'bg-panel text-ink-muted'}"
-					>
-						{t().hanziStudio.unitCharacters} ({activeUnit.targetCharacters.length})
-					</button>
-				{/if}
 				<button
 					type="button"
 					onclick={() => { scope = "all"; }}

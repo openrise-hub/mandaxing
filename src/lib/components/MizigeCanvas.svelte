@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
-	import { studio } from "#lib/state/hanzi-studio.svelte";
+	import { studio as defaultStudio, type HanziStudio } from "#lib/state/hanzi-studio.svelte";
 	import {
 		HANZI_Y_OFFSET,
 		svgToHanziPoint,
@@ -8,12 +8,14 @@
 	} from "#lib/vector/stroke-evaluator";
 
 	interface Props {
+		studio?: HanziStudio;
 		disabled?: boolean | undefined;
 		demoPlaying?: boolean | undefined;
 		onDemoStop?: () => void;
 	}
 
 	let {
+		studio = defaultStudio,
 		disabled = false,
 		demoPlaying = false,
 		onDemoStop,

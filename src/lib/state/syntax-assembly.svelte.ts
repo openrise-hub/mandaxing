@@ -1,6 +1,6 @@
 import { AudioPlayer } from "#lib/audio/reference-audio";
 import sentencesData from "#lib/data/syntax-sentences.json";
-import { course } from "#lib/state/course.svelte";
+
 import {
 	type SyntaxSentence,
 	type SyntaxWord,
@@ -100,7 +100,6 @@ class SyntaxAssemblyState {
 			const nextSolved = new Set(this.solvedSentenceIds);
 			nextSolved.add(this.currentSentence.id);
 			this.solvedSentenceIds = nextSolved;
-			void course.checkSentenceUnitsComplete(nextSolved);
 		}
 		return result;
 	}

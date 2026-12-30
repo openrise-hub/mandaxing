@@ -94,7 +94,7 @@
 		</span>
 	</SectionHeader>
 
-	<StudyGuideBanner module="matrix" stepKind="vocabulary" />
+	<StudyGuideBanner module="matrix" />
 
 	<Tabs
 		value={currentMode}

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from "svelte";
 	import StudyEmblem from "#lib/components/emblems/StudyEmblem.svelte";
 	import MizigeVisual from "#lib/components/shapes/MizigeVisual.svelte";
 	import PathVisual from "#lib/components/shapes/PathVisual.svelte";
@@ -11,13 +10,9 @@
 	import { t } from "#lib/i18n/index.svelte";
 	import { appView } from "#lib/state/app-view.svelte";
 	import { course } from "#lib/state/course.svelte";
-	import { launchCourseStep } from "#lib/state/course-navigation";
 
 	const uid = $props.id();
 
-	onMount(() => {
-		void course.init();
-	});
 
 	let recommended = $derived(course.nextRecommendedStep);
 
@@ -26,14 +21,14 @@
 			? t().course.startHereBadge
 			: course.completedCount >= course.totalSteps
 				? t().course.completed
-				: `${t().course.unitLabel} ${recommended.unit.order} · ${course.getUnitCompletedCount(recommended.unit.id)}/6`,
+				: `${t().course.lesson} ${recommended.unit.order} · ${course.getUnitCompletedCount(recommended.unit.id)}/6`,
 	);
 
 	let pathModule = $derived({
 		key: "path",
 		title: t().dashboard.studyPathTitle,
 		visual: PathVisual,
-		action: () => launchCourseStep(recommended.unit, recommended.step),
+		action: () => appView.set("course"),
 		badge: pathBadge,
 	});
 

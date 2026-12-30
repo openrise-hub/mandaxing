@@ -464,7 +464,7 @@
 										</span>
 										{#if item.label === "3+3"}
 											<span
-												class="data-pill px-1.5 py-0.5 text-[10px] font-bold bg-tone-2 text-card"
+												class="data-pill px-1.5 py-0.5 text-[10px] font-bold bg-tone-2-strong text-card"
 												title={t().toneLab.sandhiBadge}
 											>
 												{t().toneLab.sandhiBadge}

@@ -9,7 +9,7 @@
 	} from "#lib/data/pinyin";
 	import type { AnyWordBankItem } from "#lib/data/word-banks";
 	import { i18n, t } from "#lib/i18n/index.svelte";
-	import { course } from "#lib/state/course.svelte";
+
 	import { shuffle } from "#lib/utils/shuffle";
 
 	interface Props {
@@ -133,9 +133,6 @@
 		player.stop();
 		if (questionIndex + 1 >= roundItems.length) {
 			completed = true;
-			if (score.total > 0 && score.correct / score.total >= 0.7) {
-				void course.markVocabularyCompleteForCategory(categoryKey);
-			}
 			return;
 		}
 		questionIndex += 1;

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { interceptAudioCdn } from "./helpers";
+import { completeListening, interceptAudioCdn } from "./helpers";
 
 const hanziFixture = readFileSync(
 	path.join(process.cwd(), "tests", "fixtures", "hanzi", "stroke-fixture.json"),
@@ -37,77 +37,87 @@ test.describe("Guided course path and contextual UX", () => {
 		).toBeVisible();
 	});
 
-	test("opens focused lesson runner from Study Path and advances into Tone Lab", async ({
+	test("finishes a lesson inside Study Path, unlocks the next lesson and offers optional review", async ({
 		page,
 	}) => {
-		await page.getByRole("button", { name: "Study Path", exact: true }).click();
-		await expect(page.getByText("1/6 · Grammar")).toBeVisible();
-		await expect(
-			page.getByRole("heading", { name: "Sounds, Tones, and First Greetings" }),
-		).toBeVisible();
-
-		await page.getByRole("button", { name: "Continue to Tones" }).click();
-		await expect(
-			page.getByRole("heading", { name: "Pinyin and Tones" }),
-		).toBeVisible();
-		await expect(page.getByText("Unit 01 · 2/6")).toBeVisible();
-		await expect(page.getByRole("button", { name: /✓ Grammar/ })).toBeVisible();
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /^Course/ })
-			.click();
-		await expect(
-			page.getByRole("heading", { name: "Guided Mandarin Path" }),
-		).toBeVisible();
-		await expect(page.getByText("1 / 96 steps")).toBeVisible();
-	});
-
-	test("walks through Guided Course steps, persists progress, and hands off across modules", async ({
-		page,
-	}) => {
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /^Course/ })
-			.click();
-		await expect(
-			page.getByRole("heading", { name: "Guided Mandarin Path" }),
-		).toBeVisible();
-		await expect(page.getByText("0 / 96 steps")).toBeVisible();
-
-		await page.getByRole("button", { name: "Mark done" }).first().click();
-		await expect(page.getByText("1 / 96 steps")).toBeVisible();
-
-		await page
-			.getByRole("button", { name: /Practice/i })
-			.nth(1)
-			.click();
-		await expect(
-			page.getByRole("heading", { name: "Vocabulary Matrix" }),
-		).toBeVisible();
-		await expect(page.getByText("Unit 01 · 3/6")).toBeVisible();
-
-		await page.getByRole("button", { name: /Next step: Hanzi/i }).click();
-		await expect(
-			page.getByRole("heading", { name: "Hanzi Blueprint Studio" }),
-		).toBeVisible();
-		await expect(page.getByText("Unit 01 · 4/6")).toBeVisible();
-		await expect(page.getByText("Unit focus (6)")).toBeVisible();
-
-		await page.getByRole("button", { name: /Course Path/i }).click();
-		await expect(page.getByText("2 / 96 steps")).toBeVisible();
-
+		test.setTimeout(60000);
+		const click = (name: string) =>
+			page.getByRole("button", { name, exact: true }).click();
+		await click("Study Path");
+		await click("Start Lesson 1");
+		const greeting = page.waitForRequest(/ni2\.mp3$/);
+		await page.getByRole("button", { name: /My name is Anna/ }).click();
+		await greeting;
+		await click("Next");
+		await completeListening(page);
+		const cards = page.locator("main .answer");
+		const meanings = await cards.evaluateAll((buttons) =>
+			Object.fromEntries(
+				buttons.map((b) => [
+					b.querySelector("[lang=zh]")?.textContent?.trim(),
+					b.querySelector("strong")?.nextSibling?.textContent?.trim(),
+				]),
+			),
+		);
+		await click("Match the words");
+		for (let i = 0; i < 3; i++) {
+			const word = await page.locator("main button [lang=zh]").innerText();
+			await click(meanings[word]);
+			if (i < 2) await click("Next word");
+		}
+		await click("Next");
+		for (const char of ["你", "好"]) {
+			const canvas = page.getByRole("img", { name: char });
+			await expect(canvas).toBeVisible();
+			const box = await canvas.boundingBox();
+			if (!box) throw new Error("Missing writing grid");
+			await page.mouse.move(
+				box.x + (box.width * 200) / 1024,
+				box.y + (box.height * 100) / 1024,
+			);
+			await page.mouse.down();
+			await page.mouse.move(
+				box.x + (box.width * 800) / 1024,
+				box.y + (box.height * 700) / 1024,
+				{ steps: 20 },
+			);
+			await page.mouse.up();
+			if (char === "你") await click("Next character");
+		}
+		await click("Next");
+		for (const sentence of [
+			["我", "叫", "李明"],
+			["我", "是", "学生"],
+			["他", "不", "是", "老师"],
+		]) {
+			for (const word of sentence)
+				await page
+					.getByRole("button", { name: new RegExp(`^${word}`) })
+					.click();
+			if (sentence.at(-1) !== "老师") await click("Next sentence");
+		}
+		await click("Next");
+		await click("Li Ming");
+		await expect(page.getByText("Try again")).toBeVisible();
+		await click("Anna");
+		await click("Next question");
+		await click("A student");
+		await expect(page.getByText("Lesson 1 complete")).toBeVisible();
+		await click("Back to Study Path");
 		await page.reload();
-		await expect(page.getByText("2 / 96 steps")).toBeVisible();
-
-		await page.getByRole("button", { name: "HSK 2", exact: true }).click();
-		await expect(page.getByText("Unit 09", { exact: true })).toBeVisible();
 		await expect(
-			page.getByText("Seasons, Weather, and Temperatures").first(),
+			page.getByRole("button", { name: "Start Lesson 2" }),
 		).toBeVisible();
-		await expect(
-			page.getByText("Sounds, Tones, and First Greetings"),
-		).toBeHidden();
+		await click("Practice again");
+		await expect(page.getByText("1 of 6")).toBeVisible();
+		await click("Back to Study Path");
+		await click("Review quiz");
+		for (let i = 0; i < 8; i++) {
+			await expect(page.getByText(`Question ${i + 1} / 8`)).toBeVisible();
+			await page.locator("article .grid button").first().click();
+			await click(i === 7 ? "Finish quiz" : "Next");
+		}
+		await expect(page.getByText(/\/ 8$/)).toBeVisible();
 	});
 
 	test("opens contextual How it works guide and story comprehension check", async ({

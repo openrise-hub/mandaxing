@@ -40,7 +40,7 @@
 		</span>
 	</SectionHeader>
 
-	<StudyGuideBanner module="sentences" stepKind="sentences" />
+	<StudyGuideBanner module="sentences" />
 
 	<fieldset class="flex flex-wrap items-center gap-1.5 border-0 p-0 m-0" aria-label={t().sentenceBuilder.allUnits}>
 		<button

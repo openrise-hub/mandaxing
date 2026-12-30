@@ -25,6 +25,7 @@
 <div class="relative flex min-h-dvh flex-col">
 	<a
 		href="#main-content"
+		onclick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}
 		class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-1.5 focus:bg-card focus:text-ink focus:border-mech focus:font-display focus:text-xs focus:font-bold shadow-[2px_2px_0px_#1E1B18]"
 	>
 		{t().common.skipToContent}
@@ -49,18 +50,15 @@
 			<div class="flex items-center gap-1.5 sm:gap-2">
 				<button
 					type="button"
-					onclick={() => {
-						course.clearActiveStep();
-						appView.set("course");
-					}}
+					onclick={() => appView.set("course")}
 					aria-current={appView.current === "course" ? "page" : undefined}
 					class="mech-btn px-2 py-1 sm:px-2.5 font-display text-xs font-bold cursor-pointer inline-flex items-center gap-1 sm:gap-1.5 {appView.current === 'course'
 						? 'bg-panel text-ink'
 						: 'bg-card text-ink'}"
 				>
 					<span>{t().course.navLabel}</span>
-					<span class="font-mono text-[10px] text-ink-muted tabular-nums">
-						{course.completedCount}/{course.totalSteps}
+					<span class="hidden min-[360px]:inline font-mono text-[10px] text-ink-muted tabular-nums">
+						{course.completedLessons}/{course.lessonCount}
 					</span>
 				</button>
 				<LanguageSwitcher />
@@ -79,7 +77,7 @@
 		</div>
 	</header>
 
-	<main id="main-content" class="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6 lg:px-8">
+	<main tabindex="-1" id="main-content" class="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 md:px-6 lg:px-8">
 		{@render children()}
 	</main>
 </div>
